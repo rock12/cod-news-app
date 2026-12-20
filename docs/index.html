@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CoD Новости (RU) — Лента</title>
+  <style>
+    :root {
+      --bg: #0d0f12;
+      --card: #161a20;
+      --border: #252b34;
+      --text: #eef2f6;
+      --muted: #9aa4b2;
+      --accent: #ff6b00;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+    }
+    .container { max-width: 780px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    h1 { font-size: 22px; margin: 0; color: var(--accent); }
+    .meta { color: var(--muted); font-size: 13px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 107, 0, 0.16);
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .title { font-size: 17px; font-weight: 600; margin: 4px 0 8px; }
+    .text { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 0 0 10px; }
+    a { color: var(--accent); text-decoration: none; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>CALL OF DUTY // НОВОСТИ RU</h1>
+      <div class="meta" id="updated">Загрузка...</div>
+    </header>
+    <div id="feed"></div>
+  </div>
+  <script>
+    function isSafeHttpUrl(url) {
+      if (typeof url !== 'string') return false;
+      try {
+        const parsed = new URL(url);
+        return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+      } catch {
+        return false;
+      }
+    }
+
+    fetch('./news.json')
+      .then(r => {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(data => {
+        const updatedDate = data.updated_at ? new Date(data.updated_at) : null;
+        document.getElementById('updated').textContent =
+          updatedDate && !Number.isNaN(updatedDate.getTime())
+            ? 'Обновлено: ' + updatedDate.toLocaleString('ru-RU')
+            : 'Обновлено недавно';
+        const feed = document.getElementById('feed');
+        feed.replaceChildren();
+        (data.items || []).forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'card';
+
+          const badge = document.createElement('div');
+          badge.className = 'badge';
+          badge.textContent = item.source_name || '';
+
+          const title = document.createElement('div');
+          title.className = 'title';
+          title.textContent = item.title_ru || item.original_title || '';
+
+          const text = document.createElement('p');
+          text.className = 'text';
+          text.textContent = item.text_ru || item.original_text || '';
+
+          card.append(badge, title, text);
+
+          if (isSafeHttpUrl(item.url)) {
+            const link = document.createElement('a');
+            link.href = item.url;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.textContent = 'Открыть оригинал →';
+            card.appendChild(link);
+          }
+
+          feed.appendChild(card);
+        });
+      })
+      .catch(() => {
+        document.getElementById('updated').textContent = 'Лента пока пуста';
+      });
+  </script>
+</body>
+</html>

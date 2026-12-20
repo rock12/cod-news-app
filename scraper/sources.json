@@ -1,0 +1,91 @@
+{
+  "official_sites": [
+    {
+      "id": "cod_blog",
+      "name": "Call of Duty Blog",
+      "url": "https://www.callofduty.com/blog",
+      "type": "cod_blog",
+      "category": "official_site",
+      "enabled": true
+    },
+    {
+      "id": "cod_patchnotes",
+      "name": "Call of Duty Patch Notes",
+      "url": "https://www.callofduty.com/patchnotes",
+      "type": "cod_patchnotes",
+      "category": "patchnotes",
+      "enabled": true
+    },
+    {
+      "id": "ravensoftware",
+      "name": "Raven Software (Warzone)",
+      "url": "https://www.ravensoftware.com/community",
+      "type": "raven",
+      "category": "patchnotes",
+      "enabled": true
+    }
+  ],
+  "twitter_accounts": [
+    { "handle": "CallofDuty", "name": "Call of Duty", "is_official": true, "enabled": true },
+    { "handle": "CODUpdates", "name": "Call of Duty Updates", "is_official": true, "enabled": true },
+    { "handle": "Treyarch", "name": "Treyarch", "is_official": true, "enabled": true },
+    { "handle": "RavenSoftware", "name": "Raven Software", "is_official": true, "enabled": true },
+    { "handle": "InfinityWard", "name": "Infinity Ward", "is_official": true, "enabled": true },
+    { "handle": "SHGames", "name": "Sledgehammer Games", "is_official": true, "enabled": true },
+    { "handle": "BeenoxTeam", "name": "Beenox", "is_official": true, "enabled": true },
+    { "handle": "CODLeague", "name": "Call of Duty League", "is_official": true, "enabled": true },
+    { "handle": "PlayCODMobile", "name": "Call of Duty: Mobile", "is_official": true, "enabled": true },
+    { "handle": "charlieINTEL", "name": "CharlieINTEL", "is_official": false, "enabled": true },
+    { "handle": "ModernWarzone", "name": "ModernWarzone", "is_official": false, "enabled": true },
+    { "handle": "DETONATEDcom", "name": "DETONATED", "is_official": false, "enabled": true },
+    { "handle": "WarzoneUpdates", "name": "Warzone Updates", "is_official": false, "enabled": true },
+    { "handle": "TheGhostOfHope", "name": "TheGhostOfHope (Инсайдер)", "is_official": false, "is_leak": true, "enabled": true },
+    { "handle": "BobNetworkUK", "name": "BobNetworkUK (Датамайнер)", "is_official": false, "is_leak": true, "enabled": true },
+    { "handle": "HeyImAlaix", "name": "Alaix (Датамайнер)", "is_official": false, "is_leak": true, "enabled": true },
+    { "handle": "RealitysUK", "name": "RealitysUK (Датамайнер)", "is_official": false, "is_leak": true, "enabled": true },
+    { "handle": "TheMW2Ghost", "name": "TheMW2Ghost (Инсайдер)", "is_official": false, "is_leak": true, "enabled": true },
+    { "handle": "WZStatsGG", "name": "WZStats.gg (Мета)", "is_official": false, "enabled": true },
+    { "handle": "TrueGameData", "name": "TrueGameData (Статы)", "is_official": false, "enabled": true },
+    { "handle": "CODMunityGG", "name": "CODMunity (Лоудауты)", "is_official": false, "enabled": true },
+    { "handle": "ZombiesIntel", "name": "Zombies Intel", "is_official": false, "enabled": true },
+    { "handle": "CODWarfareForum", "name": "COD Warfare Forum", "is_official": false, "enabled": true }
+  ],
+  "twitter_search_queries": [
+    "Call of Duty news",
+    "Warzone update",
+    "Black Ops 6",
+    "Call of Duty leak",
+    "Warzone datamine",
+    "CoD rumor"
+  ],
+  "rss_feeds": [
+    {
+      "id": "charlieintel_rss",
+      "name": "CharlieINTEL (Сайт)",
+      "url": "https://www.charlieintel.com/feed/",
+      "category": "community",
+      "enabled": true
+    },
+    {
+      "id": "dexerto_cod_rss",
+      "name": "Dexerto CoD",
+      "url": "https://www.dexerto.com/call-of-duty/feed/",
+      "category": "community",
+      "enabled": true
+    },
+    {
+      "id": "dotesports_cod_rss",
+      "name": "Dot Esports CoD",
+      "url": "https://dotesports.com/call-of-duty/feed",
+      "category": "community",
+      "enabled": true
+    }
+  ],
+  "nitter_instances": [
+    "https://nitter.privacydev.net",
+    "https://nitter.poast.org",
+    "https://nitter.net",
+    "https://xcancel.com"
+  ],
+  "max_items": 250
+}
