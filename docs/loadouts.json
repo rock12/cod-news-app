@@ -1,0 +1,186 @@
+{
+  "updated_at": "2026-12-20T11:30:08.555333+00:00",
+  "total": 6,
+  "loadouts": [
+    {
+      "id": "xm4_long_range",
+      "weapon": "XM4",
+      "weapon_class": "AR",
+      "tier": "META",
+      "role_ru": "Дальняя дистанция",
+      "source": "WZStats / Мета",
+      "attachments": [
+        {
+          "slot": "Оптика",
+          "name": "Willis 3x"
+        },
+        {
+          "slot": "Дуло",
+          "name": "Compensator / Suppressor"
+        },
+        {
+          "slot": "Ствол",
+          "name": "Reinforced Barrel"
+        },
+        {
+          "slot": "Подствол",
+          "name": "Vertical Foregrip"
+        },
+        {
+          "slot": "Магазин",
+          "name": "Extended Mag II"
+        }
+      ]
+    },
+    {
+      "id": "jackal_pdw_smg",
+      "weapon": "Jackal PDW",
+      "weapon_class": "SMG",
+      "tier": "META",
+      "role_ru": "Ближний бой",
+      "source": "WZStats / Мета",
+      "attachments": [
+        {
+          "slot": "Дуло",
+          "name": "Compensator"
+        },
+        {
+          "slot": "Ствол",
+          "name": "Long Barrel"
+        },
+        {
+          "slot": "Подствол",
+          "name": "Ranger Foregrip"
+        },
+        {
+          "slot": "Магазин",
+          "name": "Extended Mag I"
+        },
+        {
+          "slot": "Задняя рукоятка",
+          "name": "Ergonomic Grip"
+        }
+      ]
+    },
+    {
+      "id": "c9_smg",
+      "weapon": "C9",
+      "weapon_class": "SMG",
+      "tier": "META",
+      "role_ru": "Ближний бой / Мобильность",
+      "source": "CODMunity / Мета",
+      "attachments": [
+        {
+          "slot": "Дуло",
+          "name": "Suppressor"
+        },
+        {
+          "slot": "Ствол",
+          "name": "Long Barrel"
+        },
+        {
+          "slot": "Подствол",
+          "name": "Ranger Foregrip"
+        },
+        {
+          "slot": "Магазин",
+          "name": "Extended Mag II"
+        },
+        {
+          "slot": "Приклад",
+          "name": "No Stock / Balanced Stock"
+        }
+      ]
+    },
+    {
+      "id": "kar98k_sniper",
+      "weapon": "Kar98k",
+      "weapon_class": "Sniper",
+      "tier": "META",
+      "role_ru": "Ваншот-снайперка",
+      "source": "WZStats / Мета",
+      "attachments": [
+        {
+          "slot": "Дуло",
+          "name": "Sonic Suppressor L"
+        },
+        {
+          "slot": "Ствол",
+          "name": "Prazisionsgewehr 762 Long Barrel"
+        },
+        {
+          "slot": "Оптика",
+          "name": "Range Caller V3.4"
+        },
+        {
+          "slot": "Приклад",
+          "name": "No Stock"
+        },
+        {
+          "slot": "Боеприпасы",
+          "name": "7.92x57mm High Grain"
+        }
+      ]
+    },
+    {
+      "id": "gpr91_ar",
+      "weapon": "GPR 91",
+      "weapon_class": "AR",
+      "tier": "A-Tier",
+      "role_ru": "Дальняя дистанция / Низкая отдача",
+      "source": "TrueGameData",
+      "attachments": [
+        {
+          "slot": "Оптика",
+          "name": "Jason Armory 2x / Willis 3x"
+        },
+        {
+          "slot": "Дуло",
+          "name": "Ported Compensator"
+        },
+        {
+          "slot": "Ствол",
+          "name": "Reinforced Barrel"
+        },
+        {
+          "slot": "Подствол",
+          "name": "Vertical Foregrip"
+        },
+        {
+          "slot": "Магазин",
+          "name": "Extended Mag II"
+        }
+      ]
+    },
+    {
+      "id": "xmg_lmg",
+      "weapon": "XMG",
+      "weapon_class": "LMG",
+      "tier": "A-Tier",
+      "role_ru": "Удержание позиций / Дальняя",
+      "source": "WZStats",
+      "attachments": [
+        {
+          "slot": "Оптика",
+          "name": "Willis 3x"
+        },
+        {
+          "slot": "Дуло",
+          "name": "Compensator"
+        },
+        {
+          "slot": "Ствол",
+          "name": "Reinforced Barrel"
+        },
+        {
+          "slot": "Подствол",
+          "name": "Vertical Foregrip"
+        },
+        {
+          "slot": "Приклад",
+          "name": "Buffer Weight Stock"
+        }
+      ]
+    }
+  ]
+}
