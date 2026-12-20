@@ -1,184 +1,64 @@
 {
-  "updated_at": "2026-12-20T11:30:08.555333+00:00",
-  "total": 6,
+  "updated_at": "2026-12-20T11:44:32.647621+00:00",
+  "total": 2,
   "loadouts": [
     {
-      "id": "xm4_long_range",
-      "weapon": "XM4",
+      "id": "warzone_2026_ar_meta",
+      "weapon": "Мета Штурмовая (Warzone 2026)",
       "weapon_class": "AR",
       "tier": "META",
-      "role_ru": "Дальняя дистанция",
-      "source": "WZStats / Мета",
+      "role_ru": "Дальняя дистанция / MW4 · Warzone",
+      "source": "Warzone Meta",
       "attachments": [
         {
           "slot": "Оптика",
-          "name": "Willis 3x"
+          "name": "2.5x / 3x Оптический прицел"
         },
         {
           "slot": "Дуло",
-          "name": "Compensator / Suppressor"
+          "name": "Компенсатор / Глушитель"
         },
         {
           "slot": "Ствол",
-          "name": "Reinforced Barrel"
+          "name": "Удлиненный тяжелый ствол"
         },
         {
           "slot": "Подствол",
-          "name": "Vertical Foregrip"
+          "name": "Вертикальная рукоятка"
         },
         {
           "slot": "Магазин",
-          "name": "Extended Mag II"
+          "name": "Увеличенный магазин (45–60 патр.)"
         }
       ]
     },
     {
-      "id": "jackal_pdw_smg",
-      "weapon": "Jackal PDW",
-      "weapon_class": "SMG",
-      "tier": "META",
-      "role_ru": "Ближний бой",
-      "source": "WZStats / Мета",
-      "attachments": [
-        {
-          "slot": "Дуло",
-          "name": "Compensator"
-        },
-        {
-          "slot": "Ствол",
-          "name": "Long Barrel"
-        },
-        {
-          "slot": "Подствол",
-          "name": "Ranger Foregrip"
-        },
-        {
-          "slot": "Магазин",
-          "name": "Extended Mag I"
-        },
-        {
-          "slot": "Задняя рукоятка",
-          "name": "Ergonomic Grip"
-        }
-      ]
-    },
-    {
-      "id": "c9_smg",
-      "weapon": "C9",
+      "id": "warzone_2026_smg_meta",
+      "weapon": "Мета ПП (Warzone 2026)",
       "weapon_class": "SMG",
       "tier": "META",
       "role_ru": "Ближний бой / Мобильность",
-      "source": "CODMunity / Мета",
+      "source": "Warzone Meta",
       "attachments": [
         {
           "slot": "Дуло",
-          "name": "Suppressor"
+          "name": "Компенсатор"
         },
         {
           "slot": "Ствол",
-          "name": "Long Barrel"
+          "name": "Удлиненный ствол"
         },
         {
           "slot": "Подствол",
-          "name": "Ranger Foregrip"
+          "name": "Рукоятка контроля отдачи"
         },
         {
           "slot": "Магазин",
-          "name": "Extended Mag II"
+          "name": "Увеличенный магазин"
         },
         {
           "slot": "Приклад",
-          "name": "No Stock / Balanced Stock"
-        }
-      ]
-    },
-    {
-      "id": "kar98k_sniper",
-      "weapon": "Kar98k",
-      "weapon_class": "Sniper",
-      "tier": "META",
-      "role_ru": "Ваншот-снайперка",
-      "source": "WZStats / Мета",
-      "attachments": [
-        {
-          "slot": "Дуло",
-          "name": "Sonic Suppressor L"
-        },
-        {
-          "slot": "Ствол",
-          "name": "Prazisionsgewehr 762 Long Barrel"
-        },
-        {
-          "slot": "Оптика",
-          "name": "Range Caller V3.4"
-        },
-        {
-          "slot": "Приклад",
-          "name": "No Stock"
-        },
-        {
-          "slot": "Боеприпасы",
-          "name": "7.92x57mm High Grain"
-        }
-      ]
-    },
-    {
-      "id": "gpr91_ar",
-      "weapon": "GPR 91",
-      "weapon_class": "AR",
-      "tier": "A-Tier",
-      "role_ru": "Дальняя дистанция / Низкая отдача",
-      "source": "TrueGameData",
-      "attachments": [
-        {
-          "slot": "Оптика",
-          "name": "Jason Armory 2x / Willis 3x"
-        },
-        {
-          "slot": "Дуло",
-          "name": "Ported Compensator"
-        },
-        {
-          "slot": "Ствол",
-          "name": "Reinforced Barrel"
-        },
-        {
-          "slot": "Подствол",
-          "name": "Vertical Foregrip"
-        },
-        {
-          "slot": "Магазин",
-          "name": "Extended Mag II"
-        }
-      ]
-    },
-    {
-      "id": "xmg_lmg",
-      "weapon": "XMG",
-      "weapon_class": "LMG",
-      "tier": "A-Tier",
-      "role_ru": "Удержание позиций / Дальняя",
-      "source": "WZStats",
-      "attachments": [
-        {
-          "slot": "Оптика",
-          "name": "Willis 3x"
-        },
-        {
-          "slot": "Дуло",
-          "name": "Compensator"
-        },
-        {
-          "slot": "Ствол",
-          "name": "Reinforced Barrel"
-        },
-        {
-          "slot": "Подствол",
-          "name": "Vertical Foregrip"
-        },
-        {
-          "slot": "Приклад",
-          "name": "Buffer Weight Stock"
+          "name": "Облегченный приклад / Без приклада"
         }
       ]
     }
