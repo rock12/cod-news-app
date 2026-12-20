@@ -11,7 +11,7 @@ from fetch_loadouts import update_loadouts
 from fetch_sites import fetch_all_sites
 from fetch_twitter import fetch_all_twitter
 from models import NewsItem, utc_now_iso
-from translator import translate_to_russian
+from translator import _has_cyrillic, translate_to_russian
 
 logging.basicConfig(
     level=logging.INFO,
@@ -59,7 +59,8 @@ def main() -> None:
                 combined = f"{item.original_title} {item.original_text}".lower()
                 if any(kw in combined for kw in leak_keywords):
                     item.is_leak = True
-            if item.id in merged and merged[item.id].title_ru:
+            cached = merged.get(item.id)
+            if cached and cached.title_ru and _has_cyrillic(cached.title_ru):
                 # Keep already translated item
                 continue
             title_ru, text_ru = translate_to_russian(item.original_title, item.original_text)
@@ -67,6 +68,16 @@ def main() -> None:
             item.text_ru = text_ru
             merged[item.id] = item
             new_count += 1
+
+        # Re-translate any cached items that previously failed translation
+        for item_id, cached in list(merged.items()):
+            if not _has_cyrillic(cached.title_ru or "") or (
+                cached.original_text and not _has_cyrillic(cached.text_ru or "")
+            ):
+                title_ru, text_ru = translate_to_russian(cached.original_title, cached.original_text)
+                cached.title_ru = title_ru
+                cached.text_ru = text_ru
+                new_count += 1
 
         sorted_items = sorted(
             merged.values(),

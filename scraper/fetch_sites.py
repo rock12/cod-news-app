@@ -44,6 +44,29 @@ def _clean_text(text: str, max_len: int = 1200) -> str:
     return text
 
 
+def _fetch_article_body(url: str, http) -> str:
+    """Fetch full article paragraphs from an official site URL."""
+    try:
+        resp = http.get(url, headers=HEADERS, timeout=10)
+        if resp.status_code != 200:
+            return ""
+        soup = BeautifulSoup(resp.text, "html.parser")
+        container = soup.select_one("article, main, .blog-post, .patch-notes, .content") or soup
+        parts = []
+        for el in container.select("h2, h3, p, li"):
+            txt = re.sub(r"\s+", " ", el.get_text(" ")).strip()
+            if len(txt) < 25:
+                continue
+            if any(skip in txt.lower() for skip in ("cookie", "privacy policy", "terms of use", "all rights reserved")):
+                continue
+            parts.append(txt)
+            if sum(len(p) for p in parts) >= 2600:
+                break
+        return _clean_text("\n\n".join(parts), 3000)
+    except Exception:
+        return ""
+
+
 def fetch_cod_blog(site: dict, session: Optional[requests.Session] = None) -> List[NewsItem]:
     """Fetch articles from callofduty.com/blog (JSON endpoint or HTML fallback)."""
     http = session or requests
@@ -71,7 +94,13 @@ def fetch_cod_blog(site: dict, session: Optional[requests.Session] = None) -> Li
                 if not isinstance(rel_url, str):
                     rel_url = ""
                 url = urljoin("https://www.callofduty.com", rel_url)
-                summary = _clean_text(art.get("summary") or art.get("description") or title, 1000)
+                summary = _clean_text(art.get("summary") or art.get("description") or "", 1000)
+                if len(summary) < 80 and url:
+                    full_body = _fetch_article_body(url, http)
+                    if full_body:
+                        summary = full_body
+                if not summary:
+                    summary = title
                 raw_img = art.get("image") or art.get("thumbnail")
                 if isinstance(raw_img, dict):
                     raw_img = raw_img.get("url") or raw_img.get("src")
@@ -171,7 +200,13 @@ def fetch_generic_official_site(site: dict, session: Optional[requests.Session] 
                 continue
             seen.add(url)
             desc_el = a.select_one("p, .summary, .description")
-            desc = _clean_text(desc_el.get_text(" "), 900) if desc_el else title
+            desc = _clean_text(desc_el.get_text(" "), 900) if desc_el else ""
+            if len(desc) < 80:
+                full_body = _fetch_article_body(url, http)
+                if full_body:
+                    desc = full_body
+            if not desc:
+                desc = title
             items.append(
                 NewsItem(
                     id=make_item_id(url, title),

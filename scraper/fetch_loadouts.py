@@ -33,101 +33,45 @@ SLOT_TRANSLATIONS = {
     "underbarrel": "Подствол",
     "magazine": "Магазин",
     "rear grip": "Задняя рукоятка",
+    "grip": "Рукоятка",
     "fire mods": "Мод. огня",
     "laser": "Лазер",
     "ammunition": "Боеприпасы",
+    "ammo": "Боеприпасы",
     "comb": "Гребень",
+    "perk": "Перк",
 }
 
-STARTER_LOADOUTS: List[dict] = [
+# Актуальный резервный набор на случай, если сайты временно недоступны
+FALLBACK_LOADOUTS: List[dict] = [
     {
-        "id": "xm4_long_range",
-        "weapon": "XM4",
+        "id": "warzone_2026_ar_meta",
+        "weapon": "Мета Штурмовая (Warzone 2026)",
         "weapon_class": "AR",
         "tier": "META",
-        "role_ru": "Дальняя дистанция",
-        "source": "WZStats / Мета",
+        "role_ru": "Дальняя дистанция / MW4 · Warzone",
+        "source": "Warzone Meta",
         "attachments": [
-            {"slot": "Оптика", "name": "Willis 3x"},
-            {"slot": "Дуло", "name": "Compensator / Suppressor"},
-            {"slot": "Ствол", "name": "Reinforced Barrel"},
-            {"slot": "Подствол", "name": "Vertical Foregrip"},
-            {"slot": "Магазин", "name": "Extended Mag II"},
+            {"slot": "Оптика", "name": "2.5x / 3x Оптический прицел"},
+            {"slot": "Дуло", "name": "Компенсатор / Глушитель"},
+            {"slot": "Ствол", "name": "Удлиненный тяжелый ствол"},
+            {"slot": "Подствол", "name": "Вертикальная рукоятка"},
+            {"slot": "Магазин", "name": "Увеличенный магазин (45–60 патр.)"},
         ],
     },
     {
-        "id": "jackal_pdw_smg",
-        "weapon": "Jackal PDW",
-        "weapon_class": "SMG",
-        "tier": "META",
-        "role_ru": "Ближний бой",
-        "source": "WZStats / Мета",
-        "attachments": [
-            {"slot": "Дуло", "name": "Compensator"},
-            {"slot": "Ствол", "name": "Long Barrel"},
-            {"slot": "Подствол", "name": "Ranger Foregrip"},
-            {"slot": "Магазин", "name": "Extended Mag I"},
-            {"slot": "Задняя рукоятка", "name": "Ergonomic Grip"},
-        ],
-    },
-    {
-        "id": "c9_smg",
-        "weapon": "C9",
+        "id": "warzone_2026_smg_meta",
+        "weapon": "Мета ПП (Warzone 2026)",
         "weapon_class": "SMG",
         "tier": "META",
         "role_ru": "Ближний бой / Мобильность",
-        "source": "CODMunity / Мета",
+        "source": "Warzone Meta",
         "attachments": [
-            {"slot": "Дуло", "name": "Suppressor"},
-            {"slot": "Ствол", "name": "Long Barrel"},
-            {"slot": "Подствол", "name": "Ranger Foregrip"},
-            {"slot": "Магазин", "name": "Extended Mag II"},
-            {"slot": "Приклад", "name": "No Stock / Balanced Stock"},
-        ],
-    },
-    {
-        "id": "kar98k_sniper",
-        "weapon": "Kar98k",
-        "weapon_class": "Sniper",
-        "tier": "META",
-        "role_ru": "Ваншот-снайперка",
-        "source": "WZStats / Мета",
-        "attachments": [
-            {"slot": "Дуло", "name": "Sonic Suppressor L"},
-            {"slot": "Ствол", "name": "Prazisionsgewehr 762 Long Barrel"},
-            {"slot": "Оптика", "name": "Range Caller V3.4"},
-            {"slot": "Приклад", "name": "No Stock"},
-            {"slot": "Боеприпасы", "name": "7.92x57mm High Grain"},
-        ],
-    },
-    {
-        "id": "gpr91_ar",
-        "weapon": "GPR 91",
-        "weapon_class": "AR",
-        "tier": "A-Tier",
-        "role_ru": "Дальняя дистанция / Низкая отдача",
-        "source": "TrueGameData",
-        "attachments": [
-            {"slot": "Оптика", "name": "Jason Armory 2x / Willis 3x"},
-            {"slot": "Дуло", "name": "Ported Compensator"},
-            {"slot": "Ствол", "name": "Reinforced Barrel"},
-            {"slot": "Подствол", "name": "Vertical Foregrip"},
-            {"slot": "Магазин", "name": "Extended Mag II"},
-        ],
-    },
-    {
-        "id": "xmg_lmg",
-        "weapon": "XMG",
-        "weapon_class": "LMG",
-        "tier": "A-Tier",
-        "role_ru": "Удержание позиций / Дальняя",
-        "source": "WZStats",
-        "attachments": [
-            {"slot": "Оптика", "name": "Willis 3x"},
-            {"slot": "Дуло", "name": "Compensator"},
-            {"slot": "Ствол", "name": "Reinforced Barrel"},
-            {"slot": "Подствол", "name": "Vertical Foregrip"},
-            {"slot": "Приклад", "name": "Buffer Weight Stock"},
+            {"slot": "Дуло", "name": "Компенсатор"},
+            {"slot": "Ствол", "name": "Удлиненный ствол"},
+            {"slot": "Подствол", "name": "Рукоятка контроля отдачи"},
+            {"slot": "Магазин", "name": "Увеличенный магазин"},
+            {"slot": "Приклад", "name": "Облегченный приклад / Без приклада"},
         ],
     },
 ]
@@ -150,9 +94,52 @@ def _infer_class(text: str) -> str:
 
 
 def scrape_wzstats_meta(session: Optional[requests.Session] = None) -> List[dict]:
-    """Attempt to fetch live Warzone meta builds from wzstats.gg."""
+    """Fetch live Warzone meta builds from wzstats.gg and warzoneloadout.games."""
     http = session or requests
     builds: List[dict] = []
+
+    # 1. Try warzoneloadout.games (server-rendered HTML)
+    try:
+        resp = http.get("https://warzoneloadout.games/", headers=HEADERS, timeout=15)
+        if resp.status_code == 200:
+            soup = BeautifulSoup(resp.text, "html.parser")
+            for card in soup.select("article, .loadout-card, .weapon-card, [class*='loadout']")[:30]:
+                name_el = card.select_one("h2, h3, h4, .weapon-name, [class*='title']")
+                if not name_el:
+                    continue
+                weapon = re.sub(r"\s+", " ", name_el.get_text(" ")).strip()
+                if not weapon or len(weapon) > 45:
+                    continue
+                weapon_id = re.sub(r"[^a-z0-9]+", "_", weapon.lower()).strip("_")
+                if not weapon_id:
+                    continue
+                atts = []
+                for row in card.select("li, tr, [class*='attachment']"):
+                    txt = re.sub(r"\s+", " ", row.get_text(" ")).strip()
+                    if ":" in txt:
+                        slot, name = txt.split(":", 1)
+                        if slot.strip() and name.strip():
+                            atts.append({"slot": _translate_slot(slot), "name": name.strip()})
+                if len(atts) < 3:
+                    continue
+                builds.append(
+                    {
+                        "id": weapon_id,
+                        "weapon": weapon,
+                        "weapon_class": _infer_class(card.get_text(" ")),
+                        "tier": "META",
+                        "role_ru": "Актуальная мета Warzone (2026)",
+                        "source": "warzoneloadout.games",
+                        "attachments": atts[:8],
+                    }
+                )
+    except Exception as e:
+        logger.debug("warzoneloadout.games scrape failed: %s", e)
+
+    if builds:
+        return builds
+
+    # 2. Fallback: wzstats.gg
     try:
         resp = http.get("https://wzstats.gg/", headers=HEADERS, timeout=15)
         if resp.status_code != 200:
@@ -183,7 +170,7 @@ def scrape_wzstats_meta(session: Optional[requests.Session] = None) -> List[dict
                     "weapon": weapon,
                     "weapon_class": _infer_class(card.get_text(" ")),
                     "tier": "META",
-                    "role_ru": "Актуальная мета Warzone",
+                    "role_ru": "Актуальная мета Warzone (2026)",
                     "source": "wzstats.gg",
                     "attachments": atts[:8],
                 }
@@ -195,34 +182,35 @@ def scrape_wzstats_meta(session: Optional[requests.Session] = None) -> List[dict
 
 def update_loadouts(session: Optional[requests.Session] = None) -> None:
     LOADOUTS_OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    existing: Dict[str, dict] = {}
-    if LOADOUTS_OUTPUT_PATH.exists():
+    scraped = scrape_wzstats_meta(session=session)
+    final_map: Dict[str, dict] = {}
+
+    if scraped:
+        for item in scraped:
+            final_map[item["id"]] = item
+    elif LOADOUTS_OUTPUT_PATH.exists():
         try:
             raw = json.loads(LOADOUTS_OUTPUT_PATH.read_text(encoding="utf-8"))
-            for item in raw.get("loadouts") or []:
-                if isinstance(item, dict) and item.get("id"):
-                    existing[item["id"]] = item
+            for item in raw.get("loadouts", []):
+                if item.get("id") not in ("xm4_long_range", "jackal_pdw_smg", "c9_smg", "kar98k_sniper", "gpr91_ar", "xmg_lmg"):
+                    final_map[item["id"]] = item
         except Exception:
             pass
 
-    if not existing:
-        for item in STARTER_LOADOUTS:
-            existing[item["id"]] = item
-
-    scraped = scrape_wzstats_meta(session=session)
-    for item in scraped:
-        existing[item["id"]] = item
+    if not final_map:
+        for item in FALLBACK_LOADOUTS:
+            final_map[item["id"]] = item
 
     payload = {
         "updated_at": utc_now_iso(),
-        "total": len(existing),
-        "loadouts": list(existing.values()),
+        "total": len(final_map),
+        "loadouts": list(final_map.values()),
     }
     LOADOUTS_OUTPUT_PATH.write_text(
         json.dumps(payload, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
-    logger.info("Saved %d weapon loadouts to %s", len(existing), LOADOUTS_OUTPUT_PATH)
+    logger.info("Saved %d weapon loadouts to %s", len(final_map), LOADOUTS_OUTPUT_PATH)
 
 
 if __name__ == "__main__":

@@ -227,18 +227,6 @@ fun NewsScreen(repository: NewsRepository) {
         NewsDetailSheet(
             item = item,
             onDismiss = { selectedItem = null },
-            onOpenUrl = { url ->
-                val trimmed = url.trim()
-                if (!trimmed.startsWith("http://") && !trimmed.startsWith("https://")) {
-                    Toast.makeText(context, "Некорректная ссылка", Toast.LENGTH_SHORT).show()
-                } else {
-                    runCatching {
-                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(trimmed)))
-                    }.onFailure {
-                        Toast.makeText(context, "Не найден браузер для открытия ссылки", Toast.LENGTH_SHORT).show()
-                    }
-                }
-            },
             onShare = { news ->
                 runCatching {
                     val shareIntent = Intent(Intent.ACTION_SEND).apply {
@@ -369,11 +357,8 @@ private fun NewsCard(
 private fun NewsDetailSheet(
     item: NewsItem,
     onDismiss: () -> Unit,
-    onOpenUrl: (String) -> Unit,
     onShare: (NewsItem) -> Unit
 ) {
-    var showOriginal by remember(item.id) { mutableStateOf(false) }
-
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         containerColor = CodSurface
@@ -393,7 +378,7 @@ private fun NewsDetailSheet(
             )
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = if (showOriginal) item.originalTitle else item.titleRu,
+                text = item.titleRu,
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
                 color = CodTextPrimary
@@ -412,35 +397,28 @@ private fun NewsDetailSheet(
                 Spacer(modifier = Modifier.height(12.dp))
             }
             Text(
-                text = if (showOriginal) item.originalText else item.textRu,
+                text = item.textRu,
                 style = MaterialTheme.typography.bodyLarge,
                 color = CodTextPrimary
             )
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(18.dp))
             Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
-                OutlinedButton(
-                    onClick = { showOriginal = !showOriginal },
-                    modifier = Modifier.weight(1f)
-                ) {
-                    Text(if (showOriginal) "На русском" else "Оригинал")
-                }
                 OutlinedButton(
                     onClick = { onShare(item) },
                     modifier = Modifier.weight(1f)
                 ) {
                     Text("Поделиться")
                 }
-            }
-            Spacer(modifier = Modifier.height(8.dp))
-            Button(
-                onClick = { onOpenUrl(item.url) },
-                colors = ButtonDefaults.buttonColors(containerColor = CodOrange, contentColor = CodBg),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text("Открыть источник", fontWeight = FontWeight.Bold)
+                Button(
+                    onClick = onDismiss,
+                    colors = ButtonDefaults.buttonColors(containerColor = CodOrange, contentColor = CodBg),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text("Закрыть", fontWeight = FontWeight.Bold)
+                }
             }
         }
     }
