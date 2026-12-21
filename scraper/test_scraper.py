@@ -232,24 +232,90 @@ class TestScraperAuditFixes(unittest.TestCase):
         text = """
 Best AXION Loadout for Warzone Battle Royale in Season 1 Reloaded
 Long Range
-Final build
+Final
+build
+Preview your Long Range build at an Armory milestone
 LOCUS PX3 CANTED
 Optic
+Level 20
 FSS IS300
 Muzzle
+Level 27
 CRONEN DC-FORGE 40
 Barrel
+Level 40
 100 ROUND DRUM
 Magazine
+Level 37
 TA HARROW STOCK
 Stock
+Level 1
+Sniper Support
+Final
+build
+MATUZEK S5-BRACE
+Barrel
 Best AXION Loadout for Warzone Resurgence in Season 1 Reloaded
 """
         attachments = fetch_loadouts._extract_warzone_attachments(text)
+        names = [item["name"] for item in attachments]
+        slots = [item["slot"] for item in attachments]
         self.assertEqual(len(attachments), 5)
         self.assertEqual(attachments[0]["slot"], "Оптика")
         self.assertEqual(attachments[1]["name"], "FSS IS300")
         self.assertEqual(attachments[0]["name"], "LOCUS PX3 CANTED")
+        self.assertEqual(slots.count("Дуло"), 1)
+        self.assertNotIn("Final", names)
+        self.assertNotIn("build", names)
+        self.assertNotIn("MATUZEK S5-BRACE", names)
+        self.assertEqual(len(slots), len(set(slots)))
+
+    def test_extract_warzone_attachments_infers_missing_slot_labels(self):
+        text = """
+Best CSG-35 Loadout for Warzone Battle Royale in Season 2
+Final
+build
+EXP FORAGE-HVY
+Muzzle
+40 ROUND MAG
+MATUZEK FIRE-PRO
+Rear Grip
+Level 38
+XRK SLIGHT STOCK
+Stock
+SA LAZ-500
+Best CSG-35 Loadout for Warzone Resurgence in Season 2
+"""
+        attachments = fetch_loadouts._extract_warzone_attachments(text)
+        by_slot = {item["slot"]: item["name"] for item in attachments}
+        self.assertEqual(by_slot["Дуло"], "EXP FORAGE-HVY")
+        self.assertEqual(by_slot["Магазин"], "40 ROUND MAG")
+        self.assertEqual(by_slot["Задняя рукоятка"], "MATUZEK FIRE-PRO")
+        self.assertEqual(by_slot["Приклад"], "XRK SLIGHT STOCK")
+        self.assertEqual(by_slot["Лазер"], "SA LAZ-500")
+        self.assertEqual(len(attachments), 5)
+
+    def test_sanitize_attachments_drops_duplicate_muzzle_junk(self):
+        cleaned = fetch_loadouts.sanitize_attachments(
+            [
+                {"slot": "Дуло", "name": "Final"},
+                {"slot": "Дуло", "name": "build"},
+                {"slot": "Дуло", "name": "Close Range"},
+                {"slot": "Оптика", "name": "LOCUS PX3 CANTED"},
+                {"slot": "Дуло", "name": "FSS IS300"},
+                {"slot": "Ствол", "name": "CRONEN DC-FORGE 40"},
+                {"slot": "Ствол", "name": "MATUZEK S5-BRACE"},
+                {"slot": "Дуло", "name": "Season 1 Reloaded"},
+            ]
+        )
+        self.assertEqual(
+            cleaned,
+            [
+                {"slot": "Оптика", "name": "LOCUS PX3 CANTED"},
+                {"slot": "Дуло", "name": "FSS IS300"},
+                {"slot": "Ствол", "name": "CRONEN DC-FORGE 40"},
+            ],
+        )
 
     def test_fetch_cod_blog_handles_dict_image_without_crashing(self):
         fake_resp = types.SimpleNamespace(

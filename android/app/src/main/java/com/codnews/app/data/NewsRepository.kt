@@ -43,6 +43,20 @@ class NewsRepository(private val context: Context) {
         private const val KEY_BOOKMARKS = "bookmarks"
         private const val AUTO_FETCH_INTERVAL_MS = 15 * 60 * 1000L
         const val DEFAULT_FEED_URL = "https://rock12.github.io/cod-news-app/news.json"
+        private val JUNK_ATTACHMENT_NAMES = setOf(
+            "final",
+            "build",
+            "final build",
+            "close range",
+            "long range",
+            "sniper",
+            "sniper support",
+            "apex",
+            "wager match",
+            "versatile",
+            "season 1 reloaded",
+            "season 2"
+        )
     }
 
     fun getFeedUrl(): String {
@@ -448,15 +462,16 @@ class NewsRepository(private val context: Context) {
             if (id.startsWith("warzone_2026") || weapon.contains("Warzone 2026", ignoreCase = true)) continue
             val attsArr = obj.optJSONArray("attachments")
             val atts = mutableListOf<AttachmentItem>()
+            val seenSlots = HashSet<String>()
             if (attsArr != null) {
                 for (j in 0 until attsArr.length()) {
                     val a = attsArr.optJSONObject(j) ?: continue
-                    atts.add(
-                        AttachmentItem(
-                            slot = a.safeString("slot"),
-                            name = Translator.translateAttachmentName(a.safeString("name"))
-                        )
-                    )
+                    val slot = a.safeString("slot")
+                    val name = Translator.translateAttachmentName(a.safeString("name"))
+                    if (!isUsefulAttachment(slot, name)) continue
+                    val slotKey = slot.lowercase()
+                    if (!seenSlots.add(slotKey)) continue
+                    atts.add(AttachmentItem(slot = slot, name = name))
                 }
             }
             val tier = normalizeLoadoutTier(obj.safeString("tier", "META"))
@@ -495,5 +510,15 @@ class NewsRepository(private val context: Context) {
         "A" -> 1
         "B" -> 2
         else -> 9
+    }
+
+    private fun isUsefulAttachment(slot: String, name: String): Boolean {
+        if (slot.isBlank() || name.isBlank()) return false
+        val low = name.trim().lowercase()
+        if (low in JUNK_ATTACHMENT_NAMES) return false
+        if (low.startsWith("season ") || low.startsWith("preview your") || low.startsWith("level ")) {
+            return false
+        }
+        return true
     }
 }

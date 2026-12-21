@@ -32,6 +32,12 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Check stable signing key
+        working-directory: android
+        run: |
+          test -f keystore/cod-news.p12
+          test -f keystore/keystore.properties
+
       - name: Build Debug APK
         working-directory: android
         env:

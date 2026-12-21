@@ -573,7 +573,7 @@ def _public_loadout(item: dict) -> dict:
         "tier": item["tier"],
         "role_ru": item["role_ru"],
         "source": item.get("source") or "WZStats · MW4 Warzone",
-        "attachments": translate_attachments(item["attachments"]),
+        "attachments": translate_attachments(sanitize_attachments(item["attachments"])),
     }
 
 
@@ -590,6 +590,73 @@ def _extract_warzone_tier(text: str) -> Optional[str]:
     if not match:
         return None
     return _normalize_tier(match.group(1))
+
+
+ROLE_LABELS = {
+    "long range",
+    "close range",
+    "sniper",
+    "sniper support",
+    "apex",
+    "wager match",
+    "versatile",
+    "mid range",
+    "mid-range",
+}
+
+JUNK_ATTACHMENT_NAMES = {
+    "final",
+    "build",
+    "final build",
+    "updated on",
+    "season 1",
+    "season 1 reloaded",
+    "season 2",
+    "warzone",
+    "battle royale",
+    "resurgence",
+}
+
+
+def _is_junk_attachment_name(name: str) -> bool:
+    low = re.sub(r"\s+", " ", (name or "").strip().lower())
+    if not low:
+        return True
+    if low in JUNK_ATTACHMENT_NAMES or low in ROLE_LABELS:
+        return True
+    if low.startswith("preview your") or low.startswith("up to date"):
+        return True
+    if low.startswith("level ") or low.startswith("updated on") or low.startswith("in season"):
+        return True
+    if re.fullmatch(r"season \d+(?:\s+reloaded)?", low):
+        return True
+    if low.startswith("best ") and "loadout" in low:
+        return True
+    return False
+
+
+def sanitize_attachments(attachments: List[dict]) -> List[dict]:
+    cleaned: List[dict] = []
+    seen_slots = set()
+    seen_names = set()
+    for att in attachments:
+        slot = str(att.get("slot") or "").strip()
+        name = str(att.get("name") or "").strip()
+        if not slot or _is_junk_attachment_name(name):
+            continue
+        slot_key = slot.lower()
+        name_key = name.lower()
+        if slot_key in seen_slots or name_key in seen_names:
+            continue
+        seen_slots.add(slot_key)
+        seen_names.add(name_key)
+        cleaned.append({"slot": slot, "name": name})
+    return cleaned[:8]
+
+
+def attachments_look_valid(attachments: List[dict]) -> bool:
+    cleaned = sanitize_attachments(attachments)
+    return len(cleaned) >= 3
 
 
 def _extract_warzone_attachments(text: str) -> List[dict]:
@@ -610,55 +677,65 @@ def _extract_warzone_attachments(text: str) -> List[dict]:
         flags=re.I,
     )
     block = rest[: end.start()] if end else rest[:1200]
-    lines = [re.sub(r"\s+", " ", line).strip() for line in block.splitlines()]
-    lines = [line for line in lines if line]
+    raw_lines = [re.sub(r"\s+", " ", line).strip() for line in block.splitlines()]
+    lines = [line for line in raw_lines if line]
 
     attachments: List[dict] = []
     pending_name: Optional[str] = None
-    skip_tokens = {
-        "final build",
-        "long range",
-        "sniper",
-        "sniper support",
-        "apex",
-        "wager match",
-        "versatile",
-        "updated on",
-    }
+    seen_final_build = False
+    index = 0
 
-    for line in lines:
+    def flush_pending() -> None:
+        nonlocal pending_name
+        if not pending_name:
+            return
+        inferred = _infer_slot(pending_name)
+        if inferred and not _is_junk_attachment_name(pending_name):
+            attachments.append({"slot": inferred, "name": pending_name})
+        pending_name = None
+
+    while index < len(lines):
+        line = lines[index]
         low = line.lower()
-        if low in skip_tokens or low.startswith("preview your") or low.startswith("up to date"):
+
+        if low == "final" and index + 1 < len(lines) and lines[index + 1].lower() == "build":
+            if seen_final_build and attachments:
+                break
+            seen_final_build = True
+            pending_name = None
+            index += 2
             continue
-        if low.startswith("level ") or low.startswith("updated on") or low.startswith("in season"):
+        if low == "final build":
+            if seen_final_build and attachments:
+                break
+            seen_final_build = True
+            pending_name = None
+            index += 1
             continue
+
+        if attachments and (low in ROLE_LABELS or low.startswith("up to date")):
+            break
+
+        if _is_junk_attachment_name(line) or low in ROLE_LABELS:
+            index += 1
+            continue
+
         if low in SLOT_LABELS:
-            if pending_name:
+            if pending_name and not _is_junk_attachment_name(pending_name):
                 attachments.append({"slot": SLOT_LABELS[low], "name": pending_name})
-                pending_name = None
+            pending_name = None
+            index += 1
             continue
-        if pending_name:
-            attachments.append({"slot": _infer_slot(pending_name), "name": pending_name})
+
+        flush_pending()
         pending_name = line
+        index += 1
 
-    if pending_name:
-        attachments.append({"slot": _infer_slot(pending_name), "name": pending_name})
-
-    cleaned = []
-    seen = set()
-    for att in attachments:
-        name = att["name"].strip()
-        if not name or name.lower() in skip_tokens:
-            continue
-        key = (att["slot"], name.lower())
-        if key in seen:
-            continue
-        seen.add(key)
-        cleaned.append({"slot": att["slot"], "name": name})
-    return cleaned[:8]
+    flush_pending()
+    return sanitize_attachments(attachments)
 
 
-def _infer_slot(name: str) -> str:
+def _infer_slot(name: str) -> Optional[str]:
     low = name.lower()
     if any(k in low for k in ("optic", "canted", "holo", "dot", "7x", "scope")):
         return "Оптика"
@@ -672,11 +749,36 @@ def _infer_slot(name: str) -> str:
         return "Боеприпасы"
     if "bolt" in low:
         return "Затвор"
+    if any(k in low for k in ("rear grip", "fire-pro", "c-wrap", "iron guard")):
+        return "Задняя рукоятка"
     if any(k in low for k in ("grip", "hand stop")):
         return "Подствол"
     if any(k in low for k in ("barrel", "mm", '"')):
         return "Ствол"
-    return "Дуло"
+    if any(
+        k in low
+        for k in (
+            "suppressor",
+            "choke",
+            "muzzle",
+            "brake",
+            "compensator",
+            "flash",
+            "mono",
+            "silencer",
+            "forage",
+            "is300",
+            "undertow",
+            "multical",
+            "herder",
+            "overstrike",
+            "recon",
+            "retort",
+            "hoc-",
+        )
+    ):
+        return "Дуло"
+    return None
 
 
 def scrape_mw4_weapon_page(slug: str, session: Optional[requests.Session] = None) -> Optional[dict]:
@@ -689,7 +791,7 @@ def scrape_mw4_weapon_page(slug: str, session: Optional[requests.Session] = None
         soup = BeautifulSoup(resp.text, "html.parser")
         text = soup.get_text("\n")
         attachments = _extract_warzone_attachments(text)
-        if len(attachments) < 3:
+        if not attachments_look_valid(attachments):
             return None
         return {
             "tier": _extract_warzone_tier(text),
@@ -710,7 +812,7 @@ def scrape_wzstats_meta(session: Optional[requests.Session] = None) -> List[dict
         merged = dict(item)
         if live_enabled:
             scraped = scrape_mw4_weapon_page(item["slug"], session=session)
-            if scraped:
+            if scraped and attachments_look_valid(scraped["attachments"]):
                 consecutive_failures = 0
                 merged["attachments"] = scraped["attachments"]
                 merged["source"] = scraped["source"]
