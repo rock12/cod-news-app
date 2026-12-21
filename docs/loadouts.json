@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T08:10:19.936046+00:00",
+  "updated_at": "2026-12-21T09:03:05.519790+00:00",
   "game": "Modern Warfare 4 · Warzone",
   "season": "Сезон 1: перезагрузка",
   "total": 28,
@@ -13,8 +13,16 @@
       "source": "WZStats · MW4 Warzone",
       "attachments": [
         {
+          "slot": "Дуло",
+          "name": "Final"
+        },
+        {
+          "slot": "Дуло",
+          "name": "build"
+        },
+        {
           "slot": "Оптика",
-          "name": "Locus PX3 Canted"
+          "name": "LOCUS PX3 CANTED"
         },
         {
           "slot": "Дуло",
@@ -22,7 +30,7 @@
         },
         {
           "slot": "Ствол",
-          "name": "Cronen DC-Forge 40"
+          "name": "CRONEN DC-FORGE 40"
         },
         {
           "slot": "Магазин",
@@ -30,7 +38,11 @@
         },
         {
           "slot": "Приклад",
-          "name": "TA Harrow приклад"
+          "name": "TA HARROW приклад"
+        },
+        {
+          "slot": "Ствол",
+          "name": "MATUZEK S5-BRACE"
         }
       ]
     },
@@ -43,8 +55,16 @@
       "source": "WZStats · MW4 Warzone",
       "attachments": [
         {
+          "slot": "Дуло",
+          "name": "Final"
+        },
+        {
+          "slot": "Дуло",
+          "name": "build"
+        },
+        {
           "slot": "Оптика",
-          "name": "Locus PX3 Canted"
+          "name": "LOCUS PX3 CANTED"
         },
         {
           "slot": "Дуло",
@@ -52,7 +72,7 @@
         },
         {
           "slot": "Ствол",
-          "name": "Hanbit Lightning-7 465mm"
+          "name": "HANBIT LIGHTNING-7 465MM"
         },
         {
           "slot": "Магазин",
@@ -61,6 +81,10 @@
         {
           "slot": "Боеприпасы",
           "name": "5.56 NATO высокоскоростные"
+        },
+        {
+          "slot": "Дуло",
+          "name": "Season 1 Reloaded"
         }
       ]
     },
@@ -74,7 +98,19 @@
       "attachments": [
         {
           "slot": "Дуло",
-          "name": "EXP Forage-HVY"
+          "name": "Close Range"
+        },
+        {
+          "slot": "Дуло",
+          "name": "Final"
+        },
+        {
+          "slot": "Дуло",
+          "name": "build"
+        },
+        {
+          "slot": "Дуло",
+          "name": "EXP FORAGE-HVY"
         },
         {
           "slot": "Магазин",
@@ -82,15 +118,15 @@
         },
         {
           "slot": "Задняя рукоятка",
-          "name": "Matuzek Fire-Pro"
+          "name": "MATUZEK FIRE-PRO"
         },
         {
           "slot": "Приклад",
-          "name": "XRK Slight приклад"
+          "name": "XRK SLIGHT приклад"
         },
         {
           "slot": "Лазер",
-          "name": "SA Laz-500"
+          "name": "SA LAZ-500"
         }
       ]
     },
@@ -103,24 +139,36 @@
       "source": "WZStats · MW4 Warzone",
       "attachments": [
         {
+          "slot": "Дуло",
+          "name": "Close Range"
+        },
+        {
+          "slot": "Дуло",
+          "name": "Final"
+        },
+        {
+          "slot": "Дуло",
+          "name": "build"
+        },
+        {
           "slot": "Оптика",
-          "name": "SZ Prima-4 Dot"
+          "name": "SZ PRIMA-4 DOT"
         },
         {
           "slot": "Ствол",
-          "name": "Hanbit Chimmuk-Intr"
+          "name": "HANBIT CHIMMUK-INTR"
         },
         {
           "slot": "Подствол",
-          "name": "FSS Tac90 рукоятка"
+          "name": "FSS TAC90 рукоятка"
         },
         {
           "slot": "Приклад",
-          "name": "MT-L5 Jinhwa"
+          "name": "MT-L5 JINHWA"
         },
         {
           "slot": "Лазер",
-          "name": "Schlager VISIV-5"
+          "name": "SCHLAGER VISIV-5"
         }
       ]
     },
@@ -134,23 +182,35 @@
       "attachments": [
         {
           "slot": "Дуло",
-          "name": "Gauge-12 Mono"
+          "name": "Final"
+        },
+        {
+          "slot": "Дуло",
+          "name": "build"
+        },
+        {
+          "slot": "Дуло",
+          "name": "GAUGE-12 MONO"
         },
         {
           "slot": "Ствол",
-          "name": "Haebang RMT762 29\""
+          "name": "HAEBANG RMT762 29\""
         },
         {
           "slot": "Приклад",
-          "name": "Bruen KG-7 Mk.IV"
+          "name": "BRUEN KG-7 MK. IV"
         },
         {
           "slot": "Лазер",
-          "name": "XRK Clutch-LS"
+          "name": "XRK CLUTCH-LS"
         },
         {
           "slot": "Боеприпасы",
-          "name": "7.62x54mmR высокоскоростные"
+          "name": "7.62X54MMR высокоскоростные"
+        },
+        {
+          "slot": "Дуло",
+          "name": "Season 1 Reloaded"
         }
       ]
     },
@@ -163,24 +223,36 @@
       "source": "WZStats · MW4 Warzone",
       "attachments": [
         {
-          "slot": "Оптика",
-          "name": "Schlager 7X"
+          "slot": "Дуло",
+          "name": "Final"
         },
         {
           "slot": "Дуло",
-          "name": "FTAC Silent Recon"
+          "name": "build"
+        },
+        {
+          "slot": "Оптика",
+          "name": "SCHLAGER 7X"
+        },
+        {
+          "slot": "Дуло",
+          "name": "FTAC SILENT RECON"
         },
         {
           "slot": "Ствол",
-          "name": "Mosin K025 ствол"
+          "name": "MOSIN K025 ствол"
         },
         {
           "slot": "Лазер",
-          "name": "XRK Clutch-LS"
+          "name": "XRK CLUTCH-LS"
         },
         {
           "slot": "Боеприпасы",
-          "name": "7.62x54mmR высокоскоростные"
+          "name": "7.62X54MMR высокоскоростные"
+        },
+        {
+          "slot": "Дуло",
+          "name": "Season 1 Reloaded"
         }
       ]
     },
@@ -193,8 +265,16 @@
       "source": "WZStats · MW4 Warzone",
       "attachments": [
         {
+          "slot": "Дуло",
+          "name": "Final"
+        },
+        {
+          "slot": "Дуло",
+          "name": "build"
+        },
+        {
           "slot": "Оптика",
-          "name": "Locus PX3 Canted"
+          "name": "LOCUS PX3 CANTED"
         },
         {
           "slot": "Дуло",
@@ -202,7 +282,7 @@
         },
         {
           "slot": "Ствол",
-          "name": "IO-556 Tac 18\""
+          "name": "IO-556 TAC 18\""
         },
         {
           "slot": "Магазин",
@@ -210,7 +290,11 @@
         },
         {
           "slot": "Приклад",
-          "name": "FT Stalwart MK2"
+          "name": "FT STALWART MK2"
+        },
+        {
+          "slot": "Дуло",
+          "name": "FSS IS40"
         }
       ]
     },
@@ -223,8 +307,20 @@
       "source": "WZStats · MW4 Warzone",
       "attachments": [
         {
+          "slot": "Дуло",
+          "name": "Final"
+        },
+        {
+          "slot": "Дуло",
+          "name": "build"
+        },
+        {
+          "slot": "Дуло",
+          "name": "HYEON AUTO"
+        },
+        {
           "slot": "Оптика",
-          "name": "Locus PX3 Canted"
+          "name": "LOCUS PX3 CANTED"
         },
         {
           "slot": "Дуло",
@@ -232,7 +328,7 @@
         },
         {
           "slot": "Ствол",
-          "name": "Mugi Seungri-OP 609mm"
+          "name": "MUGI SEUNGRI-OP 609MM"
         },
         {
           "slot": "Магазин",
@@ -253,16 +349,24 @@
       "source": "WZStats · MW4 Warzone",
       "attachments": [
         {
-          "slot": "Оптика",
-          "name": "Locus PX3 Canted"
+          "slot": "Дуло",
+          "name": "Final"
         },
         {
           "slot": "Дуло",
-          "name": "Gauge-12 Mono"
+          "name": "build"
+        },
+        {
+          "slot": "Оптика",
+          "name": "LOCUS PX3 CANTED"
+        },
+        {
+          "slot": "Дуло",
+          "name": "GAUGE-12 MONO"
         },
         {
           "slot": "Ствол",
-          "name": "Haebang MT-414mm"
+          "name": "HAEBANG MT-414MM"
         },
         {
           "slot": "Магазин",
@@ -270,7 +374,11 @@
         },
         {
           "slot": "Приклад",
-          "name": "Hanbit Blitz V.9"
+          "name": "HANBIT BLITZ V.9"
+        },
+        {
+          "slot": "Дуло",
+          "name": "Season 1 Reloaded"
         }
       ]
     },
@@ -283,8 +391,16 @@
       "source": "WZStats · MW4 Warzone",
       "attachments": [
         {
+          "slot": "Дуло",
+          "name": "Final"
+        },
+        {
+          "slot": "Дуло",
+          "name": "build"
+        },
+        {
           "slot": "Оптика",
-          "name": "Locus PX3 Canted"
+          "name": "LOCUS PX3 CANTED"
         },
         {
           "slot": "Дуло",
@@ -292,7 +408,7 @@
         },
         {
           "slot": "Ствол",
-          "name": "16\" Highmark ствол"
+          "name": "16\" HIGHMARK ствол"
         },
         {
           "slot": "Магазин",
@@ -300,7 +416,11 @@
         },
         {
           "slot": "Приклад",
-          "name": "Demo HVR2 приклад"
+          "name": "DEMO HVR2 приклад"
+        },
+        {
+          "slot": "Дуло",
+          "name": "Season 1 Reloaded"
         }
       ]
     },
@@ -313,16 +433,24 @@
       "source": "WZStats · MW4 Warzone",
       "attachments": [
         {
-          "slot": "Оптика",
-          "name": "SZ Lonewolf Holo"
+          "slot": "Дуло",
+          "name": "Final"
         },
         {
           "slot": "Дуло",
-          "name": "TV Multical-77"
+          "name": "build"
+        },
+        {
+          "slot": "Оптика",
+          "name": "SZ LONEWOLF HOLO"
+        },
+        {
+          "slot": "Дуло",
+          "name": "TV MULTICAL-77"
         },
         {
           "slot": "Ствол",
-          "name": "Rockfall-900 ствол"
+          "name": "ROCKFALL-900 ствол"
         },
         {
           "slot": "Магазин",
@@ -330,7 +458,11 @@
         },
         {
           "slot": "Боеприпасы",
-          "name": "12.7x55mm высокоскоростные"
+          "name": "12.7X55MM высокоскоростные"
+        },
+        {
+          "slot": "Дуло",
+          "name": "Season 1 Reloaded"
         }
       ]
     },
@@ -343,12 +475,20 @@
       "source": "WZStats · MW4 Warzone",
       "attachments": [
         {
-          "slot": "Оптика",
-          "name": "Locus PX3 Canted"
+          "slot": "Дуло",
+          "name": "Final"
         },
         {
           "slot": "Дуло",
-          "name": "EXP Undertow Gen. 2"
+          "name": "build"
+        },
+        {
+          "slot": "Оптика",
+          "name": "LOCUS PX3 CANTED"
+        },
+        {
+          "slot": "Дуло",
+          "name": "EXP UNDERTOW GEN. 2"
         },
         {
           "slot": "Ствол",
@@ -360,7 +500,11 @@
         },
         {
           "slot": "Приклад",
-          "name": "Hanbit B56T-L9"
+          "name": "HANBIT B56T-L9"
+        },
+        {
+          "slot": "Дуло",
+          "name": "Season 1 Reloaded"
         }
       ]
     },
@@ -373,24 +517,36 @@
       "source": "WZStats · MW4 Warzone",
       "attachments": [
         {
-          "slot": "Оптика",
-          "name": "Cronen R808"
+          "slot": "Дуло",
+          "name": "Final"
         },
         {
           "slot": "Дуло",
-          "name": "EXP V-Tac глушитель"
+          "name": "build"
+        },
+        {
+          "slot": "Оптика",
+          "name": "CRONEN R808"
+        },
+        {
+          "slot": "Дуло",
+          "name": "EXP V-TAC глушитель"
         },
         {
           "slot": "Ствол",
-          "name": "TT Seongun 508mm"
+          "name": "TT SEONGUN 508MM"
         },
         {
           "slot": "Подствол",
-          "name": "Bruen Renegade рукоятка"
+          "name": "BRUEN RENEGADE рукоятка"
         },
         {
           "slot": "Приклад",
-          "name": "EXP Bulldog-9"
+          "name": "EXP BULLDOG-9"
+        },
+        {
+          "slot": "Дуло",
+          "name": "Season 1 Reloaded"
         }
       ]
     },
@@ -404,11 +560,11 @@
       "attachments": [
         {
           "slot": "Оптика",
-          "name": "SZ Helios Holo"
+          "name": "SZ HELIOS HOLO"
         },
         {
           "slot": "Ствол",
-          "name": "EXP Shadow-70 14\""
+          "name": "EXP SHADOW-70 14\""
         },
         {
           "slot": "Магазин",
@@ -416,11 +572,15 @@
         },
         {
           "slot": "Задняя рукоятка",
-          "name": "Bruen C-Wrap 60"
+          "name": "BRUEN C-WRAP 60"
         },
         {
           "slot": "Затвор",
-          "name": "Lightfire-5 Quick Bolt"
+          "name": "LIGHTFIRE-5 QUICK BOLT"
+        },
+        {
+          "slot": "Дуло",
+          "name": "Season 1 Reloaded"
         }
       ]
     },
@@ -434,15 +594,27 @@
       "attachments": [
         {
           "slot": "Дуло",
-          "name": "XRK Herder 40"
+          "name": "Close Range"
+        },
+        {
+          "slot": "Дуло",
+          "name": "Final"
+        },
+        {
+          "slot": "Дуло",
+          "name": "build"
+        },
+        {
+          "slot": "Дуло",
+          "name": "XRK HERDER 40"
         },
         {
           "slot": "Ствол",
-          "name": "RT Outride-X 8\""
+          "name": "RT OUTRIDE-X 8\""
         },
         {
           "slot": "Подствол",
-          "name": "FSS Tac90 рукоятка"
+          "name": "FSS TAC90 рукоятка"
         },
         {
           "slot": "Магазин",
@@ -450,7 +622,7 @@
         },
         {
           "slot": "Лазер",
-          "name": "Schlager VISIV-5"
+          "name": "SCHLAGER VISIV-5"
         }
       ]
     },
@@ -464,11 +636,23 @@
       "attachments": [
         {
           "slot": "Дуло",
-          "name": "TA Lightning R3M"
+          "name": "Close Range"
+        },
+        {
+          "slot": "Дуло",
+          "name": "Final"
+        },
+        {
+          "slot": "Дуло",
+          "name": "build"
+        },
+        {
+          "slot": "Дуло",
+          "name": "TA LIGHTNING R3M"
         },
         {
           "slot": "Подствол",
-          "name": "FSS Tac90 рукоятка"
+          "name": "FSS TAC90 рукоятка"
         },
         {
           "slot": "Магазин",
@@ -476,11 +660,11 @@
         },
         {
           "slot": "Приклад",
-          "name": "EXP U-Turn приклад"
+          "name": "EXP U-TURN приклад"
         },
         {
           "slot": "Лазер",
-          "name": "XRK Clutch-LS"
+          "name": "XRK CLUTCH-LS"
         }
       ]
     },
@@ -494,11 +678,23 @@
       "attachments": [
         {
           "slot": "Дуло",
-          "name": "RX-5 Overstrike"
+          "name": "Close Range"
+        },
+        {
+          "slot": "Дуло",
+          "name": "Final"
+        },
+        {
+          "slot": "Дуло",
+          "name": "build"
+        },
+        {
+          "slot": "Дуло",
+          "name": "RX-5 OVERSTRIKE"
         },
         {
           "slot": "Ствол",
-          "name": "GW Sender 500"
+          "name": "GW SENDER 500"
         },
         {
           "slot": "Магазин",
@@ -506,11 +702,11 @@
         },
         {
           "slot": "Приклад",
-          "name": "EXP Narrow-Lite"
+          "name": "EXP NARROW-LITE"
         },
         {
           "slot": "Лазер",
-          "name": "Schlager VISIV-5"
+          "name": "SCHLAGER VISIV-5"
         }
       ]
     },
@@ -524,15 +720,27 @@
       "attachments": [
         {
           "slot": "Дуло",
+          "name": "Close Range"
+        },
+        {
+          "slot": "Дуло",
+          "name": "Final"
+        },
+        {
+          "slot": "Дуло",
+          "name": "build"
+        },
+        {
+          "slot": "Дуло",
           "name": "FTAC LTS-707"
         },
         {
           "slot": "Ствол",
-          "name": "XRK Rev-1200"
+          "name": "XRK REV-1200"
         },
         {
           "slot": "Подствол",
-          "name": "Mire-50 Tac рукоятка"
+          "name": "MIRE-50 TAC рукоятка"
         },
         {
           "slot": "Магазин",
@@ -554,11 +762,15 @@
       "attachments": [
         {
           "slot": "Дуло",
-          "name": "Haebang Bulsae-10"
+          "name": "Close Range"
+        },
+        {
+          "slot": "Дуло",
+          "name": "HAEBANG BULSAE-10"
         },
         {
           "slot": "Ствол",
-          "name": "Haebang 635R-7"
+          "name": "HAEBANG 635R-7"
         },
         {
           "slot": "Приклад",
@@ -566,11 +778,15 @@
         },
         {
           "slot": "Лазер",
-          "name": "Pulse-MW лазер"
+          "name": "PULSE-MW лазер"
         },
         {
           "slot": "Боеприпасы",
           "name": "12G пулевые патроны"
+        },
+        {
+          "slot": "Дуло",
+          "name": "Season 1 Reloaded"
         }
       ]
     },
@@ -584,23 +800,35 @@
       "attachments": [
         {
           "slot": "Дуло",
-          "name": "Usenko 900 BL-X"
+          "name": "Final"
+        },
+        {
+          "slot": "Дуло",
+          "name": "build"
+        },
+        {
+          "slot": "Дуло",
+          "name": "USENKO 900 BL-X"
         },
         {
           "slot": "Ствол",
-          "name": "FTAC Harbinger 45\""
+          "name": "FTAC HARBINGER 45\""
         },
         {
           "slot": "Приклад",
-          "name": "Usenko V8-LKR"
+          "name": "USENKO V8-LKR"
         },
         {
           "slot": "Лазер",
-          "name": "XRK Clutch-LS"
+          "name": "XRK CLUTCH-LS"
         },
         {
           "slot": "Боеприпасы",
-          "name": ".57 Cal высокоскоростные"
+          "name": ".57 CAL высокоскоростные"
+        },
+        {
+          "slot": "Дуло",
+          "name": "Season 1 Reloaded"
         }
       ]
     },
@@ -613,24 +841,36 @@
       "source": "WZStats · MW4 Warzone",
       "attachments": [
         {
-          "slot": "Оптика",
-          "name": "Locus PX3 Canted"
+          "slot": "Дуло",
+          "name": "Final"
         },
         {
           "slot": "Дуло",
-          "name": "EXP Undertow Gen. 2"
+          "name": "build"
+        },
+        {
+          "slot": "Оптика",
+          "name": "LOCUS PX3 CANTED"
+        },
+        {
+          "slot": "Дуло",
+          "name": "EXP UNDERTOW GEN. 2"
         },
         {
           "slot": "Ствол",
-          "name": "FJX Sypher 27\""
+          "name": "FJX SYPHER 27\""
         },
         {
           "slot": "Подствол",
-          "name": "FSS Fireline рукоятка"
+          "name": "FSS FIRELINE рукоятка"
         },
         {
           "slot": "Магазин",
           "name": "Барабан на 60"
+        },
+        {
+          "slot": "Дуло",
+          "name": "Season 1 Reloaded"
         }
       ]
     },
@@ -643,24 +883,36 @@
       "source": "WZStats · MW4 Warzone",
       "attachments": [
         {
-          "slot": "Оптика",
-          "name": "Locus PX3 Canted"
+          "slot": "Дуло",
+          "name": "Final"
         },
         {
           "slot": "Дуло",
-          "name": "TV Multical-77"
+          "name": "build"
+        },
+        {
+          "slot": "Оптика",
+          "name": "LOCUS PX3 CANTED"
+        },
+        {
+          "slot": "Дуло",
+          "name": "TV MULTICAL-77"
         },
         {
           "slot": "Ствол",
-          "name": "SA Trident 24.5\""
+          "name": "SA TRIDENT 24.5\""
         },
         {
           "slot": "Подствол",
-          "name": "Bruen Renegade рукоятка"
+          "name": "BRUEN RENEGADE рукоятка"
         },
         {
           "slot": "Задняя рукоятка",
           "name": "FSS TCB-1 рукоятка"
+        },
+        {
+          "slot": "Дуло",
+          "name": "Season 1 Reloaded"
         }
       ]
     },
@@ -673,24 +925,36 @@
       "source": "WZStats · MW4 Warzone",
       "attachments": [
         {
-          "slot": "Оптика",
-          "name": "Cronen R808"
+          "slot": "Дуло",
+          "name": "Final"
         },
         {
           "slot": "Дуло",
-          "name": "Gauge-12 Mono"
+          "name": "build"
+        },
+        {
+          "slot": "Оптика",
+          "name": "CRONEN R808"
+        },
+        {
+          "slot": "Дуло",
+          "name": "GAUGE-12 MONO"
         },
         {
           "slot": "Ствол",
-          "name": "SA Sentinel 30.4\""
+          "name": "SA SENTINEL 30.4\""
         },
         {
           "slot": "Подствол",
-          "name": "Bruen Renegade рукоятка"
+          "name": "BRUEN RENEGADE рукоятка"
         },
         {
           "slot": "Задняя рукоятка",
-          "name": "Assault-L5 рукоятка"
+          "name": "ASSAULT-L5 рукоятка"
+        },
+        {
+          "slot": "Дуло",
+          "name": "Season 1 Reloaded"
         }
       ]
     },
@@ -733,24 +997,36 @@
       "source": "WZStats · MW4 Warzone",
       "attachments": [
         {
-          "slot": "Оптика",
-          "name": "KV Corsac Holo"
+          "slot": "Дуло",
+          "name": "Close Range"
         },
         {
           "slot": "Дуло",
-          "name": "Bruen Retort .50"
+          "name": "FTAC HVY-S50"
+        },
+        {
+          "slot": "Ствол",
+          "name": "Matuzek Monarch"
         },
         {
           "slot": "Магазин",
-          "name": "Барабанный магазин на 25"
+          "name": "Магазин на 14"
         },
         {
-          "slot": "Задняя рукоятка",
-          "name": "TT Iron Guard Kit"
+          "slot": "Боеприпасы",
+          "name": ".50 Pistol высокоскоростные"
         },
         {
-          "slot": "Лазер",
-          "name": "Corvus Aves-3"
+          "slot": "Дуло",
+          "name": "Corio Lightning N6"
+        },
+        {
+          "slot": "Дуло",
+          "name": "Trigger Action"
+        },
+        {
+          "slot": "Дуло",
+          "name": "Season 1 Reloaded"
         }
       ]
     },
@@ -763,12 +1039,24 @@
       "source": "WZStats · MW4 Warzone",
       "attachments": [
         {
+          "slot": "Дуло",
+          "name": "Close Range"
+        },
+        {
+          "slot": "Дуло",
+          "name": "Final"
+        },
+        {
+          "slot": "Дуло",
+          "name": "build"
+        },
+        {
           "slot": "Ствол",
-          "name": "Doksa 4F 305mm"
+          "name": "DOKSA 4F 305MM"
         },
         {
           "slot": "Подствол",
-          "name": "FSS Tac90 рукоятка"
+          "name": "FSS TAC90 рукоятка"
         },
         {
           "slot": "Магазин",
@@ -776,11 +1064,11 @@
         },
         {
           "slot": "Приклад",
-          "name": "Mugi HUL-73.M приклад"
+          "name": "MUGI HUL-73.M приклад"
         },
         {
           "slot": "Лазер",
-          "name": "XRK Clutch-LS"
+          "name": "XRK CLUTCH-LS"
         }
       ]
     },
@@ -794,23 +1082,31 @@
       "attachments": [
         {
           "slot": "Дуло",
-          "name": "WX-600 Choke"
+          "name": "Close Range"
+        },
+        {
+          "slot": "Дуло",
+          "name": "WX-600 CHOKE"
         },
         {
           "slot": "Ствол",
-          "name": "NK Gangta-12G"
+          "name": "NK GANGTA-12G"
         },
         {
           "slot": "Подствол",
-          "name": "Mire-50 Tac рукоятка"
+          "name": "MIRE-50 TAC рукоятка"
         },
         {
-          "slot": "Приклад",
-          "name": "Bruen 22-LPW"
+          "slot": "Лазер",
+          "name": "BRUEN 22-LPW"
         },
         {
           "slot": "Боеприпасы",
           "name": "12G пулевые патроны"
+        },
+        {
+          "slot": "Дуло",
+          "name": "Dec 14, 2026"
         }
       ]
     },
@@ -828,19 +1124,23 @@
         },
         {
           "slot": "Ствол",
-          "name": "MR50 Tyrant 29\""
+          "name": "MR50 TYRANT 29\""
         },
         {
           "slot": "Задняя рукоятка",
-          "name": "EXP Trim-54F"
+          "name": "EXP TRIM-54F"
         },
         {
           "slot": "Приклад",
-          "name": "Cronen SN-Pad50"
+          "name": "CRONEN SN-PAD50"
         },
         {
           "slot": "Боеприпасы",
-          "name": ".50 Cal высокоскоростные"
+          "name": ".50 CAL высокоскоростные"
+        },
+        {
+          "slot": "Дуло",
+          "name": "Season 1 Reloaded"
         }
       ]
     }

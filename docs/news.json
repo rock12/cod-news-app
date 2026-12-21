@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-21T08:48:06.166416+00:00",
-  "total": 60,
+  "updated_at": "2026-12-21T09:03:01.295048+00:00",
+  "total": 79,
   "items": [
     {
       "id": "6861d731b1188db4",
@@ -438,6 +438,21 @@
       "fetched_at": "2026-12-21T08:47:59.008012+00:00"
     },
     {
+      "id": "143d03ea12215835",
+      "source_name": "DETONATED MW4",
+      "source_type": "community",
+      "is_official": false,
+      "is_leak": false,
+      "url": "https://detonated.com/mw4-cod-points-removed/",
+      "original_title": "MW4 COD Points Removed: Blackcell Error Explained",
+      "original_text": "Activision removed mistakenly granted COD Points from some MW4 accounts due to a Blackcell technical error, while retaining all Blackcell content and prompting widespread player backlash.",
+      "title_ru": "Очки наложенного платежа MW4 удалены: объяснение ошибки Blackcell",
+      "text_ru": "Activision удалила ошибочно предоставленные баллы COD из некоторых учетных записей MW4 из-за технической ошибки Blackcell, сохранив при этом весь контент Blackcell и вызвав широкую негативную реакцию игроков.",
+      "image_url": null,
+      "published_at": "2026-12-08T18:32:03+00:00",
+      "fetched_at": "2026-12-21T09:02:07.812221+00:00"
+    },
+    {
       "id": "64f462c343171b20",
       "source_name": "@RavenSoftware",
       "source_type": "twitter",
@@ -528,6 +543,21 @@
       "fetched_at": "2026-12-21T04:16:18.828823+00:00"
     },
     {
+      "id": "9cc7b8833f61a56d",
+      "source_name": "DETONATED MW4",
+      "source_type": "community",
+      "is_official": false,
+      "is_leak": false,
+      "url": "https://detonated.com/mw4-dmz-pve-mode/",
+      "original_title": "MW4 DMZ: How to Turn On PVE Mode",
+      "original_text": "Modern Warfare 4 introduces permanent DMZ PvE mode with Season 1 Reloaded on December 2, offering friendly-only gameplay on Hajin, while X01 remains PvP-exclusive.",
+      "title_ru": "MW4 DMZ: как включить режим PVE",
+      "text_ru": "Modern Warfare 4 представляет постоянный PvE-режим DMZ с Season 1 Reloaded 2 декабря, предлагая игровой процесс на Хаджине только для дружелюбных игроков, а X01 остается эксклюзивным для PvP.",
+      "image_url": null,
+      "published_at": "2026-12-01T18:00:17+00:00",
+      "fetched_at": "2026-12-21T09:02:07.812449+00:00"
+    },
+    {
       "id": "3863ce17bae9e010",
       "source_name": "Dexerto CoD",
       "source_type": "community",
@@ -577,7 +607,7 @@
       "source_name": "Dexerto CoD",
       "source_type": "community",
       "is_official": false,
-      "is_leak": false,
+      "is_leak": true,
       "url": "https://www.dexerto.com/call-of-duty/modern-warfare-4-increased-sbmm-in-dmz-despite-multiplayer-backlash-report-3429314/",
       "original_title": "Modern Warfare 4 increased SBMM in DMZ despite multiplayer backlash: Report",
       "original_text": "Infinity Ward has reportedly tweaked Modern Warfare 4’s DMZ matchmaking to give player skill more weight when putting lobbies together.",
@@ -586,6 +616,21 @@
       "image_url": "https://www.dexerto.com/cdn-image/wp-content/uploads/2026/06/05/modern-warfare-4-dmz-operators.jpg?width=1080&quality=75&format=auto",
       "published_at": "2026-11-18T10:32:22+00:00",
       "fetched_at": "2026-12-20T11:42:17.014631+00:00"
+    },
+    {
+      "id": "06c6caa387b2768e",
+      "source_name": "DETONATED MW4",
+      "source_type": "community",
+      "is_official": false,
+      "is_leak": false,
+      "url": "https://detonated.com/mw4-season-1-reloaded-release-date-times-new-content/",
+      "original_title": "MW4 Season 1 Reloaded Release Date, Times & New Content",
+      "original_text": "With Season 1 of Call of Duty: Modern Warfare in the books, the next batch of content is set to drop soon. Season 1 Reloaded will be dropping…",
+      "title_ru": "Перезагрузка первого сезона MW4: дата выхода, время и новый контент",
+      "text_ru": "Поскольку первый сезон Call of Duty: Modern Warfare уже готов, следующая порция контента скоро выйдет. Первый сезон «Перезагрузки» выйдет…",
+      "image_url": null,
+      "published_at": "2026-11-17T20:12:32+00:00",
+      "fetched_at": "2026-12-21T09:02:07.812670+00:00"
     },
     {
       "id": "23c083c86df9c1d4",
@@ -601,6 +646,21 @@
       "image_url": null,
       "published_at": "2026-11-12T18:16:34+00:00",
       "fetched_at": "2026-12-21T04:16:18.829086+00:00"
+    },
+    {
+      "id": "d6459053a98a3a88",
+      "source_name": "DETONATED MW4",
+      "source_type": "community",
+      "is_official": false,
+      "is_leak": false,
+      "url": "https://detonated.com/mw4-wager-match-event-how-to-earn-trophies-and-all-rewards/",
+      "original_title": "MW4 Wager Match Event: How To Earn Trophies and All Rewards",
+      "original_text": "The next event in Call of Duty: Modern Warfare 4 Season 1 has arrived, bringing forth a multitude of rewards for players to earn by simply collecting trophies.…",
+      "title_ru": "Событие пари MW4: как заработать призы и все награды",
+      "text_ru": "Пришло следующее событие первого сезона Call of Duty: Modern Warfare 4, которое принесет игрокам множество наград, которые можно заработать, просто собирая трофеи…",
+      "image_url": null,
+      "published_at": "2026-11-12T01:09:14+00:00",
+      "fetched_at": "2026-12-21T09:02:07.812880+00:00"
     },
     {
       "id": "aafc9b70730422d2",
@@ -648,6 +708,21 @@
       "fetched_at": "2026-12-20T11:42:17.015044+00:00"
     },
     {
+      "id": "d0b81cdafecb01e1",
+      "source_name": "DETONATED MW4",
+      "source_type": "community",
+      "is_official": false,
+      "is_leak": false,
+      "url": "https://detonated.com/all-secret-zodiac-easter-egg-rewards-in-mw4-warzone-season-1/",
+      "original_title": "All Secret Zodiac Easter Egg Rewards in MW4 Warzone Season 1",
+      "original_text": "Warzone Zodiac secret hidden challenges rewards: Firing Range emblem, trade 25 weapons Signal .50 blueprint, 10 Classified kills animated camo, 6 EXE phones charm, Trackline DRC Prototype, 5 metal detectors Epic Gas Mask, 30 train cisterns contrail, Admin Tac Map, Solar Panel emblem, 300 Rally Point elims Violet Striker camo, extract case Neutral Ground camo.",
+      "title_ru": "Все секретные награды за пасхальные яйца зодиака в первом сезоне MW4 Warzone",
+      "text_ru": "Награды за секретные скрытые испытания Warzone Zodiac: эмблема полигона, обмен 25 видов оружия, чертеж Signal .50, 10 анимированных камуфляжей за секретные убийства, 6 брелок для телефонов EXE, прототип Trackline DRC, 5 металлоискателей, эпический противогаз, 30 инверсионных цистерн поезда, тактическая карта администратора, эмблема солнечной панели, 300 камуфляжей Rally Point elims Violet Striker, извлеките кейс с камуфляжем Neutral Ground.",
+      "image_url": null,
+      "published_at": "2026-11-08T17:19:36+00:00",
+      "fetched_at": "2026-12-21T09:02:07.813110+00:00"
+    },
+    {
       "id": "e4cf41212dfa6dd0",
       "source_name": "@RavenSoftware",
       "source_type": "twitter",
@@ -678,6 +753,21 @@
       "fetched_at": "2026-12-21T04:16:18.829570+00:00"
     },
     {
+      "id": "c7484ea5a0792c8a",
+      "source_name": "DETONATED MW4",
+      "source_type": "community",
+      "is_official": false,
+      "is_leak": false,
+      "url": "https://detonated.com/xo1-deep-vault-guide-in-dmz-modern-warfare-4-season-1/",
+      "original_title": "MW4 DMZ XO1 Deep Vault Guide: How to Enter & Loot",
+      "original_text": "The Deep Vault is XO1’s treasure trove for new & exclusive loot in MW4’s DMZ. There are a few different ways you enter the Deep Vault within DMZ’s…",
+      "title_ru": "MW4 DMZ XO1 Руководство по глубокому хранилищу: как войти и получить добычу",
+      "text_ru": "Deep Vault — это сокровищница XO1, где можно найти новую и эксклюзивную добычу в демилитаризованной зоне MW4. Есть несколько разных способов войти в Глубокое Хранилище в демилитаризованной зоне…",
+      "image_url": null,
+      "published_at": "2026-11-07T12:22:51+00:00",
+      "fetched_at": "2026-12-21T09:02:07.813363+00:00"
+    },
+    {
       "id": "b575d006ab9be666",
       "source_name": "Dexerto CoD",
       "source_type": "community",
@@ -691,6 +781,36 @@
       "image_url": "https://www.dexerto.com/cdn-image/wp-content/uploads/2026/11/06/New-Warzone-mode-lets-you-buy-Nuke-for-1000000-to-end-the-game.jpg?width=1080&quality=75&format=auto",
       "published_at": "2026-11-06T10:43:59+00:00",
       "fetched_at": "2026-12-20T11:42:17.015459+00:00"
+    },
+    {
+      "id": "b41cfa4f01fed4ad",
+      "source_name": "DETONATED MW4",
+      "source_type": "community",
+      "is_official": false,
+      "is_leak": false,
+      "url": "https://detonated.com/how-to-enter-xo1-map-in-dmz-modern-warfare-4-season-1/",
+      "original_title": "How To Enter XO1 Map in DMZ (Modern Warfare 4 Season 1)",
+      "original_text": "With the newest addition of XO1 into DMZ, players will be wondering how they can access this new location. The process of accessing XO1 is quite simple. Once…",
+      "title_ru": "Как войти на карту XO1 в демилитаризованной зоне (Modern Warfare 4, сезон 1)",
+      "text_ru": "С последним добавлением XO1 в демилитаризованную зону игроки будут задаваться вопросом, как они могут получить доступ к этой новой локации. Процесс доступа к XO1 довольно прост. Один раз…",
+      "image_url": null,
+      "published_at": "2026-11-06T08:04:51+00:00",
+      "fetched_at": "2026-12-21T09:02:07.813596+00:00"
+    },
+    {
+      "id": "ae8b320dcefcf783",
+      "source_name": "DETONATED MW4",
+      "source_type": "community",
+      "is_official": false,
+      "is_leak": false,
+      "url": "https://detonated.com/all-modern-warfare-4-season-1-battle-pass-tier-1-100-and-blackcell-rewards/",
+      "original_title": "All Modern Warfare 4 Season 1 Battle Pass Tier 1-100 and Blackcell Rewards",
+      "original_text": "With the launch of Season 1 for Modern Warfare 4 launching tonight, fans can expect plenty of new content to release within the Battle Pass & BlackCell offerings.…",
+      "title_ru": "Весь боевой пропуск 1-го сезона Modern Warfare 4, уровни 1–100 и награды Blackcell",
+      "text_ru": "С запуском 1-го сезона Modern Warfare 4, который состоится сегодня вечером, фанаты могут ожидать выхода множества нового контента в рамках предложений Battle Pass и BlackCell…",
+      "image_url": null,
+      "published_at": "2026-11-06T07:34:34+00:00",
+      "fetched_at": "2026-12-21T09:02:07.813810+00:00"
     },
     {
       "id": "3aedd392d3d6b352",
@@ -736,6 +856,21 @@
       "image_url": null,
       "published_at": "2026-11-05T17:35:14+00:00",
       "fetched_at": "2026-12-21T04:16:18.829750+00:00"
+    },
+    {
+      "id": "83070d3a9d4c29c4",
+      "source_name": "DETONATED MW4",
+      "source_type": "community",
+      "is_official": false,
+      "is_leak": false,
+      "url": "https://detonated.com/dmz-pve-mode-updates-for-modern-warfare-4/",
+      "original_title": "Is There a PvE Mode in MW4 DMZ?",
+      "original_text": "Players demand a dedicated PVE Mode in Modern Warfare 4 DMZ due to heavy PVP focus. Pre-launch Single Squad Missions for solo matches was Infinity Ward developer testing only. Story Missions provide limited PVE with few players. No official PVE Mode exists yet, but IW may add one based on community feedback in future seasons.",
+      "title_ru": "Есть ли PvE-режим в MW4 DMZ?",
+      "text_ru": "Игрокам необходим специальный режим PVE в Modern Warfare 4 DMZ из-за большого внимания к PVP. Предварительные миссии одиночного отряда для одиночных матчей тестировались только разработчиками Infinity Ward. Сюжетные миссии предоставляют ограниченное PVE с небольшим количеством игроков. Официального режима PVE пока не существует, но IW может добавить его на основе отзывов сообщества в будущих сезонах.",
+      "image_url": null,
+      "published_at": "2026-11-02T21:13:14+00:00",
+      "fetched_at": "2026-12-21T09:02:07.814018+00:00"
     },
     {
       "id": "d86ee1a8551bd835",
@@ -843,6 +978,21 @@
       "fetched_at": "2026-12-20T11:42:17.016696+00:00"
     },
     {
+      "id": "862dcd3478b4036d",
+      "source_name": "MP1st CoD",
+      "source_type": "community",
+      "is_official": false,
+      "is_leak": false,
+      "url": "https://mp1st.com/news/modern-warfare-4-tout-review-scores-but-omits-xbox",
+      "original_title": "Modern Warfare 4 Tout Review Scores, But Omits Xbox, Despite Microsoft Owning Call of Duty",
+      "original_text": "Having trouble viewing the text? You can always read the original article here: Modern Warfare 4 Tout Review Scores, But Omits Xbox, Despite Microsoft Owning Call of Duty After several years of mixed reactions from fans and critics, Call of Duty seems to have finally made a strong comeback. The recently released Call of Duty: Modern Warfare 4 has become the highest-rated game in the franchise in 15 years, receiving some of the best reviews the series has seen in a long time. […] We love your comments! Leave one at the post here: Modern Warfare 4 Tout Review Scores, But Omits Xbox, Despite Microsoft Owning Call of Duty",
+      "title_ru": "Modern Warfare 4 хвалит оценки в обзорах, но не упоминает Xbox, несмотря на то, что Microsoft владеет Call of Duty",
+      "text_ru": "Возникли проблемы с просмотром текста? Вы всегда можете прочитать оригинальную статью здесь: Modern Warfare 4 хвалит обзоры, но не включает Xbox, несмотря на то, что Microsoft владеет Call of Duty После нескольких лет неоднозначной реакции со стороны фанатов и критиков Call of Duty, похоже, наконец-то уверенно вернулся. Недавно вышедшая Call of Duty: Modern Warfare 4 стала самой рейтинговой игрой франшизы за 15 лет, получив одни из лучших отзывов, которые серия видела за долгое время. […] Нам нравятся ваши комментарии! Оставьте один в посте здесь: Modern Warfare 4 хвалит обзоры, но не упоминает Xbox, несмотря на то, что Microsoft владеет Call of Duty",
+      "image_url": null,
+      "published_at": "2026-10-27T22:48:47+00:00",
+      "fetched_at": "2026-12-21T09:02:08.988780+00:00"
+    },
+    {
       "id": "6c39c3296c920b89",
       "source_name": "Dexerto CoD",
       "source_type": "community",
@@ -888,6 +1038,36 @@
       "fetched_at": "2026-12-20T11:42:17.017168+00:00"
     },
     {
+      "id": "a9aeff390bcbf0f7",
+      "source_name": "MP1st CoD",
+      "source_type": "community",
+      "is_official": false,
+      "is_leak": false,
+      "url": "https://mp1st.com/news/modern-warfare-4-weird-washed-out-graphics-fix-pc-after-recent-update",
+      "original_title": "Modern Warfare 4 Weird Washed-out Graphics Fix for PC After Recent Nvidia Driver Update That Added ASD",
+      "original_text": "Having trouble viewing the text? You can always read the original article here: Modern Warfare 4 Weird Washed-out Graphics Fix for PC After Recent Nvidia Driver Update That Added ASD The latest Nvidia driver update is out, and it introduced support for Microsoft’s Advanced Shader Delivery (ASD) technology. PC gamers are all too familiar with shader compilation screens that pop up before a game even starts, often forcing them to wait several minutes before they can jump into action. Fortunately, Microsoft’s Advanced Shader Delivery aims to […] We love your comments! Leave one at the post here: Modern Warfare 4 Weird Washed-out Graphics Fix for PC After Recent Nvidia Driver Update That Added ASD",
+      "title_ru": "Исправление странной размытой графики Modern Warfare 4 для ПК после недавнего обновления драйвера Nvidia, добавившего ASD",
+      "text_ru": "Возникли проблемы с просмотром текста? Вы всегда можете прочитать оригинальную статью здесь: Modern Warfare 4 — исправление странной размытой графики для ПК после недавнего обновления драйвера Nvidia, добавившего ASD Вышло последнее обновление драйвера Nvidia, в котором появилась поддержка технологии Microsoft Advanced Shader Delivery (ASD). Компьютерные геймеры слишком хорошо знакомы с экранами компиляции шейдеров, которые появляются еще до запуска игры и часто заставляют их ждать несколько минут, прежде чем они смогут приступить к действию. К счастью, технология Advanced Shader Delivery от Microsoft направлена ​​на […] Нам нравятся ваши комментарии! Оставьте один пост здесь: Исправление странной размытой графики Modern Warfare 4 для ПК после недавнего обновления драйвера Nvidia, которое добавило ASD",
+      "image_url": null,
+      "published_at": "2026-10-25T03:00:05+00:00",
+      "fetched_at": "2026-12-21T09:02:08.989224+00:00"
+    },
+    {
+      "id": "358f16a35441cfa5",
+      "source_name": "MP1st CoD",
+      "source_type": "community",
+      "is_official": false,
+      "is_leak": false,
+      "url": "https://mp1st.com/news/xbox-aggressive-marketing-campaign-modern-warfare-4",
+      "original_title": "Xbox Is Replacing Modern Warfare 4 as Players’ Custom Backgrounds, Here’s How to Disable It",
+      "original_text": "Having trouble viewing the text? You can always read the original article here: Xbox Is Replacing Modern Warfare 4 as Players’ Custom Backgrounds, Here’s How to Disable It Imagine paying hundreds of dollars for an Xbox console, only to find that your favorite background has been replaced by an advertisement for a game you may not even want to play. This is exactly what some Xbox Series X|S owners are experiencing, as Microsoft has started displaying promotional backgrounds for Call of Duty: Modern […] We love your comments! Leave one at the post here: Xbox Is Replacing Modern Warfare 4 as Players’ Custom Backgrounds, Here’s How to Disable It",
+      "title_ru": "Xbox заменяет Modern Warfare 4 в качестве пользовательского фона игроков, вот как его отключить",
+      "text_ru": "Возникли проблемы с просмотром текста? Вы всегда можете прочитать оригинальную статью здесь: Xbox заменяет Modern Warfare 4 в качестве пользовательского фона игроков, вот как его отключить Представьте себе, что вы платите сотни долларов за консоль Xbox и обнаруживаете, что ваш любимый фон был заменен рекламой игры, в которую вы, возможно, даже не захотите играть. Именно это испытывают некоторые владельцы Xbox Series X|S, поскольку Microsoft начала показывать рекламные фоны для Call of Duty: Modern […] Нам нравятся ваши комментарии! Оставьте один в сообщении здесь: Xbox заменяет Modern Warfare 4 в качестве пользовательского фона игроков, вот как его отключить",
+      "image_url": null,
+      "published_at": "2026-10-23T21:39:15+00:00",
+      "fetched_at": "2026-12-21T09:02:08.989681+00:00"
+    },
+    {
       "id": "5b4c34ae68618d25",
       "source_name": "Dexerto CoD",
       "source_type": "community",
@@ -901,6 +1081,111 @@
       "image_url": "https://www.dexerto.com/cdn-image/wp-content/uploads/2026/10/23/Modern-Warfare-4-SBMM.jpg?width=1080&quality=75&format=auto",
       "published_at": "2026-10-23T14:45:20+00:00",
       "fetched_at": "2026-12-20T11:42:17.017470+00:00"
+    },
+    {
+      "id": "a58fff73d7996544",
+      "source_name": "MP1st CoD",
+      "source_type": "community",
+      "is_official": false,
+      "is_leak": false,
+      "url": "https://mp1st.com/news/call-of-duty-modern-warfare-4-review-campaign-putting-ground-back-under-our-feet",
+      "original_title": "Call of Duty: Modern Warfare 4 Campaign Review – Putting the Ground Back Under Our Feet",
+      "original_text": "Having trouble viewing the text? You can always read the original article here: Call of Duty: Modern Warfare 4 Campaign Review – Putting the Ground Back Under Our Feet While almost every Call of Duty release included a full-fleged campaign, it’s hard to deny that the main draw in the franchise has always been the multiplayer component. It’s gotten to the point that many first-person shooter fans have lowered their expectations for Call of Duty campaigns, since it’s seen as a bonus more than […] We love your comments! Leave one at the post here: Call of Duty: Modern Warfare 4 Campaign Review – Putting the Ground Back Under Our Feet",
+      "title_ru": "Обзор кампании Call of Duty: Modern Warfare 4 – возвращаем почву под ноги",
+      "text_ru": "Возникли проблемы с просмотром текста? Вы всегда можете прочитать оригинальную статью здесь: Обзор кампании Call of Duty: Modern Warfare 4 – Возвращаем землю под ноги Хотя почти каждый выпуск Call of Duty включал в себя полноценную кампанию, трудно отрицать, что главной фишкой франшизы всегда был многопользовательский компонент. Дошло до того, что многие поклонники шутеров от первого лица снизили свои ожидания от кампаний Call of Duty, поскольку они воспринимаются как бонус больше, чем […] Нам нравятся ваши комментарии! Оставьте один пост здесь: Обзор кампании Call of Duty: Modern Warfare 4 – возвращаем почву под ноги",
+      "image_url": null,
+      "published_at": "2026-10-20T17:34:48+00:00",
+      "fetched_at": "2026-12-21T09:02:08.991041+00:00"
+    },
+    {
+      "id": "c97b5f233a4beea6",
+      "source_name": "MP1st CoD",
+      "source_type": "community",
+      "is_official": false,
+      "is_leak": false,
+      "url": "https://mp1st.com/news/modern-warfare-4-pays-tribute-call-of-duty-devs-passed-including-co-creator-vince-zampella",
+      "original_title": "Modern Warfare 4 Pays Tribute to Call of Duty Devs That Passed Including Co-Creator, Vince Zampella",
+      "original_text": "Having trouble viewing the text? You can always read the original article here: Modern Warfare 4 Pays Tribute to Call of Duty Devs That Passed Including Co-Creator, Vince Zampella While the Call of Duty franchise is one of the longest-running and biggest brands in the world, some might not know that its inception is credited to two people: Jason West and Vince Zampella — the former founders of Infinity Ward, who released the first Call of Duty game in 2003. While Jason West resigned […] We love your comments! Leave one at the post here: Modern Warfare 4 Pays Tribute to Call of Duty Devs That Passed Including Co-Creator, Vince Zampella",
+      "title_ru": "Modern Warfare 4 отдает дань уважения прошедшим разработчикам Call of Duty, включая соавтора Винса Зампеллу",
+      "text_ru": "Возникли проблемы с просмотром текста? Вы всегда можете прочитать оригинал статьи здесь: Modern Warfare 4 отдает дань уважения прошедшим разработчикам Call of Duty, включая соавтора Винса Зампеллу. Хотя франшиза Call of Duty является одним из старейших и крупнейших брендов в мире, некоторые могут не знать, что ее создание приписывают двум людям: Джейсону Уэсту и Винсу Зампелле — бывшим основателям Infinity Ward, выпустившим первую игру Call of Duty в 2003. Пока Джейсон Уэст подал в отставку […] Нам нравятся ваши комментарии! Оставьте один пост здесь: Modern Warfare 4 отдает дань уважения прошедшим разработчикам Call of Duty, включая соавтора Винса Зампеллу",
+      "image_url": null,
+      "published_at": "2026-10-18T15:13:04+00:00",
+      "fetched_at": "2026-12-21T09:02:08.991460+00:00"
+    },
+    {
+      "id": "642198a3cdef0974",
+      "source_name": "MP1st CoD",
+      "source_type": "community",
+      "is_official": false,
+      "is_leak": false,
+      "url": "https://mp1st.com/news/future-call-of-duty-will-be-a-new-sub-franchise-modern-warfare-4-conclusion",
+      "original_title": "Future Call of Duty Will Be a “New Sub-Franchise;” Modern Warfare 4 Will Be “Epic Conclusion”",
+      "original_text": "Having trouble viewing the text? You can always read the original article here: Future Call of Duty Will Be a “New Sub-Franchise;” Modern Warfare 4 Will Be “Epic Conclusion” If you’re tired of alternating between the Modern Warfare and Black Ops series’ every year when it comes to Call of Duty, While Call of Duty is still one of the biggest brands in all of gaming, it’s hard to deny that it’s lost some of its luster in recent years. If you asked your […] We love your comments! Leave one at the post here: Future Call of Duty Will Be a “New Sub-Franchise;” Modern Warfare 4 Will Be “Epic Conclusion”",
+      "title_ru": "Будущая Call of Duty станет «новой субфраншизой»; Modern Warfare 4 станет «эпическим завершением»",
+      "text_ru": "Возникли проблемы с просмотром текста? Вы всегда можете прочитать оригинал статьи здесь: Будущая Call of Duty станет «новой субфраншизой»; Modern Warfare 4 станет «эпическим завершением». Если вы устали каждый год чередовать серии Modern Warfare и Black Ops, когда дело доходит до Call of Duty, хотя Call of Duty по-прежнему является одним из крупнейших брендов во всех играх, трудно отрицать, что за последние годы он потерял часть своего блеска. Если вы спросили […] Нам нравятся ваши комментарии! Оставьте одно сообщение здесь: Будущая Call of Duty станет «новой субфраншизой»; Modern Warfare 4 станет «эпическим завершением»",
+      "image_url": null,
+      "published_at": "2026-10-15T19:36:20+00:00",
+      "fetched_at": "2026-12-21T09:02:08.991938+00:00"
+    },
+    {
+      "id": "6a492a8a78fac478",
+      "source_name": "MP1st CoD",
+      "source_type": "community",
+      "is_official": false,
+      "is_leak": false,
+      "url": "https://mp1st.com/news/call-of-duty-warzone-getting-operator-skin-toggle-season-1-launch-modern-warfare-4",
+      "original_title": "Call of Duty Warzone Finally Getting Operator Skin Toggle With Season 1 Launch of Modern Warfare 4",
+      "original_text": "Having trouble viewing the text? You can always read the original article here: Call of Duty Warzone Finally Getting Operator Skin Toggle With Season 1 Launch of Modern Warfare 4 Possibly one of the biggest quality-of-life features Call of Duty players have been asking for quite some time now is a way to not see cartoon or other silly-looking skins in a match. Well, that’s about to be a reality — at least for Warzone. Activision has announced today that starting in Season 1 of […] We love your comments! Leave one at the post here: Call of Duty Warzone Finally Getting Operator Skin Toggle With Season 1 Launch of Modern Warfare 4",
+      "title_ru": "Call of Duty Warzone наконец-то получила возможность переключения скина оператора с запуском первого сезона Modern Warfare 4",
+      "text_ru": "Возникли проблемы с просмотром текста? Вы всегда можете прочитать оригинальную статью здесь: Call of Duty Warzone наконец-то получила возможность переключения скина оператора с запуском Modern Warfare 4 в первом сезоне. Возможно, одна из самых важных функций качества жизни, о которой игроки Call of Duty просили уже довольно давно, — это способ не видеть в матче мультфильмы или другие глупо выглядящие скины. Что ж, это скоро станет реальностью — по крайней мере, для Warzone. Activision объявила сегодня, что начиная с первого сезона […] Нам нравятся ваши комментарии! Оставьте один в посте здесь: Call of Duty Warzone наконец-то получила смену скина оператора с запуском 1-го сезона Modern Warfare 4",
+      "image_url": null,
+      "published_at": "2026-09-24T16:36:01+00:00",
+      "fetched_at": "2026-12-21T09:02:08.992778+00:00"
+    },
+    {
+      "id": "94f45204833ba3a4",
+      "source_name": "MP1st CoD",
+      "source_type": "community",
+      "is_official": false,
+      "is_leak": false,
+      "url": "https://mp1st.com/news/score-a-modern-warfare-4-beta-code-for-free-via-the-mp1st-giveaway",
+      "original_title": "Score a Modern Warfare 4 Beta Code for Free via the MP1st Giveaway",
+      "original_text": "Having trouble viewing the text? You can always read the original article here: Score a Modern Warfare 4 Beta Code for Free via the MP1st Giveaway If you’ve been a reader and follower of MP1st throughout the years, you should have noticed that we usually give away a ton of Call of Duty beta codes. This year isn’t any different, as we’ll be giving away a trove of Modern Warfare 4 beta codes for free. There is no purchase necessary, and […] We love your comments! Leave one at the post here: Score a Modern Warfare 4 Beta Code for Free via the MP1st Giveaway",
+      "title_ru": "Получите бесплатно бета-код Modern Warfare 4 с помощью бесплатной раздачи MP1st",
+      "text_ru": "Возникли проблемы с просмотром текста? Вы всегда можете прочитать оригинал статьи здесь: Получите бесплатный бета-код Modern Warfare 4 через раздачу MP1st Если вы были читателем и последователем MP1st на протяжении многих лет, вы должны были заметить, что мы обычно раздаем массу бета-кодов Call of Duty. Этот год ничем не отличается: мы будем бесплатно раздавать множество бета-кодов Modern Warfare 4. Покупка не требуется, и […] Нам нравятся ваши комментарии! Оставьте один здесь: получите бесплатный бета-код Modern Warfare 4 через раздачу MP1st.",
+      "image_url": null,
+      "published_at": "2026-08-15T17:17:40+00:00",
+      "fetched_at": "2026-12-21T09:02:08.993988+00:00"
+    },
+    {
+      "id": "ea8e2aab6520803f",
+      "source_name": "MP1st CoD",
+      "source_type": "community",
+      "is_official": false,
+      "is_leak": false,
+      "url": "https://mp1st.com/previews/call-of-duty-modern-warfare-4-hand-on-preview-mixing-it-up",
+      "original_title": "Call of Duty: Modern Warfare 4 Hand-On Preview – Mixing It Up",
+      "original_text": "Having trouble viewing the text? You can always read the original article here: Call of Duty: Modern Warfare 4 Hand-On Preview – Mixing It Up Call of Duty continues to be one of the true annual franchises that keeps coming year after year even in the age of games taking forever to develop now thanks to the mixing of development teams across titles. The Modern Warfare series debuted back in 2007 from Infinity Ward at Activision and has developed every […] We love your comments! Leave one at the post here: Call of Duty: Modern Warfare 4 Hand-On Preview – Mixing It Up",
+      "title_ru": "Практический обзор Call of Duty: Modern Warfare 4 – все смешивается",
+      "text_ru": "Возникли проблемы с просмотром текста? Вы всегда можете прочитать оригинальную статью здесь: Call of Duty: Modern Warfare 4 Практический обзор – все смешивается Call of Duty продолжает оставаться одной из настоящих ежегодных франшиз, которая продолжает выходить из года в год даже в эпоху, когда игры теперь разрабатываются вечно, благодаря смешению команд разработчиков разных игр. Серия Modern Warfare дебютировала еще в 2007 году компанией Infinity Ward в Activision и разработала все […] Нам нравятся ваши комментарии! Оставьте одно сообщение здесь: Практический обзор Call of Duty: Modern Warfare 4 – все смешиваем",
+      "image_url": null,
+      "published_at": "2026-07-21T14:52:32+00:00",
+      "fetched_at": "2026-12-21T09:02:08.995562+00:00"
+    },
+    {
+      "id": "53a25c2638fbb31c",
+      "source_name": "MP1st CoD",
+      "source_type": "community",
+      "is_official": false,
+      "is_leak": false,
+      "url": "https://mp1st.com/news/modern-warfare-4-beta-dates-and-content-announced-cod-next-set-for-aug-21",
+      "original_title": "Modern Warfare 4 Beta Dates and Content Announced; COD Next Set for Aug. 21",
+      "original_text": "Having trouble viewing the text? You can always read the original article here: Modern Warfare 4 Beta Dates and Content Announced; COD Next Set for Aug. 21 In about a month, players from all around the world will be able to try Call of Duty Modern Warfare 4, as the game’s beta will kick off in August. Not only did Activision reveal the beta dates today, but also what we can expect in its first week, as well as a new trailer […] We love your comments! Leave one at the post here: Modern Warfare 4 Beta Dates and Content Announced; COD Next Set for Aug. 21",
+      "title_ru": "Объявлены даты и контент бета-тестирования Modern Warfare 4; Следующий набор наложенного платежа на 21 августа.",
+      "text_ru": "Возникли проблемы с просмотром текста? Вы всегда можете прочитать оригинальную статью здесь: Объявлены даты и контент бета-тестирования Modern Warfare 4; Следующий COD назначен на 21 августа. Примерно через месяц игроки со всего мира смогут опробовать Call of Duty Modern Warfare 4, поскольку бета-тестирование игры начнется в августе. Сегодня Activision раскрыла не только даты бета-тестирования, но и то, что мы можем ожидать в первую неделю, а также новый трейлер […] Нам нравятся ваши комментарии! Оставьте один здесь: Объявлены даты и контент бета-тестирования Modern Warfare 4; Следующий набор наложенного платежа на 21 августа.",
+      "image_url": null,
+      "published_at": "2026-07-20T19:00:37+00:00",
+      "fetched_at": "2026-12-21T09:02:08.995939+00:00"
     }
   ]
 }
