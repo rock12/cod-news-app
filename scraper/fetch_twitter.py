@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import html
 import json
 import logging
 import re
@@ -39,7 +40,8 @@ def _parse_date(raw: Optional[str]) -> str:
 
 
 def _clean_tweet_text(text: str) -> str:
-    text = re.sub(r"https://t\.co/\S+", "", text or "")
+    text = html.unescape(text or "")
+    text = re.sub(r"https://t\.co/\S+", "", text)
     text = re.sub(r"\s+", " ", text).strip()
     return text
 
@@ -79,7 +81,8 @@ def fetch_via_syndication(account: dict, session: Optional[requests.Session] = N
     ).get("entries") or []
 
     items: List[NewsItem] = []
-    for entry in entries[:20]:
+    tweet_limit = 30 if account.get("is_leak") else 20
+    for entry in entries[:tweet_limit]:
         if not isinstance(entry, dict) or entry.get("type") != "tweet":
             continue
         tweet = (entry.get("content") or {}).get("tweet") or {}
@@ -142,7 +145,8 @@ def _parse_nitter_rss(
         return []
 
     items: List[NewsItem] = []
-    for entry in parsed.entries[:15]:
+    entry_limit = 25 if is_leak else 15
+    for entry in parsed.entries[:entry_limit]:
         link = entry.get("link", "")
         x_link = re.sub(r"^https?://[^/]+/", "https://x.com/", link).split("#")[0]
         raw_html = entry.get("description") or entry.get("title") or ""

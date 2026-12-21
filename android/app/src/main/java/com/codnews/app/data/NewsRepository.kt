@@ -21,17 +21,27 @@ import java.util.Locale
 
 class NewsRepository(private val context: Context) {
     private val prefs = context.getSharedPreferences("cod_news_prefs", Context.MODE_PRIVATE)
+    private val newsCacheFile = File(context.filesDir, "news_cache.json")
+    private val loadoutsCacheFile = File(context.filesDir, "loadouts_cache.json")
+
+    @Volatile private var memoryFeed: NewsFeed? = null
+    @Volatile private var memoryLoadouts: List<WeaponLoadout>? = null
+    @Volatile private var migrated = false
 
     companion object {
         private const val KEY_FEED_URL = "feed_url"
         private const val KEY_CACHED_JSON = "cached_json"
         private const val KEY_CACHED_NEWS_HASH = "cached_news_hash"
         private const val KEY_LAST_NEWS_FETCH = "last_news_fetch"
+        private const val KEY_NEWS_ETAG = "news_etag"
+        private const val KEY_NEWS_LAST_MODIFIED = "news_last_modified"
         private const val KEY_CACHED_LOADOUTS = "cached_loadouts"
         private const val KEY_CACHED_LOADOUTS_HASH = "cached_loadouts_hash"
         private const val KEY_LAST_LOADOUTS_FETCH = "last_loadouts_fetch"
+        private const val KEY_LOADOUTS_ETAG = "loadouts_etag"
+        private const val KEY_LOADOUTS_LAST_MODIFIED = "loadouts_last_modified"
         private const val KEY_BOOKMARKS = "bookmarks"
-        private const val AUTO_FETCH_INTERVAL_MS = 10 * 60 * 1000L // 10 минут
+        private const val AUTO_FETCH_INTERVAL_MS = 15 * 60 * 1000L
         const val DEFAULT_FEED_URL = "https://rock12.github.io/cod-news-app/news.json"
     }
 
@@ -41,6 +51,8 @@ class NewsRepository(private val context: Context) {
 
     fun setFeedUrl(url: String) {
         prefs.edit().putString(KEY_FEED_URL, url.trim()).apply()
+        memoryFeed = null
+        memoryLoadouts = null
     }
 
     fun getBookmarks(): Set<String> {
@@ -67,8 +79,22 @@ class NewsRepository(private val context: Context) {
     }
 
     fun getCachedFeed(): NewsFeed? {
-        val raw = prefs.getString(KEY_CACHED_JSON, null) ?: return null
-        return runCatching { parseFeedJson(raw) }.getOrNull()
+        migrateLegacyCaches()
+        memoryFeed?.let { return it }
+        val raw = readCacheFile(newsCacheFile) ?: return null
+        return runCatching { parseFeedJson(raw) }.getOrNull()?.also { memoryFeed = it }
+    }
+
+    suspend fun translateItem(item: NewsItem): NewsItem = withContext(Dispatchers.IO) {
+        val titleSource = item.titleRu.ifBlank { item.originalTitle }
+        val textSource = item.textRu.ifBlank { item.originalText }
+        item.copy(
+            originalTitle = Translator.unescape(item.originalTitle),
+            originalText = Translator.unescape(item.originalText),
+            titleRu = Translator.translateIfNeeded(titleSource),
+            textRu = Translator.translateIfNeeded(textSource),
+            sourceName = Translator.unescape(item.sourceName),
+        ).also { Translator.persistCache() }
     }
 
     suspend fun fetchFeed(customUrl: String? = null): Result<NewsFeed> = withContext(Dispatchers.IO) {
@@ -79,16 +105,31 @@ class NewsRepository(private val context: Context) {
             )
         }
         runCatchingCancellable {
-            val body = httpGetText(targetUrl)
-            val feed = parseFeedJson(body)
+            val response = httpGetText(
+                url = targetUrl,
+                etag = prefs.getString(KEY_NEWS_ETAG, null),
+                lastModified = prefs.getString(KEY_NEWS_LAST_MODIFIED, null)
+            )
+            if (response.notModified) {
+                prefs.edit().putLong(KEY_LAST_NEWS_FETCH, System.currentTimeMillis()).apply()
+                return@runCatchingCancellable getCachedFeed()
+                    ?: throw IllegalStateException("Лента не изменилась, но кэш пуст")
+            }
+            val body = response.body
             val newHash = sha256(body)
             val oldHash = prefs.getString(KEY_CACHED_NEWS_HASH, null)
-            // Записываем во флеш-память ТОЛЬКО если лента реально изменилась
             val editor = prefs.edit().putLong(KEY_LAST_NEWS_FETCH, System.currentTimeMillis())
-            if (newHash != oldHash) {
-                editor.putString(KEY_CACHED_JSON, body).putString(KEY_CACHED_NEWS_HASH, newHash)
+            response.etag?.let { editor.putString(KEY_NEWS_ETAG, it) }
+            response.lastModified?.let { editor.putString(KEY_NEWS_LAST_MODIFIED, it) }
+            if (newHash == oldHash) {
+                editor.apply()
+                getCachedFeed()?.let { return@runCatchingCancellable it }
             }
+            val feed = parseFeedJson(body)
+            writeCacheFile(newsCacheFile, body)
+            editor.putString(KEY_CACHED_NEWS_HASH, newHash)
             editor.apply()
+            memoryFeed = feed
             feed
         }
     }
@@ -103,8 +144,10 @@ class NewsRepository(private val context: Context) {
     }
 
     fun getCachedLoadouts(): List<WeaponLoadout> {
-        val raw = prefs.getString(KEY_CACHED_LOADOUTS, null) ?: return emptyList()
-        return runCatching { parseLoadoutsJson(raw) }.getOrDefault(emptyList())
+        migrateLegacyCaches()
+        memoryLoadouts?.let { return it }
+        val raw = readCacheFile(loadoutsCacheFile) ?: return emptyList()
+        return runCatching { parseLoadoutsJson(raw) }.getOrDefault(emptyList()).also { memoryLoadouts = it }
     }
 
     suspend fun fetchLoadouts(): Result<List<WeaponLoadout>> = withContext(Dispatchers.IO) {
@@ -115,15 +158,31 @@ class NewsRepository(private val context: Context) {
             )
         }
         runCatchingCancellable {
-            val body = httpGetText(targetUrl)
-            val list = parseLoadoutsJson(body)
+            val response = httpGetText(
+                url = targetUrl,
+                etag = prefs.getString(KEY_LOADOUTS_ETAG, null),
+                lastModified = prefs.getString(KEY_LOADOUTS_LAST_MODIFIED, null)
+            )
+            if (response.notModified) {
+                prefs.edit().putLong(KEY_LAST_LOADOUTS_FETCH, System.currentTimeMillis()).apply()
+                return@runCatchingCancellable getCachedLoadouts()
+            }
+            val body = response.body
             val newHash = sha256(body)
             val oldHash = prefs.getString(KEY_CACHED_LOADOUTS_HASH, null)
             val editor = prefs.edit().putLong(KEY_LAST_LOADOUTS_FETCH, System.currentTimeMillis())
-            if (newHash != oldHash) {
-                editor.putString(KEY_CACHED_LOADOUTS, body).putString(KEY_CACHED_LOADOUTS_HASH, newHash)
+            response.etag?.let { editor.putString(KEY_LOADOUTS_ETAG, it) }
+            response.lastModified?.let { editor.putString(KEY_LOADOUTS_LAST_MODIFIED, it) }
+            if (newHash == oldHash) {
+                editor.apply()
+                val cached = getCachedLoadouts()
+                if (cached.isNotEmpty()) return@runCatchingCancellable cached
             }
+            val list = parseLoadoutsJson(body)
+            writeCacheFile(loadoutsCacheFile, body)
+            editor.putString(KEY_CACHED_LOADOUTS_HASH, newHash)
             editor.apply()
+            memoryLoadouts = list
             list
         }
     }
@@ -132,7 +191,7 @@ class NewsRepository(private val context: Context) {
         val versionUrl = deriveSiblingUrl("version.json")
         if (versionUrl.contains("USERNAME.github.io")) return@withContext null
         runCatchingCancellable {
-            val body = httpGetText(versionUrl)
+            val body = httpGetText(versionUrl).body
             val obj = JSONObject(body)
             val remoteCode = obj.optInt("version_code", 0)
             val remoteName = obj.safeString("version_name")
@@ -165,7 +224,6 @@ class NewsRepository(private val context: Context) {
             }
 
             val updatesDir = File(context.cacheDir, "updates").apply { mkdirs() }
-            // Удаляем старые APK перед скачиванием, чтобы не копить мусор
             updatesDir.listFiles()?.forEach { it.delete() }
             val apkFile = File(updatesDir, "cod-news-update.apk")
 
@@ -181,7 +239,7 @@ class NewsRepository(private val context: Context) {
                 }
                 conn.inputStream.use { input ->
                     apkFile.outputStream().use { output ->
-                        input.copyTo(output)
+                        input.copyTo(output, bufferSize = 16 * 1024)
                     }
                 }
             } catch (t: Throwable) {
@@ -224,30 +282,99 @@ class NewsRepository(private val context: Context) {
         File(context.cacheDir, "updates").deleteRecursively()
     }
 
+    private fun migrateLegacyCaches() {
+        if (migrated) return
+        synchronized(this) {
+            if (migrated) return
+            migrateLegacyCachesLocked()
+            migrated = true
+        }
+    }
+
+    private fun migrateLegacyCachesLocked() {
+        val editor = prefs.edit()
+        var changed = false
+        if (!newsCacheFile.exists()) {
+            prefs.getString(KEY_CACHED_JSON, null)?.let {
+                writeCacheFile(newsCacheFile, it)
+            }
+        }
+        if (!loadoutsCacheFile.exists()) {
+            prefs.getString(KEY_CACHED_LOADOUTS, null)?.let {
+                writeCacheFile(loadoutsCacheFile, it)
+            }
+        }
+        if (prefs.contains(KEY_CACHED_JSON)) {
+            editor.remove(KEY_CACHED_JSON)
+            changed = true
+        }
+        if (prefs.contains(KEY_CACHED_LOADOUTS)) {
+            editor.remove(KEY_CACHED_LOADOUTS)
+            changed = true
+        }
+        if (changed) editor.apply()
+    }
+
+    private fun readCacheFile(file: File): String? {
+        if (!file.exists()) return null
+        return runCatching { file.readText(Charsets.UTF_8) }.getOrNull()
+    }
+
+    private fun writeCacheFile(file: File, body: String) {
+        val tmp = File(file.parentFile, "${file.name}.tmp")
+        tmp.writeText(body, Charsets.UTF_8)
+        if (!tmp.renameTo(file)) {
+            file.writeText(body, Charsets.UTF_8)
+            tmp.delete()
+        }
+    }
+
     private fun dirSize(dir: File): Long {
         if (!dir.exists()) return 0L
         return dir.walkTopDown().filter { it.isFile }.sumOf { it.length() }
     }
 
-    private fun httpGetText(url: String): String {
+    private data class HttpTextResult(
+        val notModified: Boolean,
+        val body: String,
+        val etag: String?,
+        val lastModified: String?
+    )
+
+    private fun httpGetText(
+        url: String,
+        etag: String? = null,
+        lastModified: String? = null
+    ): HttpTextResult {
         val parsed = URL(url)
         require(parsed.protocol.equals("https", ignoreCase = true) || parsed.protocol.equals("http", ignoreCase = true)) {
             "Неподдерживаемый протокол URL: ${parsed.protocol}"
         }
         val conn = (parsed.openConnection() as? HttpURLConnection
             ?: throw IllegalArgumentException("Ожидался HTTP/HTTPS URL")).apply {
-            connectTimeout = 12_000
-            readTimeout = 12_000
+            connectTimeout = 10_000
+            readTimeout = 10_000
             requestMethod = "GET"
             instanceFollowRedirects = true
             setRequestProperty("Accept", "application/json")
+            if (!etag.isNullOrBlank()) setRequestProperty("If-None-Match", etag)
+            if (!lastModified.isNullOrBlank()) setRequestProperty("If-Modified-Since", lastModified)
         }
         return try {
             val code = conn.responseCode
-            if (code !in 200..299) {
-                throw IllegalStateException("HTTP $code при загрузке данных")
+            if (code == HttpURLConnection.HTTP_NOT_MODIFIED) {
+                HttpTextResult(true, "", conn.getHeaderField("ETag"), conn.getHeaderField("Last-Modified"))
+            } else {
+                if (code !in 200..299) {
+                    throw IllegalStateException("HTTP $code при загрузке данных")
+                }
+                HttpTextResult(
+                    notModified = false,
+                    body = conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() },
+                    etag = conn.getHeaderField("ETag"),
+                    lastModified = conn.getHeaderField("Last-Modified")
+                )
             }
-            conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
         } finally {
             conn.disconnect()
         }
@@ -285,20 +412,20 @@ class NewsRepository(private val context: Context) {
                 val id = obj.safeString("id").ifBlank { "${i}_${url.hashCode()}" }
                 if (!seenIds.add(id)) continue
                 val img = obj.safeString("image_url").takeIf { it.isNotBlank() }
-                val origTitle = obj.safeString("original_title")
-                val origText = obj.safeString("original_text")
+                val origTitle = Translator.unescape(obj.safeString("original_title"))
+                val origText = Translator.unescape(obj.safeString("original_text"))
                 items.add(
                     NewsItem(
                         id = id,
-                        sourceName = obj.safeString("source_name"),
+                        sourceName = Translator.unescape(obj.safeString("source_name")),
                         sourceType = obj.safeString("source_type"),
                         isOfficial = obj.optBoolean("is_official", false),
                         isLeak = obj.optBoolean("is_leak", false),
                         url = url,
                         originalTitle = origTitle,
                         originalText = origText,
-                        titleRu = obj.safeString("title_ru").ifBlank { origTitle },
-                        textRu = obj.safeString("text_ru").ifBlank { origText },
+                        titleRu = Translator.unescape(obj.safeString("title_ru")).ifBlank { origTitle },
+                        textRu = Translator.unescape(obj.safeString("text_ru")).ifBlank { origText },
                         imageUrl = img,
                         publishedAt = obj.safeString("published_at")
                     )
@@ -318,26 +445,55 @@ class NewsRepository(private val context: Context) {
             val weapon = obj.safeString("weapon")
             val id = obj.safeString("id").ifBlank { "${i}_${weapon.hashCode()}" }
             if (!seenIds.add(id)) continue
+            if (id.startsWith("warzone_2026") || weapon.contains("Warzone 2026", ignoreCase = true)) continue
             val attsArr = obj.optJSONArray("attachments")
             val atts = mutableListOf<AttachmentItem>()
             if (attsArr != null) {
                 for (j in 0 until attsArr.length()) {
                     val a = attsArr.optJSONObject(j) ?: continue
-                    atts.add(AttachmentItem(slot = a.safeString("slot"), name = a.safeString("name")))
+                    atts.add(
+                        AttachmentItem(
+                            slot = a.safeString("slot"),
+                            name = Translator.translateAttachmentName(a.safeString("name"))
+                        )
+                    )
                 }
             }
+            val tier = normalizeLoadoutTier(obj.safeString("tier", "META"))
+            if (tier == null) continue
             list.add(
                 WeaponLoadout(
                     id = id,
                     weapon = weapon,
                     weaponClass = obj.safeString("weapon_class", "AR").ifBlank { "AR" },
-                    tier = obj.safeString("tier", "META").ifBlank { "META" },
+                    tier = tier,
                     roleRu = obj.safeString("role_ru"),
                     source = obj.safeString("source"),
                     attachments = atts
                 )
             )
         }
-        return list
+        return list.sortedWith(
+            compareBy<WeaponLoadout> { loadoutTierRank(it.tier) }
+                .thenBy { it.weaponClass }
+                .thenBy { it.weapon }
+        )
+    }
+
+    private fun normalizeLoadoutTier(raw: String): String? {
+        val value = raw.trim().uppercase()
+        return when {
+            value.contains("META") || value == "S" -> "META"
+            value == "A" || value.startsWith("A ") || value.startsWith("A-") -> "A"
+            value == "B" || value.startsWith("B ") || value.startsWith("B-") -> "B"
+            else -> null
+        }
+    }
+
+    private fun loadoutTierRank(tier: String): Int = when (tier) {
+        "META" -> 0
+        "A" -> 1
+        "B" -> 2
+        else -> 9
     }
 }

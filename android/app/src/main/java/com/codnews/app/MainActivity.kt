@@ -13,9 +13,9 @@ import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Newspaper
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
-import com.codnews.app.data.AppUpdateInfo
-import com.codnews.app.data.NewsRepository
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.codnews.app.ui.LoadoutsScreen
 import com.codnews.app.ui.NewsScreen
 import com.codnews.app.ui.theme.CodBg
@@ -33,15 +33,11 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             CodNewsTheme {
-                val repository = remember { NewsRepository(applicationContext) }
-                var selectedTab by remember { mutableIntStateOf(0) }
-                var updateInfo by remember { mutableStateOf<AppUpdateInfo?>(null) }
+                val viewModel: NewsViewModel = viewModel()
+                var selectedTab by rememberSaveable { mutableIntStateOf(0) }
                 var isDownloadingUpdate by remember { mutableStateOf(false) }
                 val scope = rememberCoroutineScope()
-
-                LaunchedEffect(Unit) {
-                    updateInfo = repository.checkForAppUpdate()
-                }
+                val updateInfo = viewModel.updateInfo
 
                 Scaffold(
                     containerColor = CodBg,
@@ -82,16 +78,16 @@ class MainActivity : ComponentActivity() {
                             .padding(bottom = innerPadding.calculateBottomPadding())
                     ) {
                         if (selectedTab == 0) {
-                            NewsScreen(repository = repository)
+                            NewsScreen(viewModel = viewModel)
                         } else {
-                            LoadoutsScreen(repository = repository)
+                            LoadoutsScreen(viewModel = viewModel)
                         }
                     }
                 }
 
                 updateInfo?.let { info ->
                     AlertDialog(
-                        onDismissRequest = { if (!isDownloadingUpdate) updateInfo = null },
+                        onDismissRequest = { if (!isDownloadingUpdate) viewModel.updateInfo = null },
                         containerColor = CodSurface,
                         title = {
                             Text("Доступно обновление ${info.versionName}", color = CodTextPrimary)
@@ -111,10 +107,10 @@ class MainActivity : ComponentActivity() {
                                 onClick = {
                                     isDownloadingUpdate = true
                                     scope.launch {
-                                        val res = repository.downloadAndInstallUpdate(info.apkUrl)
+                                        val res = viewModel.repository.downloadAndInstallUpdate(info.apkUrl)
                                         isDownloadingUpdate = false
                                         if (res.isSuccess) {
-                                            updateInfo = null
+                                            viewModel.updateInfo = null
                                         }
                                         res.onFailure {
                                             Toast.makeText(
@@ -132,7 +128,7 @@ class MainActivity : ComponentActivity() {
                         },
                         dismissButton = {
                             if (!isDownloadingUpdate) {
-                                TextButton(onClick = { updateInfo = null }) {
+                                TextButton(onClick = { viewModel.updateInfo = null }) {
                                     Text("Позже", color = CodTextMuted)
                                 }
                             }

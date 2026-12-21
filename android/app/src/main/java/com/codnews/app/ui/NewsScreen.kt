@@ -1,7 +1,6 @@
 package com.codnews.app.ui
 
 import android.content.Intent
-import android.net.Uri
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -27,51 +26,29 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import coil.request.ImageRequest
+import coil.size.Precision
+import coil.size.Scale
+import com.codnews.app.NewsViewModel
 import com.codnews.app.data.NewsFilter
 import com.codnews.app.data.NewsItem
-import com.codnews.app.data.NewsRepository
 import com.codnews.app.ui.theme.*
-import kotlinx.coroutines.launch
 import java.time.Duration
 import java.time.Instant
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun NewsScreen(repository: NewsRepository) {
+fun NewsScreen(viewModel: NewsViewModel) {
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
 
-    var items by remember { mutableStateOf(repository.getCachedFeed()?.items.orEmpty()) }
-    var bookmarks by remember { mutableStateOf(repository.getBookmarks()) }
-    var isLoading by remember { mutableStateOf(false) }
-    var errorMessage by remember { mutableStateOf<String?>(null) }
+    val items = viewModel.newsItems
+    val bookmarks = viewModel.bookmarks
+    val isLoading = viewModel.newsLoading
+    val errorMessage = viewModel.newsError
     var selectedFilter by remember { mutableStateOf(NewsFilter.ALL) }
     var searchQuery by remember { mutableStateOf("") }
-    var selectedItem by remember { mutableStateOf<NewsItem?>(null) }
+    var selectedItemId by remember { mutableStateOf<String?>(null) }
     var showSettings by remember { mutableStateOf(false) }
-
-    fun refresh() {
-        if (isLoading) return
-        scope.launch {
-            isLoading = true
-            errorMessage = null
-            repository.fetchFeed().fold(
-                onSuccess = { feed ->
-                    items = feed.items
-                },
-                onFailure = { err ->
-                    errorMessage = err.message ?: "Ошибка загрузки"
-                }
-            )
-            isLoading = false
-        }
-    }
-
-    LaunchedEffect(Unit) {
-        if (items.isEmpty() || repository.shouldAutoFetchNews()) {
-            refresh()
-        }
-    }
 
     val filteredItems = remember(items, bookmarks, selectedFilter, searchQuery) {
         items.filter { item ->
@@ -87,6 +64,8 @@ fun NewsScreen(repository: NewsRepository) {
             val matchesQuery = q.isEmpty() ||
                 item.titleRu.contains(q, ignoreCase = true) ||
                 item.textRu.contains(q, ignoreCase = true) ||
+                item.originalTitle.contains(q, ignoreCase = true) ||
+                item.originalText.contains(q, ignoreCase = true) ||
                 item.sourceName.contains(q, ignoreCase = true)
             matchesFilter && matchesQuery
         }
@@ -112,10 +91,13 @@ fun NewsScreen(repository: NewsRepository) {
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = CodBg),
                 actions = {
-                    IconButton(onClick = { refresh() }) {
+                    IconButton(onClick = { viewModel.refreshNews() }) {
                         Icon(Icons.Default.Refresh, contentDescription = "Обновить", tint = CodTextPrimary)
                     }
-                    IconButton(onClick = { showSettings = true }) {
+                    IconButton(onClick = {
+                        viewModel.refreshCacheSize()
+                        showSettings = true
+                    }) {
                         Icon(Icons.Default.Settings, contentDescription = "Настройки", tint = CodTextPrimary)
                     }
                 }
@@ -175,7 +157,7 @@ fun NewsScreen(repository: NewsRepository) {
                         .clickable { showSettings = true }
                 ) {
                     Text(
-                        text = errorMessage!!,
+                        text = errorMessage,
                         color = CodAmber,
                         style = MaterialTheme.typography.bodySmall,
                         modifier = Modifier.padding(12.dp)
@@ -185,7 +167,7 @@ fun NewsScreen(repository: NewsRepository) {
 
             PullToRefreshBox(
                 isRefreshing = isLoading,
-                onRefresh = { refresh() },
+                onRefresh = { viewModel.refreshNews() },
                 modifier = Modifier.fillMaxSize()
             ) {
                 if (filteredItems.isEmpty() && !isLoading) {
@@ -208,13 +190,14 @@ fun NewsScreen(repository: NewsRepository) {
                         modifier = Modifier.fillMaxSize()
                     ) {
                         items(filteredItems, key = { it.id }) { item ->
+                            LaunchedEffect(item.id, item.titleRu, item.textRu) {
+                                viewModel.translateVisible(item)
+                            }
                             NewsCard(
                                 item = item,
                                 isBookmarked = item.id in bookmarks,
-                                onToggleBookmark = {
-                                    bookmarks = repository.toggleBookmark(item.id)
-                                },
-                                onClick = { selectedItem = item }
+                                onToggleBookmark = { viewModel.toggleBookmark(item.id) },
+                                onClick = { selectedItemId = item.id }
                             )
                         }
                     }
@@ -223,10 +206,14 @@ fun NewsScreen(repository: NewsRepository) {
         }
     }
 
+    val selectedItem = selectedItemId?.let { id -> items.firstOrNull { it.id == id } }
     selectedItem?.let { item ->
+        LaunchedEffect(item.id, item.titleRu, item.textRu) {
+            viewModel.translateVisible(item)
+        }
         NewsDetailSheet(
             item = item,
-            onDismiss = { selectedItem = null },
+            onDismiss = { selectedItemId = null },
             onShare = { news ->
                 runCatching {
                     val shareIntent = Intent(Intent.ACTION_SEND).apply {
@@ -243,16 +230,13 @@ fun NewsScreen(repository: NewsRepository) {
 
     if (showSettings) {
         SettingsDialog(
-            currentUrl = repository.getFeedUrl(),
-            cacheSize = repository.getCacheSizeMb(),
-            onClearCache = {
-                repository.clearCache()
-            },
+            currentUrl = viewModel.repository.getFeedUrl(),
+            cacheSize = viewModel.cacheSize,
+            onClearCache = { viewModel.clearCache() },
             onDismiss = { showSettings = false },
             onSave = { newUrl ->
-                repository.setFeedUrl(newUrl)
+                viewModel.saveFeedUrl(newUrl)
                 showSettings = false
-                refresh()
             }
         )
     }
@@ -265,6 +249,10 @@ private fun NewsCard(
     onToggleBookmark: () -> Unit,
     onClick: () -> Unit
 ) {
+    val previewText = remember(item.textRu, item.titleRu) {
+        val text = item.textRu
+        if (text.length <= 280) text else text.take(280)
+    }
     Card(
         colors = CardDefaults.cardColors(containerColor = CodSurface),
         shape = RoundedCornerShape(14.dp),
@@ -320,10 +308,8 @@ private fun NewsCard(
 
             if (!item.imageUrl.isNullOrBlank()) {
                 Spacer(modifier = Modifier.height(10.dp))
-                AsyncImage(
-                    model = item.imageUrl,
-                    contentDescription = null,
-                    contentScale = ContentScale.Crop,
+                NewsImage(
+                    url = item.imageUrl,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(170.dp)
@@ -341,7 +327,7 @@ private fun NewsCard(
             if (item.textRu != item.titleRu) {
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(
-                    text = item.textRu,
+                    text = previewText,
                     style = MaterialTheme.typography.bodyMedium,
                     color = CodTextMuted,
                     maxLines = 3,
@@ -385,10 +371,8 @@ private fun NewsDetailSheet(
             )
             Spacer(modifier = Modifier.height(12.dp))
             if (!item.imageUrl.isNullOrBlank()) {
-                AsyncImage(
-                    model = item.imageUrl,
-                    contentDescription = null,
-                    contentScale = ContentScale.Crop,
+                NewsImage(
+                    url = item.imageUrl,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(200.dp)
@@ -425,6 +409,30 @@ private fun NewsDetailSheet(
 }
 
 @Composable
+private fun NewsImage(
+    url: String,
+    modifier: Modifier = Modifier
+) {
+    val context = LocalContext.current
+    val request = remember(url) {
+        ImageRequest.Builder(context)
+            .data(url)
+            .size(720, 420)
+            .scale(Scale.FILL)
+            .precision(Precision.INEXACT)
+            .crossfade(false)
+            .allowRgb565(true)
+            .build()
+    }
+    AsyncImage(
+        model = request,
+        contentDescription = null,
+        contentScale = ContentScale.Crop,
+        modifier = modifier
+    )
+}
+
+@Composable
 private fun SettingsDialog(
     currentUrl: String,
     cacheSize: String,
@@ -433,7 +441,6 @@ private fun SettingsDialog(
     onSave: (String) -> Unit
 ) {
     var urlInput by remember { mutableStateOf(currentUrl) }
-    var currentCache by remember { mutableStateOf(cacheSize) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -455,13 +462,10 @@ private fun SettingsDialog(
                 )
                 Spacer(modifier = Modifier.height(14.dp))
                 OutlinedButton(
-                    onClick = {
-                        onClearCache()
-                        currentCache = "0.0 МБ"
-                    },
+                    onClick = onClearCache,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Очистить кэш ($currentCache)", color = CodTextPrimary)
+                    Text("Очистить кэш ($cacheSize)", color = CodTextPrimary)
                 }
             }
         },

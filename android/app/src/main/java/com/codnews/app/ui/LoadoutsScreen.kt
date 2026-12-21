@@ -24,56 +24,44 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.codnews.app.NewsViewModel
 import com.codnews.app.data.LoadoutClassFilter
-import com.codnews.app.data.NewsRepository
+import com.codnews.app.data.LoadoutTierFilter
+import com.codnews.app.data.Translator
 import com.codnews.app.data.WeaponLoadout
 import com.codnews.app.ui.theme.*
-import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LoadoutsScreen(
-    repository: NewsRepository,
+    viewModel: NewsViewModel,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
     val clipboard = LocalClipboardManager.current
-    val scope = rememberCoroutineScope()
 
-    var loadouts by remember { mutableStateOf(repository.getCachedLoadouts()) }
-    var isLoading by remember { mutableStateOf(false) }
-    var errorMessage by remember { mutableStateOf<String?>(null) }
+    val loadouts = viewModel.loadouts
+    val isLoading = viewModel.loadoutsLoading
+    val errorMessage = viewModel.loadoutsError
     var selectedClass by remember { mutableStateOf(LoadoutClassFilter.ALL) }
+    var selectedTier by remember { mutableStateOf(LoadoutTierFilter.ALL) }
     var searchQuery by remember { mutableStateOf("") }
 
-    fun refresh() {
-        if (isLoading) return
-        scope.launch {
-            isLoading = true
-            errorMessage = null
-            repository.fetchLoadouts().fold(
-                onSuccess = { list -> loadouts = list },
-                onFailure = { err -> errorMessage = err.message ?: "Ошибка загрузки сборок" }
-            )
-            isLoading = false
-        }
-    }
-
     LaunchedEffect(Unit) {
-        if (loadouts.isEmpty() || repository.shouldAutoFetchLoadouts()) {
-            refresh()
-        }
+        viewModel.ensureLoadoutsLoaded()
     }
 
-    val filtered = remember(loadouts, selectedClass, searchQuery) {
+    val filtered = remember(loadouts, selectedClass, selectedTier, searchQuery) {
         loadouts.filter { item ->
             val matchesClass = selectedClass.code == null ||
                 item.weaponClass.equals(selectedClass.code, ignoreCase = true)
+            val matchesTier = selectedTier.code == null ||
+                item.tier.equals(selectedTier.code, ignoreCase = true)
             val q = searchQuery.trim()
             val matchesQuery = q.isEmpty() ||
                 item.weapon.contains(q, ignoreCase = true) ||
                 item.roleRu.contains(q, ignoreCase = true)
-            matchesClass && matchesQuery
+            matchesClass && matchesTier && matchesQuery
         }
     }
 
@@ -91,7 +79,7 @@ fun LoadoutsScreen(
                         color = CodOrange
                     )
                     Text(
-                        text = "Актуальная мета и обвесы на русском",
+                        text = "MW4 · Meta, тир A и тир B",
                         style = MaterialTheme.typography.labelSmall,
                         color = CodTextMuted
                     )
@@ -99,7 +87,7 @@ fun LoadoutsScreen(
             },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = CodBg),
             actions = {
-                IconButton(onClick = { refresh() }) {
+                IconButton(onClick = { viewModel.refreshLoadouts() }) {
                     Icon(Icons.Default.Refresh, contentDescription = "Обновить", tint = CodTextPrimary)
                 }
             }
@@ -108,7 +96,7 @@ fun LoadoutsScreen(
         OutlinedTextField(
             value = searchQuery,
             onValueChange = { searchQuery = it },
-            placeholder = { Text("Поиск оружия (XM4, Kar98k, C9)...", color = CodTextMuted) },
+            placeholder = { Text("Поиск оружия (Axion, CSG-35, Han 86)...", color = CodTextMuted) },
             leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = CodTextMuted) },
             trailingIcon = {
                 if (searchQuery.isNotEmpty()) {
@@ -127,7 +115,26 @@ fun LoadoutsScreen(
         Row(
             modifier = Modifier
                 .horizontalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 6.dp),
+                .padding(horizontal = 16.dp, vertical = 4.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            LoadoutTierFilter.entries.forEach { filter ->
+                FilterChip(
+                    selected = selectedTier == filter,
+                    onClick = { selectedTier = filter },
+                    label = { Text(filter.label) },
+                    colors = FilterChipDefaults.filterChipColors(
+                        selectedContainerColor = CodOrange,
+                        selectedLabelColor = CodBg
+                    )
+                )
+            }
+        }
+
+        Row(
+            modifier = Modifier
+                .horizontalScroll(rememberScrollState())
+                .padding(horizontal = 16.dp, vertical = 4.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             LoadoutClassFilter.entries.forEach { filter ->
@@ -152,7 +159,7 @@ fun LoadoutsScreen(
                     .padding(horizontal = 16.dp, vertical = 6.dp)
             ) {
                 Text(
-                    text = errorMessage!!,
+                    text = errorMessage,
                     color = CodAmber,
                     style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.padding(12.dp)
@@ -162,7 +169,7 @@ fun LoadoutsScreen(
 
         PullToRefreshBox(
             isRefreshing = isLoading,
-            onRefresh = { refresh() },
+            onRefresh = { viewModel.refreshLoadouts() },
             modifier = Modifier.fillMaxSize()
         ) {
             if (filtered.isEmpty() && !isLoading) {
@@ -223,7 +230,17 @@ private fun LoadoutCard(
                             fontWeight = FontWeight.Bold,
                             color = CodTextPrimary
                         )
-                        val tierColor = if (loadout.tier.equals("META", ignoreCase = true)) CodOrange else CodAmber
+                        val tierColor = when (loadout.tier.uppercase()) {
+                            "META" -> CodOrange
+                            "A" -> CodAmber
+                            else -> CodTextMuted
+                        }
+                        val tierLabel = when (loadout.tier.uppercase()) {
+                            "META" -> "META"
+                            "A" -> "Тир A"
+                            "B" -> "Тир B"
+                            else -> loadout.tier
+                        }
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(6.dp))
@@ -231,7 +248,7 @@ private fun LoadoutCard(
                                 .padding(horizontal = 7.dp, vertical = 2.dp)
                         ) {
                             Text(
-                                text = loadout.tier,
+                                text = tierLabel,
                                 color = tierColor,
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold
@@ -241,7 +258,7 @@ private fun LoadoutCard(
                     if (loadout.roleRu.isNotBlank()) {
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
-                            text = "${loadout.weaponClass} · ${loadout.roleRu}",
+                            text = "${Translator.weaponClassRu(loadout.weaponClass)} · ${loadout.roleRu}",
                             style = MaterialTheme.typography.bodySmall,
                             color = CodTextMuted
                         )

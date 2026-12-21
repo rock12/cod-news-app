@@ -33,12 +33,15 @@
     { "handle": "InfinityWard", "name": "Infinity Ward", "is_official": true, "enabled": true },
     { "handle": "SHGames", "name": "Sledgehammer Games", "is_official": true, "enabled": true },
     { "handle": "BeenoxTeam", "name": "Beenox", "is_official": true, "enabled": true },
-    { "handle": "CODLeague", "name": "Call of Duty League", "is_official": true, "enabled": true },
-    { "handle": "PlayCODMobile", "name": "Call of Duty: Mobile", "is_official": true, "enabled": true },
+    { "handle": "CODLeague", "name": "Call of Duty League", "is_official": true, "enabled": false },
+    { "handle": "PlayCODMobile", "name": "Call of Duty: Mobile", "is_official": true, "enabled": false },
     { "handle": "charlieINTEL", "name": "CharlieINTEL", "is_official": false, "enabled": true },
     { "handle": "ModernWarzone", "name": "ModernWarzone", "is_official": false, "enabled": true },
     { "handle": "DETONATEDcom", "name": "DETONATED", "is_official": false, "enabled": true },
     { "handle": "WarzoneUpdates", "name": "Warzone Updates", "is_official": false, "enabled": true },
+    { "handle": "ForwardLeaks", "name": "ForwardLeaks (Инсайдер)", "is_official": false, "is_leak": true, "enabled": true },
+    { "handle": "Bravo6Intel", "name": "Bravo 6 Intel (Сливы)", "is_official": false, "is_leak": true, "enabled": true },
+    { "handle": "GoingDarkCOD", "name": "GoingDarkCOD (Датамайнер)", "is_official": false, "is_leak": true, "enabled": true },
     { "handle": "TheGhostOfHope", "name": "TheGhostOfHope (Инсайдер)", "is_official": false, "is_leak": true, "enabled": true },
     { "handle": "BobNetworkUK", "name": "BobNetworkUK (Датамайнер)", "is_official": false, "is_leak": true, "enabled": true },
     { "handle": "HeyImAlaix", "name": "Alaix (Датамайнер)", "is_official": false, "is_leak": true, "enabled": true },
@@ -47,22 +50,35 @@
     { "handle": "WZStatsGG", "name": "WZStats.gg (Мета)", "is_official": false, "enabled": true },
     { "handle": "TrueGameData", "name": "TrueGameData (Статы)", "is_official": false, "enabled": true },
     { "handle": "CODMunityGG", "name": "CODMunity (Лоудауты)", "is_official": false, "enabled": true },
-    { "handle": "ZombiesIntel", "name": "Zombies Intel", "is_official": false, "enabled": true },
-    { "handle": "CODWarfareForum", "name": "COD Warfare Forum", "is_official": false, "enabled": true }
+    { "handle": "ZombiesIntel", "name": "Zombies Intel", "is_official": false, "enabled": false },
+    { "handle": "CODWarfareForum", "name": "COD Warfare Forum", "is_official": false, "is_leak": true, "enabled": true }
   ],
   "twitter_search_queries": [
-    "Call of Duty news",
-    "Warzone update",
-    "Black Ops 6",
-    "Call of Duty leak",
-    "Warzone datamine",
-    "CoD rumor"
+    "Modern Warfare 4",
+    "MW4 Warzone",
+    "Modern Warfare 4 leak",
+    "MW4 datamine",
+    "Warzone Hajin",
+    "MW4 rumor",
+    "MW4 Season 2 leak",
+    "Warzone leak",
+    "Call of Duty leak MW4",
+    "Hajin leak",
+    "Zodiac datamine",
+    "MW4 battle pass leak"
   ],
   "rss_feeds": [
     {
       "id": "charlieintel_rss",
       "name": "CharlieINTEL (Сайт)",
       "url": "https://www.charlieintel.com/feed/",
+      "category": "community",
+      "enabled": false
+    },
+    {
+      "id": "detonated_mw4_rss",
+      "name": "DETONATED MW4",
+      "url": "https://detonated.com/modern-warfare-4/feed/",
       "category": "community",
       "enabled": true
     },
@@ -77,6 +93,13 @@
       "id": "dotesports_cod_rss",
       "name": "Dot Esports CoD",
       "url": "https://dotesports.com/call-of-duty/feed",
+      "category": "community",
+      "enabled": true
+    },
+    {
+      "id": "mp1st_cod_rss",
+      "name": "MP1st CoD",
+      "url": "https://mp1st.com/tag/call-of-duty/feed",
       "category": "community",
       "enabled": true
     }

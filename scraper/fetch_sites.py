@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import html
 import logging
 import re
 from datetime import datetime, timezone
@@ -37,11 +38,35 @@ def _parse_date(raw: Optional[str]) -> str:
         return utc_now_iso()
 
 
+LEAK_HINTS = (
+    "leak",
+    "leaked",
+    "datamine",
+    "datamined",
+    "rumor",
+    "rumour",
+    "rumored",
+    "rumoured",
+    "reportedly",
+    "insider",
+    "unreleased",
+    "game files",
+)
+
+
 def _clean_text(text: str, max_len: int = 1200) -> str:
-    text = re.sub(r"\s+", " ", text or "").strip()
+    text = html.unescape(text or "")
+    text = re.sub(r"\s+", " ", text).strip()
     if len(text) > max_len:
         return text[: max_len - 3].rstrip() + "..."
     return text
+
+
+def _looks_like_leak(title: str, text: str, url: str, feed_cfg: Optional[dict] = None) -> bool:
+    if feed_cfg and feed_cfg.get("is_leak"):
+        return True
+    combined = f"{title} {text} {url}".lower()
+    return any(hint in combined for hint in LEAK_HINTS)
 
 
 def _fetch_article_body(url: str, http) -> str:
@@ -257,6 +282,7 @@ def fetch_rss_feed(feed_cfg: dict, session: Optional[requests.Session] = None) -
                     source_name=feed_cfg["name"],
                     source_type=feed_cfg.get("category", "community"),
                     is_official=bool(feed_cfg.get("is_official", False)),
+                    is_leak=_looks_like_leak(title, text, url, feed_cfg),
                     url=url,
                     original_title=title,
                     original_text=text,

@@ -85,6 +85,7 @@ _install_dependency_stubs()
 import fetch_loadouts  # noqa: E402
 import fetch_sites  # noqa: E402
 import fetch_twitter  # noqa: E402
+import filter_mw4  # noqa: E402
 import main as scraper_main  # noqa: E402
 import models  # noqa: E402
 import translator  # noqa: E402
@@ -190,22 +191,65 @@ class TestScraperAuditFixes(unittest.TestCase):
         t2 = translator._get_google_translator()
         self.assertIs(t1, t2)
 
-        title_ru, text_ru = translator.translate_to_russian("New update", "New update")
+        with patch.object(translator, "_translate_text", side_effect=lambda text: f"RU:{text}"):
+            title_ru, text_ru = translator.translate_to_russian("New update", "New update")
         self.assertTrue(title_ru.startswith("RU:"))
         self.assertEqual(title_ru, text_ru)
 
-    def test_fetch_loadouts_skips_empty_weapon_id(self):
-        fake_card = MagicMock()
-        fake_card.select_one.return_value = types.SimpleNamespace(get_text=lambda *a: "!!!")
-        fake_soup = MagicMock()
-        fake_soup.select.return_value = [fake_card]
-        fake_resp = types.SimpleNamespace(status_code=200, text="<html></html>")
-        fake_session = MagicMock()
-        fake_session.get.return_value = fake_resp
+    def test_needs_russian_detects_english_and_keeps_ready_russian(self):
+        self.assertTrue(translator.needs_russian("One infil. Three unexpected detours."))
+        self.assertTrue(translator.needs_russian("Call of Duty: #MW4 Season 1 is officially LIVE in Warzone!"))
+        self.assertFalse(translator.needs_russian("Рейтинговая игра появится во втором сезоне!"))
+        self.assertFalse(translator.needs_russian("DMZ получит PvE-режим в Modern Warfare 4 Season 1 Reloaded"))
+        self.assertTrue(translator.needs_russian("RANKED PLAY UPDATE"))
 
-        with patch.object(fetch_loadouts, "BeautifulSoup", return_value=fake_soup):
-            builds = fetch_loadouts.scrape_wzstats_meta(session=fake_session)
-        self.assertEqual(builds, [])
+    def test_fetch_loadouts_keeps_only_mw4_warzone_meta_a_b(self):
+        fake_session = MagicMock()
+        fake_session.get.side_effect = RuntimeError("network error")
+        builds = fetch_loadouts.scrape_wzstats_meta(session=fake_session)
+        self.assertGreaterEqual(len(builds), 20)
+        tiers = {item["tier"] for item in builds}
+        self.assertEqual(tiers, {"META", "A", "B"})
+        weapons = {item["weapon"] for item in builds}
+        self.assertIn("Axion", weapons)
+        self.assertIn("CSG-35", weapons)
+        self.assertIn("PPSh-41", weapons)
+        self.assertNotIn("XM4", weapons)
+        self.assertNotIn("Kar98k", weapons)
+        self.assertTrue(all(fetch_loadouts.is_mw4_warzone_loadout(item) for item in builds))
+        self.assertFalse(
+            fetch_loadouts.is_mw4_warzone_loadout(
+                {"id": "xm4_long_range", "weapon": "XM4", "tier": "META"}
+            )
+        )
+        self.assertFalse(
+            fetch_loadouts.is_mw4_warzone_loadout(
+                {"id": "warzone_2026_ar_meta", "weapon": "Мета Штурмовая (Warzone 2026)"}
+            )
+        )
+
+    def test_extract_warzone_attachments_from_mw4_page_text(self):
+        text = """
+Best AXION Loadout for Warzone Battle Royale in Season 1 Reloaded
+Long Range
+Final build
+LOCUS PX3 CANTED
+Optic
+FSS IS300
+Muzzle
+CRONEN DC-FORGE 40
+Barrel
+100 ROUND DRUM
+Magazine
+TA HARROW STOCK
+Stock
+Best AXION Loadout for Warzone Resurgence in Season 1 Reloaded
+"""
+        attachments = fetch_loadouts._extract_warzone_attachments(text)
+        self.assertEqual(len(attachments), 5)
+        self.assertEqual(attachments[0]["slot"], "Оптика")
+        self.assertEqual(attachments[1]["name"], "FSS IS300")
+        self.assertEqual(attachments[0]["name"], "LOCUS PX3 CANTED")
 
     def test_fetch_cod_blog_handles_dict_image_without_crashing(self):
         fake_resp = types.SimpleNamespace(
@@ -264,6 +308,11 @@ class TestScraperAuditFixes(unittest.TestCase):
         mock_tr.translate.assert_not_called()
         translator._google_translator = None
 
+    def test_translate_attachment_name_to_russian(self):
+        self.assertEqual(fetch_loadouts.translate_attachment_name("100 Round Drum"), "Барабан на 100")
+        self.assertEqual(fetch_loadouts.translate_attachment_name("No Stock"), "Без приклада")
+        self.assertIn("высокоскоростные", fetch_loadouts.translate_attachment_name("5.56 NATO High Velocity"))
+
     def test_translator_uses_deepseek_when_key_set(self):
         fake_resp = MagicMock()
         fake_resp.json.return_value = {
@@ -287,6 +336,71 @@ class TestScraperAuditFixes(unittest.TestCase):
         mock_post.assert_called_once()
         self.assertEqual(title_ru, "Обновление Warzone")
         self.assertEqual(text_ru, "Вышел патч с нерфом пистолетов-пулемётов.")
+
+    def _item(self, title: str, text: str = "", url: str = "https://example.com/news", published_at: str = "2026-12-10T00:00:00+00:00", source_name: str = "CharlieINTEL") -> models.NewsItem:
+        return models.NewsItem(
+            id="test",
+            source_name=source_name,
+            source_type="community",
+            is_official=False,
+            url=url,
+            original_title=title,
+            original_text=text or title,
+            published_at=published_at,
+        )
+
+    def test_mw4_filter_keeps_modern_warfare_4_and_current_warzone(self):
+        self.assertTrue(filter_mw4.is_mw4_news(self._item("Modern Warfare 4 Season 1 Patch Notes")))
+        self.assertTrue(filter_mw4.is_mw4_news(self._item("DMZ gets PvE mode in Modern Warfare 4 Season 1 Reloaded")))
+        self.assertTrue(filter_mw4.is_mw4_news(self._item("A few surprises are dropping into Hajin")))
+        self.assertTrue(filter_mw4.is_mw4_news(self._item("Call of Duty: Warzone Season 1 Reloaded")))
+        self.assertTrue(filter_mw4.is_mw4_news(self._item("Best Feng 82 loadout in Warzone")))
+        self.assertTrue(
+            filter_mw4.is_mw4_news(
+                self._item(
+                    "Call of Duty: Modern Warfare 4 review – A few maps short of a classic",
+                    "Modern Warfare 4 stands alongside Black Ops 6 and Modern Warfare 2 (2009).",
+                )
+            )
+        )
+        self.assertTrue(filter_mw4.is_mw4_news(self._item("Ranked Play arrives with Season 2!")))
+        self.assertTrue(
+            filter_mw4.is_mw4_news(
+                self._item("Infinity Ward co-studio head Jack O'Hara sat down with IGN")
+            )
+        )
+
+    def test_mw4_filter_drops_other_games_and_old_warzone(self):
+        self.assertFalse(filter_mw4.is_mw4_news(self._item("Black Ops 7 Season 02 Battle Pass")))
+        self.assertFalse(filter_mw4.is_mw4_news(self._item("Introducing Call of Duty: Mobile Season 2")))
+        self.assertFalse(filter_mw4.is_mw4_news(self._item("Best Feng 82 loadout in Black Ops 6")))
+        self.assertFalse(filter_mw4.is_mw4_news(self._item("How to get Santa Shaq skin in Fortnite")))
+        self.assertFalse(filter_mw4.is_mw4_news(self._item("Call of Duty: Warzone Season 05 Reloaded Patch Notes August 28, 2026")))
+        self.assertFalse(
+            filter_mw4.is_mw4_news(
+                self._item(
+                    "Welcome to Al Mazrah.",
+                    published_at="2022-11-16T00:00:00+00:00",
+                )
+            )
+        )
+        leak = self._item("Season 2 battle pass operators spotted in files")
+        leak.is_leak = True
+        self.assertTrue(filter_mw4.is_mw4_news(leak))
+        leak_other = self._item("Black Ops 7 Season 2 leak: new operator")
+        leak_other.is_leak = True
+        self.assertFalse(filter_mw4.is_mw4_news(leak_other))
+        self.assertFalse(filter_mw4.is_mw4_news(self._item("Canada Français")))
+        self.assertFalse(filter_mw4.is_mw4_news(self._item("Thank You for Showing Up for Veterans in 2026")))
+        self.assertFalse(filter_mw4.is_mw4_news(self._item("Drop your wildest #CDL2027 predictions")))
+        self.assertFalse(
+            filter_mw4.is_mw4_news(
+                self._item(
+                    "Season 02 Battle Pass",
+                    url="https://www.ravensoftware.com/blog/2026/02/call-of-duty-black-ops-7-warzone-battle-pass",
+                )
+            )
+        )
 
 
 if __name__ == "__main__":

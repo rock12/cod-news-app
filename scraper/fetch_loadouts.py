@@ -4,7 +4,7 @@ import json
 import logging
 import re
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Dict, Iterable, List, Optional
 
 import requests
 from bs4 import BeautifulSoup
@@ -25,6 +25,9 @@ HEADERS = {
     "Accept-Language": "en-US,en;q=0.9",
 }
 
+ALLOWED_TIERS = ("META", "A", "B")
+TIER_ORDER = {"META": 0, "A": 1, "B": 2}
+
 SLOT_TRANSLATIONS = {
     "muzzle": "Дуло",
     "barrel": "Ствол",
@@ -39,145 +42,698 @@ SLOT_TRANSLATIONS = {
     "ammunition": "Боеприпасы",
     "ammo": "Боеприпасы",
     "comb": "Гребень",
+    "bolt": "Затвор",
     "perk": "Перк",
 }
 
-# Актуальный резервный набор на случай, если сайты временно недоступны
-FALLBACK_LOADOUTS: List[dict] = [
+ATTACHMENT_PHRASES = (
+    (re.compile(r"\b(\d+)\s*Round Drum Mag\b", re.I), r"Барабанный магазин на \1"),
+    (re.compile(r"\b(\d+)\s*Round Drum\b", re.I), r"Барабан на \1"),
+    (re.compile(r"\b(\d+)\s*Round Mag(?:azine)?\b", re.I), r"Магазин на \1"),
+    (re.compile(r"\bHigh Velocity\b", re.I), "высокоскоростные"),
+    (re.compile(r"\bSlug Rounds\b", re.I), "пулевые патроны"),
+    (re.compile(r"\bNo Stock\b", re.I), "Без приклада"),
+    (re.compile(r"\bBarrel\b", re.I), "ствол"),
+    (re.compile(r"\bStockpad\b", re.I), "затыльник"),
+    (re.compile(r"\bStock\b", re.I), "приклад"),
+    (re.compile(r"\bSuppressor\b", re.I), "глушитель"),
+    (re.compile(r"\bLaser\b", re.I), "лазер"),
+    (re.compile(r"\bGrip\b", re.I), "рукоятка"),
+)
+
+
+def translate_attachment_name(name: str) -> str:
+    text = (name or "").strip()
+    if not text:
+        return text
+    for pattern, repl in ATTACHMENT_PHRASES:
+        text = pattern.sub(repl, text)
+    return text
+
+
+def translate_attachments(attachments: List[dict]) -> List[dict]:
+    translated = []
+    for att in attachments:
+        translated.append(
+            {
+                "slot": att.get("slot") or "",
+                "name": translate_attachment_name(str(att.get("name") or "")),
+            }
+        )
+    return translated
+
+
+SLOT_LABELS = {
+    "optic": "Оптика",
+    "muzzle": "Дуло",
+    "barrel": "Ствол",
+    "underbarrel": "Подствол",
+    "magazine": "Магазин",
+    "stock": "Приклад",
+    "rear grip": "Задняя рукоятка",
+    "laser": "Лазер",
+    "ammunition": "Боеприпасы",
+    "ammo": "Боеприпасы",
+    "bolt": "Затвор",
+    "comb": "Гребень",
+}
+
+# Только оружие Modern Warfare 4, которое сейчас стоит в Warzone.
+# Тиры — актуальная Warzone-мета Season 1 Reloaded; B закрывает стволы MW4,
+# которые после патча 2 декабря уже не в мете, но ещё играбельны.
+MW4_WARZONE_LOADOUTS: List[dict] = [
     {
-        "id": "warzone_2026_ar_meta",
-        "weapon": "Мета Штурмовая (Warzone 2026)",
+        "id": "axion",
+        "weapon": "Axion",
         "weapon_class": "AR",
         "tier": "META",
-        "role_ru": "Дальняя дистанция / MW4 · Warzone",
-        "source": "Warzone Meta",
+        "role_ru": "Дальняя дистанция",
+        "slug": "axion-mw4",
         "attachments": [
-            {"slot": "Оптика", "name": "2.5x / 3x Оптический прицел"},
-            {"slot": "Дуло", "name": "Компенсатор / Глушитель"},
-            {"slot": "Ствол", "name": "Удлиненный тяжелый ствол"},
-            {"slot": "Подствол", "name": "Вертикальная рукоятка"},
-            {"slot": "Магазин", "name": "Увеличенный магазин (45–60 патр.)"},
+            {"slot": "Оптика", "name": "Locus PX3 Canted"},
+            {"slot": "Дуло", "name": "FSS IS300"},
+            {"slot": "Ствол", "name": "Cronen DC-Forge 40"},
+            {"slot": "Магазин", "name": "100 Round Drum"},
+            {"slot": "Приклад", "name": "TA Harrow Stock"},
         ],
     },
     {
-        "id": "warzone_2026_smg_meta",
-        "weapon": "Мета ПП (Warzone 2026)",
+        "id": "han_86",
+        "weapon": "Han 86",
+        "weapon_class": "AR",
+        "tier": "META",
+        "role_ru": "Дальняя дистанция",
+        "slug": "han-86-mw4",
+        "attachments": [
+            {"slot": "Оптика", "name": "Locus PX3 Canted"},
+            {"slot": "Дуло", "name": "FSS IS300"},
+            {"slot": "Ствол", "name": "Hanbit Lightning-7 465mm"},
+            {"slot": "Магазин", "name": "60 Round Drum"},
+            {"slot": "Боеприпасы", "name": "5.56 NATO High Velocity"},
+        ],
+    },
+    {
+        "id": "csg_35",
+        "weapon": "CSG-35",
         "weapon_class": "SMG",
         "tier": "META",
-        "role_ru": "Ближний бой / Мобильность",
-        "source": "Warzone Meta",
+        "role_ru": "Ближний бой",
+        "slug": "csg-35-mw4",
         "attachments": [
-            {"slot": "Дуло", "name": "Компенсатор"},
-            {"slot": "Ствол", "name": "Удлиненный ствол"},
-            {"slot": "Подствол", "name": "Рукоятка контроля отдачи"},
-            {"slot": "Магазин", "name": "Увеличенный магазин"},
-            {"slot": "Приклад", "name": "Облегченный приклад / Без приклада"},
+            {"slot": "Дуло", "name": "EXP Forage-HVY"},
+            {"slot": "Магазин", "name": "40 Round Mag"},
+            {"slot": "Задняя рукоятка", "name": "Matuzek Fire-Pro"},
+            {"slot": "Приклад", "name": "XRK Slight Stock"},
+            {"slot": "Лазер", "name": "SA Laz-500"},
+        ],
+    },
+    {
+        "id": "ppsh_41",
+        "weapon": "PPSh-41",
+        "weapon_class": "SMG",
+        "tier": "META",
+        "role_ru": "Ближний бой",
+        "slug": "ppsh-41-mw4",
+        "attachments": [
+            {"slot": "Оптика", "name": "SZ Prima-4 Dot"},
+            {"slot": "Ствол", "name": "Hanbit Chimmuk-Intr"},
+            {"slot": "Подствол", "name": "FSS Tac90 Grip"},
+            {"slot": "Приклад", "name": "MT-L5 Jinhwa"},
+            {"slot": "Лазер", "name": "Schlager VISIV-5"},
+        ],
+    },
+    {
+        "id": "mosin_nagant",
+        "weapon": "Mosin-Nagant",
+        "weapon_class": "Sniper",
+        "tier": "META",
+        "role_ru": "Снайпер / марксман",
+        "slug": "mosin-nagant-mw4",
+        "attachments": [
+            {"slot": "Оптика", "name": "Schlager 7X"},
+            {"slot": "Дуло", "name": "FTAC Silent Recon"},
+            {"slot": "Ствол", "name": "Mosin K025 Barrel"},
+            {"slot": "Лазер", "name": "XRK Clutch-LS"},
+            {"slot": "Боеприпасы", "name": "7.62x54mmR High Velocity"},
+        ],
+    },
+    {
+        "id": "kg7_vulcan",
+        "weapon": "KG-7 Vulcan",
+        "weapon_class": "Sniper",
+        "tier": "META",
+        "role_ru": "Снайпер",
+        "slug": "kg-7-vulcan-mw4",
+        "attachments": [
+            {"slot": "Дуло", "name": "Gauge-12 Mono"},
+            {"slot": "Ствол", "name": 'Haebang RMT762 29"'},
+            {"slot": "Приклад", "name": "Bruen KG-7 Mk.IV"},
+            {"slot": "Лазер", "name": "XRK Clutch-LS"},
+            {"slot": "Боеприпасы", "name": "7.62x54mmR High Velocity"},
+        ],
+    },
+    {
+        "id": "cronen_osprey",
+        "weapon": "Cronen Osprey",
+        "weapon_class": "AR",
+        "tier": "A",
+        "role_ru": "Дальняя дистанция",
+        "slug": "cronen-osprey-mw4",
+        "attachments": [
+            {"slot": "Оптика", "name": "Locus PX3 Canted"},
+            {"slot": "Дуло", "name": "FSS IS300"},
+            {"slot": "Ствол", "name": 'IO-556 Tac 18"'},
+            {"slot": "Магазин", "name": "60 Round Mag"},
+            {"slot": "Приклад", "name": "FT Stalwart MK2"},
+        ],
+    },
+    {
+        "id": "m4",
+        "weapon": "M4",
+        "weapon_class": "AR",
+        "tier": "A",
+        "role_ru": "Дальняя дистанция",
+        "slug": "m4-mw4",
+        "attachments": [
+            {"slot": "Оптика", "name": "Locus PX3 Canted"},
+            {"slot": "Дуло", "name": "FSS IS300"},
+            {"slot": "Ствол", "name": '16" Highmark Barrel'},
+            {"slot": "Магазин", "name": "60 Round Drum"},
+            {"slot": "Приклад", "name": "Demo HVR2 Stock"},
+        ],
+    },
+    {
+        "id": "kastov_762",
+        "weapon": "Kastov 762",
+        "weapon_class": "AR",
+        "tier": "A",
+        "role_ru": "Дальняя дистанция",
+        "slug": "kastov-762-mw4",
+        "attachments": [
+            {"slot": "Оптика", "name": "Locus PX3 Canted"},
+            {"slot": "Дуло", "name": "Gauge-12 Mono"},
+            {"slot": "Ствол", "name": "Haebang MT-414mm"},
+            {"slot": "Магазин", "name": "45 Round Mag 7.62"},
+            {"slot": "Приклад", "name": "Hanbit Blitz V.9"},
+        ],
+    },
+    {
+        "id": "patriot_xmr",
+        "weapon": "Patriot XMR",
+        "weapon_class": "AR",
+        "tier": "A",
+        "role_ru": "Дальняя дистанция",
+        "slug": "patriot-xmr-mw4",
+        "attachments": [
+            {"slot": "Оптика", "name": "Locus PX3 Canted"},
+            {"slot": "Дуло", "name": "EXP Undertow Gen. 2"},
+            {"slot": "Ствол", "name": 'SO 898F 19"'},
+            {"slot": "Магазин", "name": "50 Round Drum Mag"},
+            {"slot": "Приклад", "name": "Hanbit B56T-L9"},
+        ],
+    },
+    {
+        "id": "hyeon_burst",
+        "weapon": "Hyeon Burst",
+        "weapon_class": "AR",
+        "tier": "A",
+        "role_ru": "Дальняя дистанция",
+        "slug": "hyeon-burst-mw4",
+        "attachments": [
+            {"slot": "Оптика", "name": "Locus PX3 Canted"},
+            {"slot": "Дуло", "name": "FSS IS300"},
+            {"slot": "Ствол", "name": "Mugi Seungri-OP 609mm"},
+            {"slot": "Магазин", "name": "60 Round Drum Mag"},
+            {"slot": "Приклад", "name": "HVY-80 Stockpad"},
+        ],
+    },
+    {
+        "id": "oden",
+        "weapon": "Oden",
+        "weapon_class": "AR",
+        "tier": "A",
+        "role_ru": "Дальняя дистанция",
+        "slug": "oden-mw4",
+        "attachments": [
+            {"slot": "Оптика", "name": "SZ Lonewolf Holo"},
+            {"slot": "Дуло", "name": "TV Multical-77"},
+            {"slot": "Ствол", "name": "Rockfall-900 Barrel"},
+            {"slot": "Магазин", "name": "30 Round Mag"},
+            {"slot": "Боеприпасы", "name": "12.7x55mm High Velocity"},
+        ],
+    },
+    {
+        "id": "iso_nightshade",
+        "weapon": "ISO Nightshade",
+        "weapon_class": "SMG",
+        "tier": "A",
+        "role_ru": "Ближний бой",
+        "slug": "iso-nightshade-mw4",
+        "attachments": [
+            {"slot": "Дуло", "name": "XRK Herder 40"},
+            {"slot": "Ствол", "name": 'RT Outride-X 8"'},
+            {"slot": "Подствол", "name": "FSS Tac90 Grip"},
+            {"slot": "Магазин", "name": "50 Round Drum Mag"},
+            {"slot": "Лазер", "name": "Schlager VISIV-5"},
+        ],
+    },
+    {
+        "id": "vel_46",
+        "weapon": "VEL 46",
+        "weapon_class": "SMG",
+        "tier": "A",
+        "role_ru": "Ближний бой",
+        "slug": "vel-46-mw4",
+        "attachments": [
+            {"slot": "Дуло", "name": "TA Lightning R3M"},
+            {"slot": "Подствол", "name": "FSS Tac90 Grip"},
+            {"slot": "Магазин", "name": "60 Round Drum"},
+            {"slot": "Приклад", "name": "EXP U-Turn Stock"},
+            {"slot": "Лазер", "name": "XRK Clutch-LS"},
+        ],
+    },
+    {
+        "id": "wz55_striga",
+        "weapon": "WZ.55 Striga",
+        "weapon_class": "SMG",
+        "tier": "A",
+        "role_ru": "Ближний бой",
+        "slug": "wz55-striga-mw4",
+        "attachments": [
+            {"slot": "Дуло", "name": "RX-5 Overstrike"},
+            {"slot": "Ствол", "name": "GW Sender 500"},
+            {"slot": "Магазин", "name": "50 Round Drum Mag"},
+            {"slot": "Приклад", "name": "EXP Narrow-Lite"},
+            {"slot": "Лазер", "name": "Schlager VISIV-5"},
+        ],
+    },
+    {
+        "id": "jak_12",
+        "weapon": "JAK 12",
+        "weapon_class": "Shotgun",
+        "tier": "A",
+        "role_ru": "Ближний бой",
+        "slug": "jak-12-mw4",
+        "attachments": [
+            {"slot": "Дуло", "name": "FTAC LTS-707"},
+            {"slot": "Ствол", "name": "XRK Rev-1200"},
+            {"slot": "Подствол", "name": "Mire-50 Tac Grip"},
+            {"slot": "Магазин", "name": "30 Round Drum"},
+            {"slot": "Лазер", "name": "QFL-S4.5"},
+        ],
+    },
+    {
+        "id": "rezi_12",
+        "weapon": "Rezi 12",
+        "weapon_class": "Shotgun",
+        "tier": "A",
+        "role_ru": "Ближний бой",
+        "slug": "rezi-12-mw4",
+        "attachments": [
+            {"slot": "Дуло", "name": "Haebang Bulsae-10"},
+            {"slot": "Ствол", "name": "Haebang 635R-7"},
+            {"slot": "Приклад", "name": "No Stock"},
+            {"slot": "Лазер", "name": "Pulse-MW Laser"},
+            {"slot": "Боеприпасы", "name": "12G Slug Rounds"},
+        ],
+    },
+    {
+        "id": "astaroth_57",
+        "weapon": "Astaroth .57",
+        "weapon_class": "Sniper",
+        "tier": "A",
+        "role_ru": "Снайпер",
+        "slug": "astaroth-57-mw4",
+        "attachments": [
+            {"slot": "Дуло", "name": "Usenko 900 BL-X"},
+            {"slot": "Ствол", "name": 'FTAC Harbinger 45"'},
+            {"slot": "Приклад", "name": "Usenko V8-LKR"},
+            {"slot": "Лазер", "name": "XRK Clutch-LS"},
+            {"slot": "Боеприпасы", "name": ".57 Cal High Velocity"},
+        ],
+    },
+    {
+        "id": "finn_lmg",
+        "weapon": "FiNN LMG",
+        "weapon_class": "LMG",
+        "tier": "A",
+        "role_ru": "Подавление / дальняя дистанция",
+        "slug": "finn-lmg-mw4",
+        "attachments": [
+            {"slot": "Оптика", "name": "Cronen R808"},
+            {"slot": "Дуло", "name": "EXP V-Tac Suppressor"},
+            {"slot": "Ствол", "name": 'TT Seongun 508mm'},
+            {"slot": "Подствол", "name": "Bruen Renegade Grip"},
+            {"slot": "Приклад", "name": "EXP Bulldog-9"},
+        ],
+    },
+    {
+        "id": "oris_86",
+        "weapon": "Oris 8.6",
+        "weapon_class": "Marksman",
+        "tier": "A",
+        "role_ru": "Марксман",
+        "slug": "oris-86-mw4",
+        "attachments": [
+            {"slot": "Оптика", "name": "SZ Helios Holo"},
+            {"slot": "Ствол", "name": 'EXP Shadow-70 14"'},
+            {"slot": "Магазин", "name": "20 Round Mag"},
+            {"slot": "Задняя рукоятка", "name": "Bruen C-Wrap 60"},
+            {"slot": "Затвор", "name": "Lightfire-5 Quick Bolt"},
+        ],
+    },
+    {
+        "id": "x58_nyx",
+        "weapon": "X-58 Nyx",
+        "weapon_class": "SMG",
+        "tier": "B",
+        "role_ru": "Ближний бой",
+        "slug": "x-58-nyx-mw4",
+        "attachments": [
+            {"slot": "Ствол", "name": "Doksa 4F 305mm"},
+            {"slot": "Подствол", "name": "FSS Tac90 Grip"},
+            {"slot": "Магазин", "name": "60 Round Mag"},
+            {"slot": "Приклад", "name": "Mugi HUL-73.M Stock"},
+            {"slot": "Лазер", "name": "XRK Clutch-LS"},
+        ],
+    },
+    {
+        "id": "cronen_squall",
+        "weapon": "Cronen Squall",
+        "weapon_class": "AR",
+        "tier": "B",
+        "role_ru": "Дальняя дистанция",
+        "slug": "cronen-squall-mw4",
+        "attachments": [
+            {"slot": "Оптика", "name": "Locus PX3 Canted"},
+            {"slot": "Дуло", "name": "EXP Undertow Gen. 2"},
+            {"slot": "Ствол", "name": 'FJX Sypher 27"'},
+            {"slot": "Подствол", "name": "FSS Fireline Grip"},
+            {"slot": "Магазин", "name": "60 Round Drum"},
+        ],
+    },
+    {
+        "id": "signal_50",
+        "weapon": "Signal 50",
+        "weapon_class": "Sniper",
+        "tier": "B",
+        "role_ru": "Снайпер",
+        "slug": "signal-50-mw4",
+        "attachments": [
+            {"slot": "Дуло", "name": "FSS HOC-30"},
+            {"slot": "Ствол", "name": 'MR50 Tyrant 29"'},
+            {"slot": "Задняя рукоятка", "name": "EXP Trim-54F"},
+            {"slot": "Приклад", "name": "Cronen SN-Pad50"},
+            {"slot": "Боеприпасы", "name": ".50 Cal High Velocity"},
+        ],
+    },
+    {
+        "id": "apoc_338",
+        "weapon": "APOC-338",
+        "weapon_class": "LMG",
+        "tier": "B",
+        "role_ru": "Подавление / дальняя дистанция",
+        "slug": "apoc-338-mw4",
+        "attachments": [
+            {"slot": "Оптика", "name": "Locus PX3 Canted"},
+            {"slot": "Дуло", "name": "TV Multical-77"},
+            {"slot": "Ствол", "name": 'SA Trident 24.5"'},
+            {"slot": "Подствол", "name": "Bruen Renegade Grip"},
+            {"slot": "Задняя рукоятка", "name": "FSS TCB-1 Grip"},
+        ],
+    },
+    {
+        "id": "type_73",
+        "weapon": "Type 73",
+        "weapon_class": "LMG",
+        "tier": "B",
+        "role_ru": "Подавление / дальняя дистанция",
+        "slug": "type-73-mw4",
+        "attachments": [
+            {"slot": "Оптика", "name": "Cronen R808"},
+            {"slot": "Дуло", "name": "Gauge-12 Mono"},
+            {"slot": "Ствол", "name": 'SA Sentinel 30.4"'},
+            {"slot": "Подствол", "name": "Bruen Renegade Grip"},
+            {"slot": "Задняя рукоятка", "name": "Assault-L5 Grip"},
+        ],
+    },
+    {
+        "id": "mar_9",
+        "weapon": "MAR-9",
+        "weapon_class": "Marksman",
+        "tier": "B",
+        "role_ru": "Марксман",
+        "slug": "mar-9-mw4",
+        "attachments": [
+            {"slot": "Оптика", "name": "FJX 708 Pro"},
+            {"slot": "Ствол", "name": "Bruen Reaper-X"},
+            {"slot": "Подствол", "name": "FSS Tac90 Grip"},
+            {"slot": "Задняя рукоятка", "name": "Hanbit Wrap 76"},
+            {"slot": "Лазер", "name": "SA Laz-500"},
+        ],
+    },
+    {
+        "id": "warlord",
+        "weapon": "Warlord",
+        "weapon_class": "Shotgun",
+        "tier": "B",
+        "role_ru": "Ближний бой",
+        "slug": "warlord-mw4",
+        "attachments": [
+            {"slot": "Дуло", "name": "WX-600 Choke"},
+            {"slot": "Ствол", "name": "NK Gangta-12G"},
+            {"slot": "Подствол", "name": "Mire-50 Tac Grip"},
+            {"slot": "Приклад", "name": "Bruen 22-LPW"},
+            {"slot": "Боеприпасы", "name": "12G Slug Rounds"},
+        ],
+    },
+    {
+        "id": "gs50",
+        "weapon": ".50 GS",
+        "weapon_class": "Pistol",
+        "tier": "B",
+        "role_ru": "Запасное оружие",
+        "slug": "50-gs-mw4",
+        "attachments": [
+            {"slot": "Оптика", "name": "KV Corsac Holo"},
+            {"slot": "Дуло", "name": "Bruen Retort .50"},
+            {"slot": "Магазин", "name": "25 Round Drum Mag"},
+            {"slot": "Задняя рукоятка", "name": "TT Iron Guard Kit"},
+            {"slot": "Лазер", "name": "Corvus Aves-3"},
         ],
     },
 ]
 
+MW4_WEAPON_IDS = {item["id"] for item in MW4_WARZONE_LOADOUTS}
+MW4_WEAPON_NAMES = {item["weapon"].lower() for item in MW4_WARZONE_LOADOUTS}
+OLD_LOADOUT_IDS = {
+    "xm4_long_range",
+    "jackal_pdw_smg",
+    "c9_smg",
+    "kar98k_sniper",
+    "gpr91_ar",
+    "xmg_lmg",
+    "warzone_2026_ar_meta",
+    "warzone_2026_smg_meta",
+}
 
-def _translate_slot(raw_slot: str) -> str:
-    key = raw_slot.strip().lower()
-    return SLOT_TRANSLATIONS.get(key, raw_slot.strip())
+
+def _normalize_tier(raw: str) -> Optional[str]:
+    text = (raw or "").strip().upper().replace("-", " ")
+    if "META" in text or text in {"S", "S TIER", "ABSOLUTE META"}:
+        return "META"
+    if re.search(r"\bA\b", text):
+        return "A"
+    if re.search(r"\bB\b", text):
+        return "B"
+    return None
 
 
-def _infer_class(text: str) -> str:
-    low = text.lower()
-    if any(k in low for k in ("smg", "pdw", "submachine")):
-        return "SMG"
-    if any(k in low for k in ("sniper", "marksman", "kar98")):
-        return "Sniper"
-    if any(k in low for k in ("lmg", "light machine")):
-        return "LMG"
-    return "AR"
+def _normalize_weapon_key(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "", (name or "").lower())
+
+
+MW4_WEAPON_KEYS = {_normalize_weapon_key(item["weapon"]) for item in MW4_WARZONE_LOADOUTS}
+
+
+def is_mw4_warzone_loadout(item: dict) -> bool:
+    weapon_id = str(item.get("id") or "")
+    if weapon_id in OLD_LOADOUT_IDS:
+        return False
+    if weapon_id in MW4_WEAPON_IDS:
+        return True
+    return _normalize_weapon_key(str(item.get("weapon") or "")) in MW4_WEAPON_KEYS
+
+
+def _public_loadout(item: dict) -> dict:
+    return {
+        "id": item["id"],
+        "weapon": item["weapon"],
+        "weapon_class": item["weapon_class"],
+        "tier": item["tier"],
+        "role_ru": item["role_ru"],
+        "source": item.get("source") or "WZStats · MW4 Warzone",
+        "attachments": translate_attachments(item["attachments"]),
+    }
+
+
+def fallback_loadouts() -> List[dict]:
+    return [_public_loadout(item) for item in MW4_WARZONE_LOADOUTS]
+
+
+def _extract_warzone_tier(text: str) -> Optional[str]:
+    match = re.search(
+        r"Ranking of the .+? in Warzone.*?Tier\s+([A-Z][A-Z0-9 \-]*)",
+        text,
+        flags=re.I | re.S,
+    )
+    if not match:
+        return None
+    return _normalize_tier(match.group(1))
+
+
+def _extract_warzone_attachments(text: str) -> List[dict]:
+    start = re.search(
+        r"Best .+ Loadout for Warzone Battle Royale",
+        text,
+        flags=re.I,
+    )
+    if not start:
+        start = re.search(r"Best .+ Loadout for Warzone", text, flags=re.I)
+    if not start:
+        return []
+
+    rest = text[start.end() :]
+    end = re.search(
+        r"Best .+ Loadout for Warzone Resurgence|Ranking of the .+ in Warzone|Best .+ Loadout for Modern Warfare 4",
+        rest,
+        flags=re.I,
+    )
+    block = rest[: end.start()] if end else rest[:1200]
+    lines = [re.sub(r"\s+", " ", line).strip() for line in block.splitlines()]
+    lines = [line for line in lines if line]
+
+    attachments: List[dict] = []
+    pending_name: Optional[str] = None
+    skip_tokens = {
+        "final build",
+        "long range",
+        "sniper",
+        "sniper support",
+        "apex",
+        "wager match",
+        "versatile",
+        "updated on",
+    }
+
+    for line in lines:
+        low = line.lower()
+        if low in skip_tokens or low.startswith("preview your") or low.startswith("up to date"):
+            continue
+        if low.startswith("level ") or low.startswith("updated on") or low.startswith("in season"):
+            continue
+        if low in SLOT_LABELS:
+            if pending_name:
+                attachments.append({"slot": SLOT_LABELS[low], "name": pending_name})
+                pending_name = None
+            continue
+        if pending_name:
+            attachments.append({"slot": _infer_slot(pending_name), "name": pending_name})
+        pending_name = line
+
+    if pending_name:
+        attachments.append({"slot": _infer_slot(pending_name), "name": pending_name})
+
+    cleaned = []
+    seen = set()
+    for att in attachments:
+        name = att["name"].strip()
+        if not name or name.lower() in skip_tokens:
+            continue
+        key = (att["slot"], name.lower())
+        if key in seen:
+            continue
+        seen.add(key)
+        cleaned.append({"slot": att["slot"], "name": name})
+    return cleaned[:8]
+
+
+def _infer_slot(name: str) -> str:
+    low = name.lower()
+    if any(k in low for k in ("optic", "canted", "holo", "dot", "7x", "scope")):
+        return "Оптика"
+    if any(k in low for k in ("mag", "drum")):
+        return "Магазин"
+    if any(k in low for k in ("stock", "stockpad", "no stock")):
+        return "Приклад"
+    if any(k in low for k in ("laser", "laz-", "visiv", "peq", "clutch")):
+        return "Лазер"
+    if any(k in low for k in ("velocity", "slug", "rounds", "frangible")):
+        return "Боеприпасы"
+    if "bolt" in low:
+        return "Затвор"
+    if any(k in low for k in ("grip", "hand stop")):
+        return "Подствол"
+    if any(k in low for k in ("barrel", "mm", '"')):
+        return "Ствол"
+    return "Дуло"
+
+
+def scrape_mw4_weapon_page(slug: str, session: Optional[requests.Session] = None) -> Optional[dict]:
+    http = session or requests
+    url = f"https://wzstats.gg/best-loadouts/{slug}"
+    try:
+        resp = http.get(url, headers=HEADERS, timeout=12)
+        if resp.status_code != 200:
+            return None
+        soup = BeautifulSoup(resp.text, "html.parser")
+        text = soup.get_text("\n")
+        attachments = _extract_warzone_attachments(text)
+        if len(attachments) < 3:
+            return None
+        return {
+            "tier": _extract_warzone_tier(text),
+            "attachments": attachments,
+            "source": "WZStats · MW4 Warzone",
+        }
+    except Exception as exc:
+        logger.debug("MW4 loadout scrape failed for %s: %s", slug, exc)
+        return None
 
 
 def scrape_wzstats_meta(session: Optional[requests.Session] = None) -> List[dict]:
-    """Fetch live Warzone meta builds from wzstats.gg and warzoneloadout.games."""
-    http = session or requests
+    """Fetch current MW4 Warzone loadouts and keep only Meta / A / B guns."""
     builds: List[dict] = []
-
-    # 1. Try warzoneloadout.games (server-rendered HTML)
-    try:
-        resp = http.get("https://warzoneloadout.games/", headers=HEADERS, timeout=15)
-        if resp.status_code == 200:
-            soup = BeautifulSoup(resp.text, "html.parser")
-            for card in soup.select("article, .loadout-card, .weapon-card, [class*='loadout']")[:30]:
-                name_el = card.select_one("h2, h3, h4, .weapon-name, [class*='title']")
-                if not name_el:
-                    continue
-                weapon = re.sub(r"\s+", " ", name_el.get_text(" ")).strip()
-                if not weapon or len(weapon) > 45:
-                    continue
-                weapon_id = re.sub(r"[^a-z0-9]+", "_", weapon.lower()).strip("_")
-                if not weapon_id:
-                    continue
-                atts = []
-                for row in card.select("li, tr, [class*='attachment']"):
-                    txt = re.sub(r"\s+", " ", row.get_text(" ")).strip()
-                    if ":" in txt:
-                        slot, name = txt.split(":", 1)
-                        if slot.strip() and name.strip():
-                            atts.append({"slot": _translate_slot(slot), "name": name.strip()})
-                if len(atts) < 3:
-                    continue
-                builds.append(
-                    {
-                        "id": weapon_id,
-                        "weapon": weapon,
-                        "weapon_class": _infer_class(card.get_text(" ")),
-                        "tier": "META",
-                        "role_ru": "Актуальная мета Warzone (2026)",
-                        "source": "warzoneloadout.games",
-                        "attachments": atts[:8],
-                    }
-                )
-    except Exception as e:
-        logger.debug("warzoneloadout.games scrape failed: %s", e)
-
-    if builds:
-        return builds
-
-    # 2. Fallback: wzstats.gg
-    try:
-        resp = http.get("https://wzstats.gg/", headers=HEADERS, timeout=15)
-        if resp.status_code != 200:
-            return []
-        soup = BeautifulSoup(resp.text, "html.parser")
-        cards = soup.select("[class*='weapon'], [class*='loadout'], article")
-        for card in cards[:25]:
-            name_el = card.select_one("h2, h3, h4, [class*='name'], [class*='title']")
-            if not name_el:
-                continue
-            weapon = re.sub(r"\s+", " ", name_el.get_text(" ")).strip()
-            if not weapon or len(weapon) > 40:
-                continue
-            weapon_id = re.sub(r"[^a-z0-9]+", "_", weapon.lower()).strip("_")
-            if not weapon_id:
-                continue
-            atts = []
-            for row in card.select("li, [class*='attachment']"):
-                txt = re.sub(r"\s+", " ", row.get_text(" ")).strip()
-                if ":" in txt:
-                    slot, name = txt.split(":", 1)
-                    atts.append({"slot": _translate_slot(slot), "name": name.strip()})
-            if len(atts) < 3:
-                continue
-            builds.append(
-                {
-                    "id": weapon_id,
-                    "weapon": weapon,
-                    "weapon_class": _infer_class(card.get_text(" ")),
-                    "tier": "META",
-                    "role_ru": "Актуальная мета Warzone (2026)",
-                    "source": "wzstats.gg",
-                    "attachments": atts[:8],
-                }
-            )
-    except Exception as e:
-        logger.debug("wzstats.gg scrape failed: %s", e)
+    consecutive_failures = 0
+    live_enabled = True
+    for item in MW4_WARZONE_LOADOUTS:
+        merged = dict(item)
+        if live_enabled:
+            scraped = scrape_mw4_weapon_page(item["slug"], session=session)
+            if scraped:
+                consecutive_failures = 0
+                merged["attachments"] = scraped["attachments"]
+                merged["source"] = scraped["source"]
+            else:
+                consecutive_failures += 1
+                if consecutive_failures >= 3:
+                    live_enabled = False
+                    logger.info("MW4 loadout pages unavailable, using Season 1 Reloaded fallback")
+        if merged["tier"] not in ALLOWED_TIERS:
+            continue
+        builds.append(_public_loadout(merged))
     return builds
+
+
+def _sorted_loadouts(items: Iterable[dict]) -> List[dict]:
+    return sorted(
+        items,
+        key=lambda item: (
+            TIER_ORDER.get(str(item.get("tier") or ""), 9),
+            str(item.get("weapon_class") or ""),
+            str(item.get("weapon") or ""),
+        ),
+    )
 
 
 def update_loadouts(session: Optional[requests.Session] = None) -> None:
@@ -185,33 +741,29 @@ def update_loadouts(session: Optional[requests.Session] = None) -> None:
     scraped = scrape_wzstats_meta(session=session)
     final_map: Dict[str, dict] = {}
 
-    if scraped:
-        for item in scraped:
+    source_items = scraped if scraped else fallback_loadouts()
+    for item in source_items:
+        if is_mw4_warzone_loadout(item) and item.get("tier") in ALLOWED_TIERS:
             final_map[item["id"]] = item
-    elif LOADOUTS_OUTPUT_PATH.exists():
-        try:
-            raw = json.loads(LOADOUTS_OUTPUT_PATH.read_text(encoding="utf-8"))
-            for item in raw.get("loadouts", []):
-                if item.get("id") not in ("xm4_long_range", "jackal_pdw_smg", "c9_smg", "kar98k_sniper", "gpr91_ar", "xmg_lmg"):
-                    final_map[item["id"]] = item
-        except Exception:
-            pass
 
-    if not final_map:
-        for item in FALLBACK_LOADOUTS:
+    if len(final_map) < 8:
+        for item in fallback_loadouts():
             final_map[item["id"]] = item
 
     payload = {
         "updated_at": utc_now_iso(),
+        "game": "Modern Warfare 4 · Warzone",
+        "season": "Сезон 1: перезагрузка",
         "total": len(final_map),
-        "loadouts": list(final_map.values()),
+        "loadouts": _sorted_loadouts(final_map.values()),
     }
     LOADOUTS_OUTPUT_PATH.write_text(
         json.dumps(payload, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
-    logger.info("Saved %d weapon loadouts to %s", len(final_map), LOADOUTS_OUTPUT_PATH)
+    logger.info("Saved %d MW4 Warzone loadouts to %s", len(final_map), LOADOUTS_OUTPUT_PATH)
 
 
 if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO)
     update_loadouts()
