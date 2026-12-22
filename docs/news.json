@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-22T00:07:39.629184+00:00",
-  "total": 80,
+  "updated_at": "2026-12-22T13:35:49.405205+00:00",
+  "total": 83,
   "items": [
     {
       "id": "707907329776a8b4",
@@ -16,6 +16,21 @@
       "image_url": null,
       "published_at": "2026-12-22T00:07:14.323492+00:00",
       "fetched_at": "2026-12-22T00:07:14.323495+00:00"
+    },
+    {
+      "id": "ab46b5d5c1a664cf",
+      "source_name": "@CallofDuty",
+      "source_type": "twitter",
+      "is_official": true,
+      "is_leak": false,
+      "url": "https://x.com/CallofDuty/status/2135072839380475997",
+      "original_title": "From gripping Campaign missions and late-night Multiplayer matches to high-risk DMZ deployments, there’s pl...",
+      "original_text": "From gripping Campaign missions and late-night Multiplayer matches to high-risk DMZ deployments, there’s plenty to play with your squad over the holidays. Get Call of Duty: Modern Warfare 4 at the best price of the year, as low as $48.99 for a limited time.",
+      "title_ru": "От захватывающих миссий кампании и ночных многопользовательских матчей до рискованных развертываний демилитаризованной зоны — здесь есть множество возможностей...",
+      "text_ru": "От захватывающих миссий кампании и ночных многопользовательских матчей до опасных развертываний демилитаризованной зоны — в праздничные дни вашему отряду есть во что поиграть. Получите Call of Duty: Modern Warfare 4 по лучшей цене года — всего 48,99 долларов США в течение ограниченного времени.",
+      "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135070307400712192/img/2extpL53GXQzmwYS.jpg",
+      "published_at": "2026-12-21T18:00:07+00:00",
+      "fetched_at": "2026-12-22T13:35:30.308638+00:00"
     },
     {
       "id": "6861d731b1188db4",
@@ -438,6 +453,21 @@
       "fetched_at": "2026-12-20T16:54:55.241670+00:00"
     },
     {
+      "id": "9a3b6e847fbdcb38",
+      "source_name": "@ForwardLeaks",
+      "source_type": "twitter",
+      "is_official": false,
+      "is_leak": true,
+      "url": "https://x.com/ForwardLeaks/status/2131240413248077912",
+      "original_title": "'CALL OF DUTY: MODERN WARFARE 4' has NOT won GAME OF THE YEAR at The Game Awards.",
+      "original_text": "'CALL OF DUTY: MODERN WARFARE 4' has NOT won GAME OF THE YEAR at The Game Awards. It was not nominated. Instead, ‘GRAND THEFT AUTO VI’ has won. #TheGameAwards",
+      "title_ru": "«CALL OF DUTY: MODERN WARFARE 4» НЕ получила награду «ИГРА ГОДА» по ​​версии The Game Awards.",
+      "text_ru": "«CALL OF DUTY: MODERN WARFARE 4» НЕ получила награду «ИГРА ГОДА» по ​​версии The Game Awards. Он не был номинирован. Вместо этого победила «GRAND THEFT AUTO VI». #TheGameAwards",
+      "image_url": "https://pbs.twimg.com/media/HZOvR4vWsAAUgIY.jpg",
+      "published_at": "2026-12-11T04:11:25+00:00",
+      "fetched_at": "2026-12-22T13:35:34.418833+00:00"
+    },
+    {
       "id": "4550c7ab29c7f6f1",
       "source_name": "DETONATED MW4",
       "source_type": "community",
@@ -466,6 +496,21 @@
       "image_url": null,
       "published_at": "2026-12-08T18:32:03+00:00",
       "fetched_at": "2026-12-21T09:02:07.812221+00:00"
+    },
+    {
+      "id": "95beb9311f76d289",
+      "source_name": "@DETONATEDcom",
+      "source_type": "twitter",
+      "is_official": false,
+      "is_leak": false,
+      "url": "https://x.com/DETONATEDcom/status/2130367656054456784",
+      "original_title": "Modern Warfare 4 Season 2 potentially begins January 5th-7th, 2027.",
+      "original_text": "Modern Warfare 4 Season 2 potentially begins January 5th-7th, 2027. It will feature: 💥 Vondel (WZ) 💥 Russia Expansion (DMZ) 💥 Weekly Challenges (?) 💥 Ranked Play (MP/WZ) 💥 +MORE",
+      "title_ru": "Второй сезон Modern Warfare 4 потенциально начнется 5–7 января 2027 года.",
+      "text_ru": "Второй сезон Modern Warfare 4 потенциально начнется 5–7 января 2027 года. В нем будут представлены: 💥 Вондел (WZ) 💥 Расширение России (DMZ) 💥 Еженедельные испытания (?) 💥 Рейтинговая игра (MP/WZ) 💥 +ЕЩЕ",
+      "image_url": "https://pbs.twimg.com/media/HZCVIsSWMAA9h1R.jpg",
+      "published_at": "2026-12-08T18:23:24+00:00",
+      "fetched_at": "2026-12-22T13:35:33.570988+00:00"
     },
     {
       "id": "64f462c343171b20",
