@@ -1,7 +1,22 @@
 {
-  "updated_at": "2026-12-27T12:44:56.970712+00:00",
-  "total": 83,
+  "updated_at": "2026-12-27T21:55:53.314526+00:00",
+  "total": 84,
   "items": [
+    {
+      "id": "e01528d42dd2e97d",
+      "source_name": "@CallofDuty",
+      "source_type": "twitter",
+      "is_official": true,
+      "is_leak": false,
+      "url": "https://x.com/CallofDuty/status/2136884750820487411",
+      "original_title": "Get your friends in on the action this holiday season with Call of Duty: Modern Warfare 4 as low as $48.99...",
+      "original_text": "Get your friends in on the action this holiday season with Call of Duty: Modern Warfare 4 as low as $48.99 for a limited time. Buy now:",
+      "title_ru": "Привлеките своих друзей к действию в этот праздничный сезон с Call of Duty: Modern Warfare 4 всего за 48,99 долларов...",
+      "text_ru": "Привлеките своих друзей к действию в этот праздничный сезон с Call of Duty: Modern Warfare 4 всего за 48,99 долларов США в течение ограниченного времени. Купить сейчас:",
+      "image_url": "https://pbs.twimg.com/media/HaP_9xDaUAIYC7B.jpg",
+      "published_at": "2026-12-26T18:00:00+00:00",
+      "fetched_at": "2026-12-27T21:55:31.891770+00:00"
+    },
     {
       "id": "707907329776a8b4",
       "source_name": "Call of Duty Blog",
