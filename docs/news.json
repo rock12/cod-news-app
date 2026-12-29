@@ -1,7 +1,22 @@
 {
-  "updated_at": "2026-12-29T14:38:57.655174+00:00",
-  "total": 84,
+  "updated_at": "2026-12-29T23:10:58.122240+00:00",
+  "total": 85,
   "items": [
+    {
+      "id": "4b1eeefe22d56d11",
+      "source_name": "Dexerto CoD",
+      "source_type": "community",
+      "is_official": false,
+      "is_leak": false,
+      "url": "https://www.dexerto.com/call-of-duty/modern-warfare-4-fans-shocked-as-their-k-d-is-now-compared-to-everyone-else-3439894/",
+      "original_title": "Modern Warfare 4 fans shocked as their K/D is now compared to everyone else",
+      "original_text": "Modern Warfare 4 players have been left baffled after discovering that a surprisingly low K/D ratio is enough to rank among the game’s top players.",
+      "title_ru": "Поклонники Modern Warfare 4 шокированы тем, что их K/D теперь сравнивают со всеми остальными",
+      "text_ru": "Игроки Modern Warfare 4 были озадачены, обнаружив, что удивительно низкого соотношения K/D достаточно, чтобы войти в число лучших игроков игры.",
+      "image_url": "https://www.dexerto.com/cdn-image/wp-content/uploads/2026/12/29/Modern-Warfare-4-fans-shocked-as-their-K_D-can-now-be-compared-to-everyone-else.jpg?width=1080&quality=75&format=auto",
+      "published_at": "2026-12-29T15:21:00+00:00",
+      "fetched_at": "2026-12-29T23:10:46.741503+00:00"
+    },
     {
       "id": "e01528d42dd2e97d",
       "source_name": "@CallofDuty",
