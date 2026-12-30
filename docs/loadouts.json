@@ -1,9 +1,35 @@
 {
-  "updated_at": "2026-12-30T16:00:56.810646+00:00",
+  "updated_at": "2026-12-30T16:13:53.315410+00:00",
   "game": "Modern Warfare 4 · Warzone",
   "season": "Сезон 1: перезагрузка",
   "total": 28,
   "loadouts": [
+    {
+      "id": "gs50",
+      "weapon": ".50 GS",
+      "weapon_class": "AR",
+      "tier": "META",
+      "role_ru": "Запасное оружие",
+      "source": "WZStats · MW4 Warzone",
+      "attachments": [
+        {
+          "slot": "Дуло",
+          "name": "FTAC HVY-S50"
+        },
+        {
+          "slot": "Ствол",
+          "name": "Matuzek Monarch"
+        },
+        {
+          "slot": "Магазин",
+          "name": "Магазин на 14"
+        },
+        {
+          "slot": "Боеприпасы",
+          "name": ".50 Pistol высокоскоростные"
+        }
+      ]
+    },
     {
       "id": "axion",
       "weapon": "Axion",
@@ -14,7 +40,7 @@
       "attachments": [
         {
           "slot": "Оптика",
-          "name": "Locus PX3 Canted"
+          "name": "LOCUS PX3 CANTED"
         },
         {
           "slot": "Дуло",
@@ -22,7 +48,7 @@
         },
         {
           "slot": "Ствол",
-          "name": "Cronen DC-Forge 40"
+          "name": "CRONEN DC-FORGE 40"
         },
         {
           "slot": "Магазин",
@@ -30,7 +56,37 @@
         },
         {
           "slot": "Приклад",
-          "name": "TA Harrow приклад"
+          "name": "TA HARROW приклад"
+        }
+      ]
+    },
+    {
+      "id": "csg_35",
+      "weapon": "CSG-35",
+      "weapon_class": "AR",
+      "tier": "META",
+      "role_ru": "Ближний бой",
+      "source": "WZStats · MW4 Warzone",
+      "attachments": [
+        {
+          "slot": "Дуло",
+          "name": "EXP FORAGE-HVY"
+        },
+        {
+          "slot": "Магазин",
+          "name": "Магазин на 40"
+        },
+        {
+          "slot": "Задняя рукоятка",
+          "name": "MATUZEK FIRE-PRO"
+        },
+        {
+          "slot": "Приклад",
+          "name": "XRK SLIGHT приклад"
+        },
+        {
+          "slot": "Лазер",
+          "name": "SA LAZ-500"
         }
       ]
     },
@@ -44,7 +100,7 @@
       "attachments": [
         {
           "slot": "Оптика",
-          "name": "Locus PX3 Canted"
+          "name": "LOCUS PX3 CANTED"
         },
         {
           "slot": "Дуло",
@@ -52,7 +108,7 @@
         },
         {
           "slot": "Ствол",
-          "name": "Hanbit Lightning-7 465mm"
+          "name": "HANBIT LIGHTNING-7 465MM"
         },
         {
           "slot": "Магазин",
@@ -65,640 +121,40 @@
       ]
     },
     {
-      "id": "csg_35",
-      "weapon": "CSG-35",
-      "weapon_class": "SMG",
-      "tier": "META",
-      "role_ru": "Ближний бой",
-      "source": "WZStats · MW4 Warzone",
-      "attachments": [
-        {
-          "slot": "Дуло",
-          "name": "EXP Forage-HVY"
-        },
-        {
-          "slot": "Магазин",
-          "name": "Магазин на 40"
-        },
-        {
-          "slot": "Задняя рукоятка",
-          "name": "Matuzek Fire-Pro"
-        },
-        {
-          "slot": "Приклад",
-          "name": "XRK Slight приклад"
-        },
-        {
-          "slot": "Лазер",
-          "name": "SA Laz-500"
-        }
-      ]
-    },
-    {
-      "id": "ppsh_41",
-      "weapon": "PPSh-41",
-      "weapon_class": "SMG",
-      "tier": "META",
-      "role_ru": "Ближний бой",
-      "source": "WZStats · MW4 Warzone",
-      "attachments": [
-        {
-          "slot": "Оптика",
-          "name": "SZ Prima-4 Dot"
-        },
-        {
-          "slot": "Ствол",
-          "name": "Hanbit Chimmuk-Intr"
-        },
-        {
-          "slot": "Подствол",
-          "name": "FSS Tac90 рукоятка"
-        },
-        {
-          "slot": "Приклад",
-          "name": "MT-L5 Jinhwa"
-        },
-        {
-          "slot": "Лазер",
-          "name": "Schlager VISIV-5"
-        }
-      ]
-    },
-    {
       "id": "kg7_vulcan",
       "weapon": "KG-7 Vulcan",
-      "weapon_class": "Sniper",
+      "weapon_class": "AR",
       "tier": "META",
       "role_ru": "Снайпер",
       "source": "WZStats · MW4 Warzone",
       "attachments": [
         {
           "slot": "Дуло",
-          "name": "Gauge-12 Mono"
+          "name": "GAUGE-12 MONO"
         },
         {
           "slot": "Ствол",
-          "name": "Haebang RMT762 29\""
+          "name": "HAEBANG RMT762 29\""
         },
         {
           "slot": "Приклад",
-          "name": "Bruen KG-7 Mk.IV"
+          "name": "BRUEN KG-7 MK. IV"
         },
         {
           "slot": "Лазер",
-          "name": "XRK Clutch-LS"
+          "name": "XRK CLUTCH-LS"
         },
         {
           "slot": "Боеприпасы",
-          "name": "7.62x54mmR высокоскоростные"
-        }
-      ]
-    },
-    {
-      "id": "mosin_nagant",
-      "weapon": "Mosin-Nagant",
-      "weapon_class": "Sniper",
-      "tier": "META",
-      "role_ru": "Снайпер / марксман",
-      "source": "WZStats · MW4 Warzone",
-      "attachments": [
-        {
-          "slot": "Оптика",
-          "name": "Schlager 7X"
-        },
-        {
-          "slot": "Дуло",
-          "name": "FTAC Silent Recon"
-        },
-        {
-          "slot": "Ствол",
-          "name": "Mosin K025 ствол"
-        },
-        {
-          "slot": "Лазер",
-          "name": "XRK Clutch-LS"
-        },
-        {
-          "slot": "Боеприпасы",
-          "name": "7.62x54mmR высокоскоростные"
-        }
-      ]
-    },
-    {
-      "id": "cronen_osprey",
-      "weapon": "Cronen Osprey",
-      "weapon_class": "AR",
-      "tier": "A",
-      "role_ru": "Дальняя дистанция",
-      "source": "WZStats · MW4 Warzone",
-      "attachments": [
-        {
-          "slot": "Оптика",
-          "name": "Locus PX3 Canted"
-        },
-        {
-          "slot": "Дуло",
-          "name": "FSS IS300"
-        },
-        {
-          "slot": "Ствол",
-          "name": "IO-556 Tac 18\""
-        },
-        {
-          "slot": "Магазин",
-          "name": "Магазин на 60"
-        },
-        {
-          "slot": "Приклад",
-          "name": "FT Stalwart MK2"
-        }
-      ]
-    },
-    {
-      "id": "hyeon_burst",
-      "weapon": "Hyeon Burst",
-      "weapon_class": "AR",
-      "tier": "A",
-      "role_ru": "Дальняя дистанция",
-      "source": "WZStats · MW4 Warzone",
-      "attachments": [
-        {
-          "slot": "Оптика",
-          "name": "Locus PX3 Canted"
-        },
-        {
-          "slot": "Дуло",
-          "name": "FSS IS300"
-        },
-        {
-          "slot": "Ствол",
-          "name": "Mugi Seungri-OP 609mm"
-        },
-        {
-          "slot": "Магазин",
-          "name": "Барабанный магазин на 60"
-        },
-        {
-          "slot": "Приклад",
-          "name": "HVY-80 затыльник"
-        }
-      ]
-    },
-    {
-      "id": "kastov_762",
-      "weapon": "Kastov 762",
-      "weapon_class": "AR",
-      "tier": "A",
-      "role_ru": "Дальняя дистанция",
-      "source": "WZStats · MW4 Warzone",
-      "attachments": [
-        {
-          "slot": "Оптика",
-          "name": "Locus PX3 Canted"
-        },
-        {
-          "slot": "Дуло",
-          "name": "Gauge-12 Mono"
-        },
-        {
-          "slot": "Ствол",
-          "name": "Haebang MT-414mm"
-        },
-        {
-          "slot": "Магазин",
-          "name": "Магазин на 45 7.62"
-        },
-        {
-          "slot": "Приклад",
-          "name": "Hanbit Blitz V.9"
-        }
-      ]
-    },
-    {
-      "id": "m4",
-      "weapon": "M4",
-      "weapon_class": "AR",
-      "tier": "A",
-      "role_ru": "Дальняя дистанция",
-      "source": "WZStats · MW4 Warzone",
-      "attachments": [
-        {
-          "slot": "Оптика",
-          "name": "Locus PX3 Canted"
-        },
-        {
-          "slot": "Дуло",
-          "name": "FSS IS300"
-        },
-        {
-          "slot": "Ствол",
-          "name": "16\" Highmark ствол"
-        },
-        {
-          "slot": "Магазин",
-          "name": "Барабан на 60"
-        },
-        {
-          "slot": "Приклад",
-          "name": "Demo HVR2 приклад"
-        }
-      ]
-    },
-    {
-      "id": "oden",
-      "weapon": "Oden",
-      "weapon_class": "AR",
-      "tier": "A",
-      "role_ru": "Дальняя дистанция",
-      "source": "WZStats · MW4 Warzone",
-      "attachments": [
-        {
-          "slot": "Оптика",
-          "name": "SZ Lonewolf Holo"
-        },
-        {
-          "slot": "Дуло",
-          "name": "TV Multical-77"
-        },
-        {
-          "slot": "Ствол",
-          "name": "Rockfall-900 ствол"
-        },
-        {
-          "slot": "Магазин",
-          "name": "Магазин на 30"
-        },
-        {
-          "slot": "Боеприпасы",
-          "name": "12.7x55mm высокоскоростные"
-        }
-      ]
-    },
-    {
-      "id": "patriot_xmr",
-      "weapon": "Patriot XMR",
-      "weapon_class": "AR",
-      "tier": "A",
-      "role_ru": "Дальняя дистанция",
-      "source": "WZStats · MW4 Warzone",
-      "attachments": [
-        {
-          "slot": "Оптика",
-          "name": "Locus PX3 Canted"
-        },
-        {
-          "slot": "Дуло",
-          "name": "EXP Undertow Gen. 2"
-        },
-        {
-          "slot": "Ствол",
-          "name": "SO 898F 19\""
-        },
-        {
-          "slot": "Магазин",
-          "name": "Барабанный магазин на 50"
-        },
-        {
-          "slot": "Приклад",
-          "name": "Hanbit B56T-L9"
-        }
-      ]
-    },
-    {
-      "id": "finn_lmg",
-      "weapon": "FiNN LMG",
-      "weapon_class": "LMG",
-      "tier": "A",
-      "role_ru": "Подавление / дальняя дистанция",
-      "source": "WZStats · MW4 Warzone",
-      "attachments": [
-        {
-          "slot": "Оптика",
-          "name": "Cronen R808"
-        },
-        {
-          "slot": "Дуло",
-          "name": "EXP V-Tac глушитель"
-        },
-        {
-          "slot": "Ствол",
-          "name": "TT Seongun 508mm"
-        },
-        {
-          "slot": "Подствол",
-          "name": "Bruen Renegade рукоятка"
-        },
-        {
-          "slot": "Приклад",
-          "name": "EXP Bulldog-9"
-        }
-      ]
-    },
-    {
-      "id": "oris_86",
-      "weapon": "Oris 8.6",
-      "weapon_class": "Marksman",
-      "tier": "A",
-      "role_ru": "Марксман",
-      "source": "WZStats · MW4 Warzone",
-      "attachments": [
-        {
-          "slot": "Оптика",
-          "name": "SZ Helios Holo"
-        },
-        {
-          "slot": "Ствол",
-          "name": "EXP Shadow-70 14\""
-        },
-        {
-          "slot": "Магазин",
-          "name": "Магазин на 20"
-        },
-        {
-          "slot": "Задняя рукоятка",
-          "name": "Bruen C-Wrap 60"
-        },
-        {
-          "slot": "Затвор",
-          "name": "Lightfire-5 Quick Bolt"
-        }
-      ]
-    },
-    {
-      "id": "iso_nightshade",
-      "weapon": "ISO Nightshade",
-      "weapon_class": "SMG",
-      "tier": "A",
-      "role_ru": "Ближний бой",
-      "source": "WZStats · MW4 Warzone",
-      "attachments": [
-        {
-          "slot": "Дуло",
-          "name": "XRK Herder 40"
-        },
-        {
-          "slot": "Ствол",
-          "name": "RT Outride-X 8\""
-        },
-        {
-          "slot": "Подствол",
-          "name": "FSS Tac90 рукоятка"
-        },
-        {
-          "slot": "Магазин",
-          "name": "Барабанный магазин на 50"
-        },
-        {
-          "slot": "Лазер",
-          "name": "Schlager VISIV-5"
-        }
-      ]
-    },
-    {
-      "id": "vel_46",
-      "weapon": "VEL 46",
-      "weapon_class": "SMG",
-      "tier": "A",
-      "role_ru": "Ближний бой",
-      "source": "WZStats · MW4 Warzone",
-      "attachments": [
-        {
-          "slot": "Дуло",
-          "name": "TA Lightning R3M"
-        },
-        {
-          "slot": "Подствол",
-          "name": "FSS Tac90 рукоятка"
-        },
-        {
-          "slot": "Магазин",
-          "name": "Барабан на 60"
-        },
-        {
-          "slot": "Приклад",
-          "name": "EXP U-Turn приклад"
-        },
-        {
-          "slot": "Лазер",
-          "name": "XRK Clutch-LS"
-        }
-      ]
-    },
-    {
-      "id": "wz55_striga",
-      "weapon": "WZ.55 Striga",
-      "weapon_class": "SMG",
-      "tier": "A",
-      "role_ru": "Ближний бой",
-      "source": "WZStats · MW4 Warzone",
-      "attachments": [
-        {
-          "slot": "Дуло",
-          "name": "RX-5 Overstrike"
-        },
-        {
-          "slot": "Ствол",
-          "name": "GW Sender 500"
-        },
-        {
-          "slot": "Магазин",
-          "name": "Барабанный магазин на 50"
-        },
-        {
-          "slot": "Приклад",
-          "name": "EXP Narrow-Lite"
-        },
-        {
-          "slot": "Лазер",
-          "name": "Schlager VISIV-5"
-        }
-      ]
-    },
-    {
-      "id": "jak_12",
-      "weapon": "JAK 12",
-      "weapon_class": "Shotgun",
-      "tier": "A",
-      "role_ru": "Ближний бой",
-      "source": "WZStats · MW4 Warzone",
-      "attachments": [
-        {
-          "slot": "Дуло",
-          "name": "FTAC LTS-707"
-        },
-        {
-          "slot": "Ствол",
-          "name": "XRK Rev-1200"
-        },
-        {
-          "slot": "Подствол",
-          "name": "Mire-50 Tac рукоятка"
-        },
-        {
-          "slot": "Магазин",
-          "name": "Барабан на 30"
-        },
-        {
-          "slot": "Лазер",
-          "name": "QFL-S4.5"
-        }
-      ]
-    },
-    {
-      "id": "rezi_12",
-      "weapon": "Rezi 12",
-      "weapon_class": "Shotgun",
-      "tier": "A",
-      "role_ru": "Ближний бой",
-      "source": "WZStats · MW4 Warzone",
-      "attachments": [
-        {
-          "slot": "Дуло",
-          "name": "Haebang Bulsae-10"
-        },
-        {
-          "slot": "Ствол",
-          "name": "Haebang 635R-7"
-        },
-        {
-          "slot": "Приклад",
-          "name": "Без приклада"
-        },
-        {
-          "slot": "Лазер",
-          "name": "Pulse-MW лазер"
-        },
-        {
-          "slot": "Боеприпасы",
-          "name": "12G пулевые патроны"
-        }
-      ]
-    },
-    {
-      "id": "astaroth_57",
-      "weapon": "Astaroth .57",
-      "weapon_class": "Sniper",
-      "tier": "A",
-      "role_ru": "Снайпер",
-      "source": "WZStats · MW4 Warzone",
-      "attachments": [
-        {
-          "slot": "Дуло",
-          "name": "Usenko 900 BL-X"
-        },
-        {
-          "slot": "Ствол",
-          "name": "FTAC Harbinger 45\""
-        },
-        {
-          "slot": "Приклад",
-          "name": "Usenko V8-LKR"
-        },
-        {
-          "slot": "Лазер",
-          "name": "XRK Clutch-LS"
-        },
-        {
-          "slot": "Боеприпасы",
-          "name": ".57 Cal высокоскоростные"
-        }
-      ]
-    },
-    {
-      "id": "cronen_squall",
-      "weapon": "Cronen Squall",
-      "weapon_class": "AR",
-      "tier": "B",
-      "role_ru": "Дальняя дистанция",
-      "source": "WZStats · MW4 Warzone",
-      "attachments": [
-        {
-          "slot": "Оптика",
-          "name": "Locus PX3 Canted"
-        },
-        {
-          "slot": "Дуло",
-          "name": "EXP Undertow Gen. 2"
-        },
-        {
-          "slot": "Ствол",
-          "name": "FJX Sypher 27\""
-        },
-        {
-          "slot": "Подствол",
-          "name": "FSS Fireline рукоятка"
-        },
-        {
-          "slot": "Магазин",
-          "name": "Барабан на 60"
-        }
-      ]
-    },
-    {
-      "id": "apoc_338",
-      "weapon": "APOC-338",
-      "weapon_class": "LMG",
-      "tier": "B",
-      "role_ru": "Подавление / дальняя дистанция",
-      "source": "WZStats · MW4 Warzone",
-      "attachments": [
-        {
-          "slot": "Оптика",
-          "name": "Locus PX3 Canted"
-        },
-        {
-          "slot": "Дуло",
-          "name": "TV Multical-77"
-        },
-        {
-          "slot": "Ствол",
-          "name": "SA Trident 24.5\""
-        },
-        {
-          "slot": "Подствол",
-          "name": "Bruen Renegade рукоятка"
-        },
-        {
-          "slot": "Задняя рукоятка",
-          "name": "FSS TCB-1 рукоятка"
-        }
-      ]
-    },
-    {
-      "id": "type_73",
-      "weapon": "Type 73",
-      "weapon_class": "LMG",
-      "tier": "B",
-      "role_ru": "Подавление / дальняя дистанция",
-      "source": "WZStats · MW4 Warzone",
-      "attachments": [
-        {
-          "slot": "Оптика",
-          "name": "Cronen R808"
-        },
-        {
-          "slot": "Дуло",
-          "name": "Gauge-12 Mono"
-        },
-        {
-          "slot": "Ствол",
-          "name": "SA Sentinel 30.4\""
-        },
-        {
-          "slot": "Подствол",
-          "name": "Bruen Renegade рукоятка"
-        },
-        {
-          "slot": "Задняя рукоятка",
-          "name": "Assault-L5 рукоятка"
+          "name": "7.62X54MMR высокоскоростные"
         }
       ]
     },
     {
       "id": "mar_9",
       "weapon": "MAR-9",
-      "weapon_class": "Marksman",
-      "tier": "B",
+      "weapon_class": "AR",
+      "tier": "META",
       "role_ru": "Марксман",
       "source": "WZStats · MW4 Warzone",
       "attachments": [
@@ -725,50 +181,144 @@
       ]
     },
     {
-      "id": "gs50",
-      "weapon": ".50 GS",
-      "weapon_class": "Pistol",
-      "tier": "B",
-      "role_ru": "Запасное оружие",
+      "id": "mosin_nagant",
+      "weapon": "Mosin-Nagant",
+      "weapon_class": "AR",
+      "tier": "META",
+      "role_ru": "Снайпер / марксман",
       "source": "WZStats · MW4 Warzone",
       "attachments": [
         {
           "slot": "Оптика",
-          "name": "KV Corsac Holo"
+          "name": "SCHLAGER 7X"
         },
         {
           "slot": "Дуло",
-          "name": "Bruen Retort .50"
+          "name": "FTAC SILENT RECON"
         },
         {
-          "slot": "Магазин",
-          "name": "Барабанный магазин на 25"
-        },
-        {
-          "slot": "Задняя рукоятка",
-          "name": "TT Iron Guard Kit"
+          "slot": "Ствол",
+          "name": "MOSIN K025 ствол"
         },
         {
           "slot": "Лазер",
-          "name": "Corvus Aves-3"
+          "name": "XRK CLUTCH-LS"
+        },
+        {
+          "slot": "Боеприпасы",
+          "name": "7.62X54MMR высокоскоростные"
         }
       ]
     },
     {
-      "id": "x58_nyx",
-      "weapon": "X-58 Nyx",
-      "weapon_class": "SMG",
-      "tier": "B",
+      "id": "ppsh_41",
+      "weapon": "PPSh-41",
+      "weapon_class": "AR",
+      "tier": "META",
       "role_ru": "Ближний бой",
       "source": "WZStats · MW4 Warzone",
       "attachments": [
         {
+          "slot": "Оптика",
+          "name": "SZ PRIMA-4 DOT"
+        },
+        {
           "slot": "Ствол",
-          "name": "Doksa 4F 305mm"
+          "name": "HANBIT CHIMMUK-INTR"
         },
         {
           "slot": "Подствол",
-          "name": "FSS Tac90 рукоятка"
+          "name": "FSS TAC90 рукоятка"
+        },
+        {
+          "slot": "Приклад",
+          "name": "MT-L5 JINHWA"
+        },
+        {
+          "slot": "Лазер",
+          "name": "SCHLAGER VISIV-5"
+        }
+      ]
+    },
+    {
+      "id": "apoc_338",
+      "weapon": "APOC-338",
+      "weapon_class": "AR",
+      "tier": "A",
+      "role_ru": "Подавление / дальняя дистанция",
+      "source": "WZStats · MW4 Warzone",
+      "attachments": [
+        {
+          "slot": "Оптика",
+          "name": "LOCUS PX3 CANTED"
+        },
+        {
+          "slot": "Дуло",
+          "name": "TV MULTICAL-77"
+        },
+        {
+          "slot": "Ствол",
+          "name": "SA TRIDENT 24.5\""
+        },
+        {
+          "slot": "Подствол",
+          "name": "BRUEN RENEGADE рукоятка"
+        },
+        {
+          "slot": "Задняя рукоятка",
+          "name": "FSS TCB-1 рукоятка"
+        }
+      ]
+    },
+    {
+      "id": "astaroth_57",
+      "weapon": "Astaroth .57",
+      "weapon_class": "AR",
+      "tier": "A",
+      "role_ru": "Снайпер",
+      "source": "WZStats · MW4 Warzone",
+      "attachments": [
+        {
+          "slot": "Дуло",
+          "name": "USENKO 900 BL-X"
+        },
+        {
+          "slot": "Ствол",
+          "name": "FTAC HARBINGER 45\""
+        },
+        {
+          "slot": "Приклад",
+          "name": "USENKO V8-LKR"
+        },
+        {
+          "slot": "Лазер",
+          "name": "XRK CLUTCH-LS"
+        },
+        {
+          "slot": "Боеприпасы",
+          "name": ".57 CAL высокоскоростные"
+        }
+      ]
+    },
+    {
+      "id": "cronen_osprey",
+      "weapon": "Cronen Osprey",
+      "weapon_class": "AR",
+      "tier": "A",
+      "role_ru": "Дальняя дистанция",
+      "source": "WZStats · MW4 Warzone",
+      "attachments": [
+        {
+          "slot": "Оптика",
+          "name": "LOCUS PX3 CANTED"
+        },
+        {
+          "slot": "Дуло",
+          "name": "FSS IS300"
+        },
+        {
+          "slot": "Ствол",
+          "name": "IO-556 TAC 18\""
         },
         {
           "slot": "Магазин",
@@ -776,37 +326,333 @@
         },
         {
           "slot": "Приклад",
-          "name": "Mugi HUL-73.M приклад"
-        },
-        {
-          "slot": "Лазер",
-          "name": "XRK Clutch-LS"
+          "name": "FT STALWART MK2"
         }
       ]
     },
     {
-      "id": "warlord",
-      "weapon": "Warlord",
-      "weapon_class": "Shotgun",
-      "tier": "B",
+      "id": "cronen_squall",
+      "weapon": "Cronen Squall",
+      "weapon_class": "AR",
+      "tier": "A",
+      "role_ru": "Дальняя дистанция",
+      "source": "WZStats · MW4 Warzone",
+      "attachments": [
+        {
+          "slot": "Оптика",
+          "name": "LOCUS PX3 CANTED"
+        },
+        {
+          "slot": "Дуло",
+          "name": "EXP UNDERTOW GEN. 2"
+        },
+        {
+          "slot": "Ствол",
+          "name": "FJX SYPHER 27\""
+        },
+        {
+          "slot": "Подствол",
+          "name": "FSS FIRELINE рукоятка"
+        },
+        {
+          "slot": "Магазин",
+          "name": "Барабан на 60"
+        }
+      ]
+    },
+    {
+      "id": "finn_lmg",
+      "weapon": "FiNN LMG",
+      "weapon_class": "AR",
+      "tier": "A",
+      "role_ru": "Подавление / дальняя дистанция",
+      "source": "WZStats · MW4 Warzone",
+      "attachments": [
+        {
+          "slot": "Оптика",
+          "name": "CRONEN R808"
+        },
+        {
+          "slot": "Дуло",
+          "name": "EXP V-TAC глушитель"
+        },
+        {
+          "slot": "Ствол",
+          "name": "TT SEONGUN 508MM"
+        },
+        {
+          "slot": "Подствол",
+          "name": "BRUEN RENEGADE рукоятка"
+        },
+        {
+          "slot": "Приклад",
+          "name": "EXP BULLDOG-9"
+        }
+      ]
+    },
+    {
+      "id": "hyeon_burst",
+      "weapon": "Hyeon Burst",
+      "weapon_class": "AR",
+      "tier": "A",
+      "role_ru": "Дальняя дистанция",
+      "source": "WZStats · MW4 Warzone",
+      "attachments": [
+        {
+          "slot": "Оптика",
+          "name": "LOCUS PX3 CANTED"
+        },
+        {
+          "slot": "Дуло",
+          "name": "FSS IS300"
+        },
+        {
+          "slot": "Ствол",
+          "name": "MUGI SEUNGRI-OP 609MM"
+        },
+        {
+          "slot": "Магазин",
+          "name": "Барабанный магазин на 60"
+        },
+        {
+          "slot": "Приклад",
+          "name": "HVY-80 затыльник"
+        }
+      ]
+    },
+    {
+      "id": "iso_nightshade",
+      "weapon": "ISO Nightshade",
+      "weapon_class": "AR",
+      "tier": "A",
       "role_ru": "Ближний бой",
       "source": "WZStats · MW4 Warzone",
       "attachments": [
         {
           "slot": "Дуло",
-          "name": "WX-600 Choke"
+          "name": "XRK HERDER 40"
         },
         {
           "slot": "Ствол",
-          "name": "NK Gangta-12G"
+          "name": "RT OUTRIDE-X 8\""
         },
         {
           "slot": "Подствол",
-          "name": "Mire-50 Tac рукоятка"
+          "name": "FSS TAC90 рукоятка"
+        },
+        {
+          "slot": "Магазин",
+          "name": "Барабанный магазин на 50"
+        },
+        {
+          "slot": "Лазер",
+          "name": "SCHLAGER VISIV-5"
+        }
+      ]
+    },
+    {
+      "id": "jak_12",
+      "weapon": "JAK 12",
+      "weapon_class": "AR",
+      "tier": "A",
+      "role_ru": "Ближний бой",
+      "source": "WZStats · MW4 Warzone",
+      "attachments": [
+        {
+          "slot": "Дуло",
+          "name": "FTAC LTS-707"
+        },
+        {
+          "slot": "Ствол",
+          "name": "XRK REV-1200"
+        },
+        {
+          "slot": "Подствол",
+          "name": "MIRE-50 TAC рукоятка"
+        },
+        {
+          "slot": "Магазин",
+          "name": "Барабан на 30"
+        },
+        {
+          "slot": "Лазер",
+          "name": "QFL-S4.5"
+        }
+      ]
+    },
+    {
+      "id": "kastov_762",
+      "weapon": "Kastov 762",
+      "weapon_class": "AR",
+      "tier": "A",
+      "role_ru": "Дальняя дистанция",
+      "source": "WZStats · MW4 Warzone",
+      "attachments": [
+        {
+          "slot": "Оптика",
+          "name": "LOCUS PX3 CANTED"
+        },
+        {
+          "slot": "Дуло",
+          "name": "GAUGE-12 MONO"
+        },
+        {
+          "slot": "Ствол",
+          "name": "HAEBANG MT-414MM"
+        },
+        {
+          "slot": "Магазин",
+          "name": "Магазин на 45 7.62"
         },
         {
           "slot": "Приклад",
-          "name": "Bruen 22-LPW"
+          "name": "HANBIT BLITZ V.9"
+        }
+      ]
+    },
+    {
+      "id": "m4",
+      "weapon": "M4",
+      "weapon_class": "AR",
+      "tier": "A",
+      "role_ru": "Дальняя дистанция",
+      "source": "WZStats · MW4 Warzone",
+      "attachments": [
+        {
+          "slot": "Оптика",
+          "name": "LOCUS PX3 CANTED"
+        },
+        {
+          "slot": "Дуло",
+          "name": "FSS IS300"
+        },
+        {
+          "slot": "Ствол",
+          "name": "16\" HIGHMARK ствол"
+        },
+        {
+          "slot": "Магазин",
+          "name": "Барабан на 60"
+        },
+        {
+          "slot": "Приклад",
+          "name": "DEMO HVR2 приклад"
+        }
+      ]
+    },
+    {
+      "id": "oden",
+      "weapon": "Oden",
+      "weapon_class": "AR",
+      "tier": "A",
+      "role_ru": "Дальняя дистанция",
+      "source": "WZStats · MW4 Warzone",
+      "attachments": [
+        {
+          "slot": "Оптика",
+          "name": "SZ LONEWOLF HOLO"
+        },
+        {
+          "slot": "Дуло",
+          "name": "TV MULTICAL-77"
+        },
+        {
+          "slot": "Ствол",
+          "name": "ROCKFALL-900 ствол"
+        },
+        {
+          "slot": "Магазин",
+          "name": "Магазин на 30"
+        },
+        {
+          "slot": "Боеприпасы",
+          "name": "12.7X55MM высокоскоростные"
+        }
+      ]
+    },
+    {
+      "id": "oris_86",
+      "weapon": "Oris 8.6",
+      "weapon_class": "AR",
+      "tier": "A",
+      "role_ru": "Марксман",
+      "source": "WZStats · MW4 Warzone",
+      "attachments": [
+        {
+          "slot": "Оптика",
+          "name": "SZ HELIOS HOLO"
+        },
+        {
+          "slot": "Ствол",
+          "name": "EXP SHADOW-70 14\""
+        },
+        {
+          "slot": "Магазин",
+          "name": "Магазин на 20"
+        },
+        {
+          "slot": "Задняя рукоятка",
+          "name": "BRUEN C-WRAP 60"
+        },
+        {
+          "slot": "Затвор",
+          "name": "LIGHTFIRE-5 QUICK BOLT"
+        }
+      ]
+    },
+    {
+      "id": "patriot_xmr",
+      "weapon": "Patriot XMR",
+      "weapon_class": "AR",
+      "tier": "A",
+      "role_ru": "Дальняя дистанция",
+      "source": "WZStats · MW4 Warzone",
+      "attachments": [
+        {
+          "slot": "Оптика",
+          "name": "LOCUS PX3 CANTED"
+        },
+        {
+          "slot": "Дуло",
+          "name": "EXP UNDERTOW GEN. 2"
+        },
+        {
+          "slot": "Ствол",
+          "name": "SO 898F 19\""
+        },
+        {
+          "slot": "Магазин",
+          "name": "Барабанный магазин на 50"
+        },
+        {
+          "slot": "Приклад",
+          "name": "HANBIT B56T-L9"
+        }
+      ]
+    },
+    {
+      "id": "rezi_12",
+      "weapon": "Rezi 12",
+      "weapon_class": "AR",
+      "tier": "A",
+      "role_ru": "Ближний бой",
+      "source": "WZStats · MW4 Warzone",
+      "attachments": [
+        {
+          "slot": "Дуло",
+          "name": "HAEBANG BULSAE-10"
+        },
+        {
+          "slot": "Ствол",
+          "name": "HAEBANG 635R-7"
+        },
+        {
+          "slot": "Приклад",
+          "name": "Без приклада"
+        },
+        {
+          "slot": "Лазер",
+          "name": "PULSE-MW лазер"
         },
         {
           "slot": "Боеприпасы",
@@ -817,8 +663,8 @@
     {
       "id": "signal_50",
       "weapon": "Signal 50",
-      "weapon_class": "Sniper",
-      "tier": "B",
+      "weapon_class": "AR",
+      "tier": "A",
       "role_ru": "Снайпер",
       "source": "WZStats · MW4 Warzone",
       "attachments": [
@@ -828,19 +674,169 @@
         },
         {
           "slot": "Ствол",
-          "name": "MR50 Tyrant 29\""
+          "name": "MR50 TYRANT 29\""
         },
         {
           "slot": "Задняя рукоятка",
-          "name": "EXP Trim-54F"
+          "name": "EXP TRIM-54F"
         },
         {
           "slot": "Приклад",
-          "name": "Cronen SN-Pad50"
+          "name": "CRONEN SN-PAD50"
         },
         {
           "slot": "Боеприпасы",
-          "name": ".50 Cal высокоскоростные"
+          "name": ".50 CAL высокоскоростные"
+        }
+      ]
+    },
+    {
+      "id": "type_73",
+      "weapon": "Type 73",
+      "weapon_class": "AR",
+      "tier": "A",
+      "role_ru": "Подавление / дальняя дистанция",
+      "source": "WZStats · MW4 Warzone",
+      "attachments": [
+        {
+          "slot": "Оптика",
+          "name": "CRONEN R808"
+        },
+        {
+          "slot": "Дуло",
+          "name": "GAUGE-12 MONO"
+        },
+        {
+          "slot": "Ствол",
+          "name": "SA SENTINEL 30.4\""
+        },
+        {
+          "slot": "Подствол",
+          "name": "BRUEN RENEGADE рукоятка"
+        },
+        {
+          "slot": "Задняя рукоятка",
+          "name": "ASSAULT-L5 рукоятка"
+        }
+      ]
+    },
+    {
+      "id": "vel_46",
+      "weapon": "VEL 46",
+      "weapon_class": "AR",
+      "tier": "A",
+      "role_ru": "Ближний бой",
+      "source": "WZStats · MW4 Warzone",
+      "attachments": [
+        {
+          "slot": "Дуло",
+          "name": "TA LIGHTNING R3M"
+        },
+        {
+          "slot": "Подствол",
+          "name": "FSS TAC90 рукоятка"
+        },
+        {
+          "slot": "Магазин",
+          "name": "Барабан на 60"
+        },
+        {
+          "slot": "Приклад",
+          "name": "EXP U-TURN приклад"
+        },
+        {
+          "slot": "Лазер",
+          "name": "XRK CLUTCH-LS"
+        }
+      ]
+    },
+    {
+      "id": "wz55_striga",
+      "weapon": "WZ.55 Striga",
+      "weapon_class": "AR",
+      "tier": "A",
+      "role_ru": "Ближний бой",
+      "source": "WZStats · MW4 Warzone",
+      "attachments": [
+        {
+          "slot": "Дуло",
+          "name": "RX-5 OVERSTRIKE"
+        },
+        {
+          "slot": "Ствол",
+          "name": "GW SENDER 500"
+        },
+        {
+          "slot": "Магазин",
+          "name": "Барабанный магазин на 50"
+        },
+        {
+          "slot": "Приклад",
+          "name": "EXP NARROW-LITE"
+        },
+        {
+          "slot": "Лазер",
+          "name": "SCHLAGER VISIV-5"
+        }
+      ]
+    },
+    {
+      "id": "warlord",
+      "weapon": "Warlord",
+      "weapon_class": "AR",
+      "tier": "A",
+      "role_ru": "Ближний бой",
+      "source": "WZStats · MW4 Warzone",
+      "attachments": [
+        {
+          "slot": "Дуло",
+          "name": "WX-600 CHOKE"
+        },
+        {
+          "slot": "Ствол",
+          "name": "NK GANGTA-12G"
+        },
+        {
+          "slot": "Подствол",
+          "name": "MIRE-50 TAC рукоятка"
+        },
+        {
+          "slot": "Лазер",
+          "name": "BRUEN 22-LPW"
+        },
+        {
+          "slot": "Боеприпасы",
+          "name": "12G пулевые патроны"
+        }
+      ]
+    },
+    {
+      "id": "x58_nyx",
+      "weapon": "X-58 Nyx",
+      "weapon_class": "AR",
+      "tier": "A",
+      "role_ru": "Ближний бой",
+      "source": "WZStats · MW4 Warzone",
+      "attachments": [
+        {
+          "slot": "Ствол",
+          "name": "DOKSA 4F 305MM"
+        },
+        {
+          "slot": "Подствол",
+          "name": "FSS TAC90 рукоятка"
+        },
+        {
+          "slot": "Магазин",
+          "name": "Магазин на 60"
+        },
+        {
+          "slot": "Приклад",
+          "name": "MUGI HUL-73.M приклад"
+        },
+        {
+          "slot": "Лазер",
+          "name": "XRK CLUTCH-LS"
         }
       ]
     }
