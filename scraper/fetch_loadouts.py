@@ -554,6 +554,7 @@ def _normalize_weapon_key(name: str) -> str:
 
 
 MW4_WEAPON_KEYS = {_normalize_weapon_key(item["weapon"]) for item in MW4_WARZONE_LOADOUTS}
+RUNTIME_MW4_KEYS = set(MW4_WEAPON_KEYS)
 
 
 def is_mw4_warzone_loadout(item: dict) -> bool:
@@ -562,7 +563,8 @@ def is_mw4_warzone_loadout(item: dict) -> bool:
         return False
     if weapon_id in MW4_WEAPON_IDS:
         return True
-    return _normalize_weapon_key(str(item.get("weapon") or "")) in MW4_WEAPON_KEYS
+    weapon_key = _normalize_weapon_key(str(item.get("weapon") or ""))
+    return weapon_key in MW4_WEAPON_KEYS or weapon_key in RUNTIME_MW4_KEYS
 
 
 def _public_loadout(item: dict) -> dict:
@@ -781,11 +783,118 @@ def _infer_slot(name: str) -> Optional[str]:
     return None
 
 
+SEASON_LABELS = {
+    "season 1 reloaded": "Сезон 1: перезагрузка",
+    "season 1": "Сезон 1",
+    "season 2 reloaded": "Сезон 2: перезагрузка",
+    "season 2": "Сезон 2",
+    "season 3 reloaded": "Сезон 3: перезагрузка",
+    "season 3": "Сезон 3",
+}
+
+CLASS_HINTS = (
+    ("assault rifle", "AR"),
+    ("smg", "SMG"),
+    ("sniper", "Sniper"),
+    ("marksman", "Marksman"),
+    ("shotgun", "Shotgun"),
+    ("lmg", "LMG"),
+    ("pistol", "Pistol"),
+    ("battle rifle", "BR"),
+)
+
+
+def _season_label(raw: str) -> str:
+    low = re.sub(r"\s+", " ", (raw or "").strip().lower())
+    for key, label in SEASON_LABELS.items():
+        if key in low:
+            return label
+    return raw.strip() or "Сезон 1: перезагрузка"
+
+
+def _weapon_class_from_role(role: str) -> str:
+    low = (role or "").lower()
+    for hint, weapon_class in CLASS_HINTS:
+        if hint in low:
+            return weapon_class
+    return "AR"
+
+
+def _slug_for_weapon(weapon: str) -> str:
+    known = {item["weapon"].lower(): item["slug"] for item in MW4_WARZONE_LOADOUTS}
+    if weapon.lower() in known:
+        return known[weapon.lower()]
+    slug = re.sub(r"[^a-z0-9]+", "-", weapon.lower()).strip("-")
+    return f"{slug}-mw4"
+
+
+def parse_wzstats_homepage_text(text: str) -> dict:
+    season_match = re.search(r"Updated[^\n]*\n+\s*(Season[^\n]+)", text, flags=re.I)
+    season = _season_label(season_match.group(1) if season_match else "")
+    tiers: Dict[str, str] = {}
+    roles: Dict[str, str] = {}
+    current_tier: Optional[str] = None
+    pending_weapon: Optional[str] = None
+    for raw_line in text.splitlines():
+        line = re.sub(r"\s+", " ", raw_line).strip()
+        if not line:
+            continue
+        low = line.lower()
+        if low in {"warzone meta", "meta"}:
+            current_tier = "META"
+            pending_weapon = None
+            continue
+        if low in {"a tier", "b tier", "c tier", "d tier"}:
+            current_tier = {"a tier": "A", "b tier": "B"}.get(low)
+            pending_weapon = None
+            continue
+        if current_tier not in ALLOWED_TIERS:
+            continue
+        if low in {"update", "nerf", "buff"} or re.fullmatch(r"\d+\.", line):
+            continue
+        if line.startswith("#") and pending_weapon:
+            roles[pending_weapon] = line
+            pending_weapon = None
+            continue
+        if line.lower().startswith("get all the best"):
+            pending_weapon = None
+            continue
+        if 2 <= len(line) <= 24 and re.search(r"[A-Za-z]", line) and not line.startswith("#"):
+            pending_weapon = line
+            tiers[line] = current_tier
+    weapons = []
+    for weapon, tier in tiers.items():
+        weapons.append(
+            {
+                "weapon": weapon,
+                "tier": tier,
+                "role": roles.get(weapon, ""),
+                "weapon_class": _weapon_class_from_role(roles.get(weapon, "")),
+                "slug": _slug_for_weapon(weapon),
+            }
+        )
+    return {"season": season, "weapons": weapons}
+
+
+def scrape_wzstats_homepage(session: Optional[requests.Session] = None) -> dict:
+    """Read current Warzone META / A / B tiers from the WZStats homepage."""
+    http = session or requests
+    try:
+        resp = http.get("https://wzstats.gg/", headers=HEADERS, timeout=25)
+        if resp.status_code != 200:
+            return {}
+        soup = BeautifulSoup(resp.text, "html.parser")
+        return parse_wzstats_homepage_text(soup.get_text("\n"))
+    except Exception as exc:
+        logger.debug("WZStats homepage scrape failed: %s", exc)
+        return {}
+
+
 def scrape_mw4_weapon_page(slug: str, session: Optional[requests.Session] = None) -> Optional[dict]:
     http = session or requests
     url = f"https://wzstats.gg/best-loadouts/{slug}"
     try:
-        resp = http.get(url, headers=HEADERS, timeout=12)
+        resp = http.get(url, headers=HEADERS, timeout=25)
         if resp.status_code != 200:
             return None
         soup = BeautifulSoup(resp.text, "html.parser")
@@ -797,6 +906,7 @@ def scrape_mw4_weapon_page(slug: str, session: Optional[requests.Session] = None
             "tier": _extract_warzone_tier(text),
             "attachments": attachments,
             "source": "WZStats · MW4 Warzone",
+            "is_mw4": bool(re.search(r"modern warfare 4|\bmw4\b", text, flags=re.I)),
         }
     except Exception as exc:
         logger.debug("MW4 loadout scrape failed for %s: %s", slug, exc)
@@ -805,26 +915,71 @@ def scrape_mw4_weapon_page(slug: str, session: Optional[requests.Session] = None
 
 def scrape_wzstats_meta(session: Optional[requests.Session] = None) -> List[dict]:
     """Fetch current MW4 Warzone loadouts and keep only Meta / A / B guns."""
+    homepage = scrape_wzstats_homepage(session=session)
+    live_tiers = {
+        _normalize_weapon_key(entry["weapon"]): entry
+        for entry in homepage.get("weapons") or []
+        if entry.get("tier") in ALLOWED_TIERS
+    }
+    catalog = [dict(item) for item in MW4_WARZONE_LOADOUTS]
+    known_keys = {_normalize_weapon_key(item["weapon"]) for item in catalog}
+    unknown_checked = 0
+    for key, entry in live_tiers.items():
+        if key in known_keys or unknown_checked >= 12:
+            continue
+        unknown_checked += 1
+        scraped = scrape_mw4_weapon_page(entry["slug"], session=session)
+        if not scraped or not scraped.get("is_mw4") or not attachments_look_valid(scraped["attachments"]):
+            continue
+        RUNTIME_MW4_KEYS.add(key)
+        catalog.append(
+            {
+                "id": key,
+                "weapon": entry["weapon"],
+                "weapon_class": entry.get("weapon_class") or "AR",
+                "tier": entry["tier"],
+                "role_ru": "Warzone",
+                "slug": entry["slug"],
+                "attachments": scraped["attachments"],
+                "source": scraped["source"],
+            }
+        )
+        known_keys.add(key)
+
     builds: List[dict] = []
     consecutive_failures = 0
     live_enabled = True
-    for item in MW4_WARZONE_LOADOUTS:
+    for item in catalog:
         merged = dict(item)
-        if live_enabled:
-            scraped = scrape_mw4_weapon_page(item["slug"], session=session)
+        live = live_tiers.get(_normalize_weapon_key(merged["weapon"]))
+        if live:
+            merged["tier"] = live["tier"]
+            if live.get("weapon_class"):
+                merged["weapon_class"] = live["weapon_class"]
+        already_scraped = bool(merged.get("attachments") and merged.get("source"))
+        if live_enabled and not already_scraped:
+            scraped = scrape_mw4_weapon_page(merged["slug"], session=session)
             if scraped and attachments_look_valid(scraped["attachments"]):
                 consecutive_failures = 0
                 merged["attachments"] = scraped["attachments"]
                 merged["source"] = scraped["source"]
+                if scraped.get("tier") in ALLOWED_TIERS:
+                    merged["tier"] = scraped["tier"]
             else:
                 consecutive_failures += 1
-                if consecutive_failures >= 3:
+                if consecutive_failures >= 6:
                     live_enabled = False
-                    logger.info("MW4 loadout pages unavailable, using Season 1 Reloaded fallback")
+                    logger.info("MW4 loadout pages unavailable, using cached fallback builds")
         if merged["tier"] not in ALLOWED_TIERS:
             continue
+        if not merged.get("attachments"):
+            continue
         builds.append(_public_loadout(merged))
+    scrape_wzstats_meta.last_season = homepage.get("season") or "Сезон 1: перезагрузка"
     return builds
+
+
+scrape_wzstats_meta.last_season = "Сезон 1: перезагрузка"
 
 
 def _sorted_loadouts(items: Iterable[dict]) -> List[dict]:
@@ -855,7 +1010,7 @@ def update_loadouts(session: Optional[requests.Session] = None) -> None:
     payload = {
         "updated_at": utc_now_iso(),
         "game": "Modern Warfare 4 · Warzone",
-        "season": "Сезон 1: перезагрузка",
+        "season": getattr(scrape_wzstats_meta, "last_season", "Сезон 1: перезагрузка"),
         "total": len(final_map),
         "loadouts": _sorted_loadouts(final_map.values()),
     }

@@ -32,11 +32,9 @@ MW4_ERA_CONTEXT_PATTERNS = (
 )
 
 COD_LEAK_CONTEXT_PATTERNS = (
-    re.compile(r"call of duty", re.I),
-    re.compile(r"\bcod\b", re.I),
-    re.compile(r"\bwarzone\b", re.I),
     re.compile(r"modern warfare", re.I),
     re.compile(r"#?mw(?:4|iv)\b", re.I),
+    re.compile(r"\bwarzone\b", re.I),
     re.compile(r"\bdmz\b", re.I),
     re.compile(r"\bhajin\b", re.I),
     re.compile(r"\bzodiac\b", re.I),
@@ -46,9 +44,7 @@ COD_LEAK_CONTEXT_PATTERNS = (
     re.compile(r"\bseason\s*\d+\b", re.I),
     re.compile(r"\boperator\b", re.I),
     re.compile(r"\bdatamine", re.I),
-    re.compile(r"\bleak", re.I),
     re.compile(r"слив", re.I),
-    re.compile(r"слух", re.I),
 )
 
 OFFTOPIC_PATTERNS = (
@@ -149,6 +145,9 @@ def _parse_published_at(raw: str) -> Optional[datetime]:
 def is_mw4_news(item: NewsItem) -> bool:
     title = (item.original_title or "").strip()
     if title.lower() in JUNK_TITLES:
+        return False
+    body = (item.original_text or title).strip()
+    if item.source_type == "twitter" and len(title) < 12 and not _matches_any(f"{title} {body}", MW4_PATTERNS):
         return False
 
     url = (item.url or "").lower()

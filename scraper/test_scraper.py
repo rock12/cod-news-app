@@ -148,6 +148,29 @@ class TestScraperAuditFixes(unittest.TestCase):
             self.assertEqual(len(items), 1)
             self.assertEqual(items[0].id, "abc123")
 
+    def test_fetch_all_twitter_prefers_nitter_before_syndication(self):
+        config = {
+            "nitter_instances": ["https://nitter.example"],
+            "twitter_accounts": [{"handle": "CODUpdates", "enabled": True, "is_official": True}],
+            "twitter_search_queries": [],
+        }
+        expected_item = models.NewsItem(
+            id="nitter1",
+            source_name="@CODUpdates",
+            source_type="twitter",
+            is_official=True,
+            url="https://x.com/CODUpdates/status/2",
+            original_title="MW4 patch live",
+            original_text="MW4 patch live",
+        )
+        with patch.object(fetch_twitter, "fetch_via_nitter", return_value=[expected_item]) as mock_nitter, patch.object(
+            fetch_twitter, "fetch_via_syndication", return_value=[]
+        ) as mock_syndication:
+            items = fetch_twitter.fetch_all_twitter(config, session=MagicMock())
+            mock_nitter.assert_called_once()
+            mock_syndication.assert_not_called()
+            self.assertEqual(items[0].id, "nitter1")
+
     def test_fetch_via_syndication_handles_null_entities(self):
         payload = {
             "props": {
@@ -208,6 +231,16 @@ class TestScraperAuditFixes(unittest.TestCase):
         fake_session.get.side_effect = RuntimeError("network error")
         builds = fetch_loadouts.scrape_wzstats_meta(session=fake_session)
         self.assertGreaterEqual(len(builds), 20)
+        self.assertFalse(fetch_loadouts.is_mw4_warzone_loadout({"id": "vmp", "weapon": "VMP", "source": "WZStats · MW4 Warzone"}))
+        homepage = fetch_loadouts.parse_wzstats_homepage_text(
+            "Updated Dec 30, 2026\nSeason 1 Reloaded\nWarzone Meta\nAXION\n#1 Long Range Assault Rifle\nA Tier\nM4\n#5 Long Range Assault Rifle\nB Tier\nVOYAK KT-3\n#15 Long Range Assault Rifle\nC Tier\nKAR98K\n"
+        )
+        self.assertEqual(homepage["season"], "Сезон 1: перезагрузка")
+        tiers_by_weapon = {item["weapon"]: item["tier"] for item in homepage["weapons"]}
+        self.assertEqual(tiers_by_weapon["AXION"], "META")
+        self.assertEqual(tiers_by_weapon["M4"], "A")
+        self.assertEqual(tiers_by_weapon["VOYAK KT-3"], "B")
+        self.assertNotIn("KAR98K", tiers_by_weapon)
         tiers = {item["tier"] for item in builds}
         self.assertEqual(tiers, {"META", "A", "B"})
         weapons = {item["weapon"] for item in builds}
@@ -453,10 +486,17 @@ Best CSG-35 Loadout for Warzone Resurgence in Season 2
         leak = self._item("Season 2 battle pass operators spotted in files")
         leak.is_leak = True
         self.assertTrue(filter_mw4.is_mw4_news(leak))
+        noisy_leak = self._item("Friends already doing a two-week Minecraft Realm arc")
+        noisy_leak.is_leak = True
+        noisy_leak.source_type = "twitter"
+        self.assertFalse(filter_mw4.is_mw4_news(noisy_leak))
         leak_other = self._item("Black Ops 7 Season 2 leak: new operator")
         leak_other.is_leak = True
         self.assertFalse(filter_mw4.is_mw4_news(leak_other))
         self.assertFalse(filter_mw4.is_mw4_news(self._item("Canada Français")))
+        short = self._item("well..")
+        short.source_type = "twitter"
+        self.assertFalse(filter_mw4.is_mw4_news(short))
         self.assertFalse(filter_mw4.is_mw4_news(self._item("Thank You for Showing Up for Veterans in 2026")))
         self.assertFalse(filter_mw4.is_mw4_news(self._item("Drop your wildest #CDL2027 predictions")))
         self.assertFalse(

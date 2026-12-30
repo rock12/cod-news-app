@@ -102,13 +102,51 @@
       "url": "https://mp1st.com/tag/call-of-duty/feed",
       "category": "community",
       "enabled": true
+    },
+    {
+      "id": "gamesradar_cod_rss",
+      "name": "GamesRadar CoD",
+      "url": "https://www.gamesradar.com/feeds/tag/call-of-duty/",
+      "category": "community",
+      "enabled": true
+    },
+    {
+      "id": "bing_mw4_rss",
+      "name": "Новости MW4",
+      "url": "https://www.bing.com/news/search?q=Modern+Warfare+4&format=rss",
+      "category": "community",
+      "enabled": true
+    },
+    {
+      "id": "bing_mw4_warzone_rss",
+      "name": "Новости MW4 Warzone",
+      "url": "https://www.bing.com/news/search?q=MW4+Warzone&format=rss",
+      "category": "community",
+      "enabled": true
+    },
+    {
+      "id": "bing_mw4_season_rss",
+      "name": "Новости MW4 Season",
+      "url": "https://www.bing.com/news/search?q=MW4+Season+2&format=rss",
+      "category": "community",
+      "enabled": true
+    },
+    {
+      "id": "google_mw4_rss",
+      "name": "Google News MW4",
+      "url": "https://news.google.com/rss/search?q=%22Modern+Warfare+4%22&hl=en-US&gl=US&ceid=US:en",
+      "category": "community",
+      "enabled": true
     }
   ],
   "nitter_instances": [
-    "https://nitter.privacydev.net",
-    "https://nitter.poast.org",
-    "https://nitter.net",
-    "https://xcancel.com"
+    "https://nitter.cf",
+    "https://xitter.cf",
+    "https://nitter.gq",
+    "https://xitter.gq",
+    "https://teapawt.org",
+    "https://teapaw.org",
+    "https://teapawt.net"
   ],
   "max_items": 250
 }

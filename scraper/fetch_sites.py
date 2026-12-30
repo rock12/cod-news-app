@@ -256,10 +256,11 @@ def fetch_rss_feed(feed_cfg: dict, session: Optional[requests.Session] = None) -
     http = session or requests
     items: List[NewsItem] = []
     try:
-        resp = http.get(feed_cfg["url"], headers=HEADERS, timeout=15)
+        resp = http.get(feed_cfg["url"], headers=HEADERS, timeout=20)
         resp.raise_for_status()
         parsed = feedparser.parse(resp.content)
-        for entry in parsed.entries[:20]:
+        logger.info("RSS %s: %d entries", feed_cfg.get("name") or feed_cfg["url"], len(parsed.entries))
+        for entry in parsed.entries[:30]:
             url = entry.get("link", "")
             title = _clean_text(entry.get("title", ""), 220)
             if not title or not url:

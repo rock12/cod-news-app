@@ -42,6 +42,13 @@ def _parse_date(raw: Optional[str]) -> str:
 def _clean_tweet_text(text: str) -> str:
     text = html.unescape(text or "")
     text = re.sub(r"https://t\.co/\S+", "", text)
+    text = re.sub(
+        r"https?://(?:nitter|xitter|teapawt?|xcancel)\.[^/\s]+/",
+        "https://x.com/",
+        text,
+        flags=re.I,
+    )
+    text = re.sub(r"https?://(?:x|twitter)\.com/t\.co/\S+", "", text, flags=re.I)
     text = re.sub(r"\s+", " ", text).strip()
     return text
 
@@ -137,7 +144,7 @@ def _parse_nitter_rss(
     session: Optional[requests.Session] = None,
 ) -> List[NewsItem]:
     http = session or requests
-    resp = http.get(rss_url, headers=HEADERS, timeout=10)
+    resp = http.get(rss_url, headers=HEADERS, timeout=12)
     if resp.status_code != 200:
         return []
     parsed = feedparser.parse(resp.content)
@@ -237,22 +244,31 @@ def fetch_all_twitter(config: dict, session: Optional[requests.Session] = None) 
             continue
         handle = account["handle"]
         try:
-            items = fetch_via_syndication(account, session=session)
-            if not items and instances:
+            items: List[NewsItem] = []
+            if instances:
                 items = fetch_via_nitter(account, instances, session=session)
+            if not items:
+                items = fetch_via_syndication(account, session=session)
             logger.info("Twitter @%s: fetched %d items", handle, len(items))
             results.extend(items)
         except Exception as e:
             logger.warning("Twitter @%s failed: %s", handle, e)
 
+    search_enabled = bool(instances)
     for query in config.get("twitter_search_queries", []):
-        if not instances:
+        if not search_enabled:
             break
         try:
             items = fetch_twitter_search(query, instances, session=session)
             logger.info("Twitter search '%s': fetched %d items", query, len(items))
+            if not items:
+                search_enabled = False
+                logger.info("Twitter search unavailable, skipping remaining queries")
+                break
             results.extend(items)
         except Exception as e:
             logger.warning("Twitter search '%s' failed: %s", query, e)
+            search_enabled = False
+            break
 
     return results
