@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30T05:12:43.190685+00:00",
-  "total": 85,
+  "updated_at": "2026-12-30T13:45:32.503181+00:00",
+  "total": 87,
   "items": [
     {
       "id": "4b1eeefe22d56d11",
@@ -556,6 +556,21 @@
       "image_url": null,
       "published_at": "2026-12-07T18:06:09+00:00",
       "fetched_at": "2026-12-21T04:16:18.828535+00:00"
+    },
+    {
+      "id": "3a452d930b6178c8",
+      "source_name": "@WZStatsGG",
+      "source_type": "twitter",
+      "is_official": false,
+      "is_leak": false,
+      "url": "https://x.com/WZStatsGG/status/2128554261013491790",
+      "original_title": "‼️🚨 NEW #1 CLOSE RANGE META 🚨‼️ 🥇 The CSG-35 is the #1 Best Meta SMG in #Warzone after Season 1 Reloaded up...",
+      "original_text": "‼️🚨 NEW #1 CLOSE RANGE META 🚨‼️ 🥇 The CSG-35 is the #1 Best Meta SMG in #Warzone after Season 1 Reloaded update! 📊 TTK: 550ms up to 13m! 💥 ✅ Fastest TTK & Most Consistent Damage ✅ Low Recoil ✅ Clean Iron Sights 🔻 Only downside is the 40 round mag",
+      "title_ru": "‼️🚨 НОВАЯ МЕТА БЛИЖНЕГО РАССТОЯНИЯ №1 🚨‼️ 🥇 CSG-35 — лучший мета-пулемет №1 в #Warzone после перезагрузки первого сезона...",
+      "text_ru": "‼️🚨 НОВАЯ МЕТА БЛИЖНЕГО РАССТОЯНИЯ №1 🚨‼️ 🥇 CSG-35 — лучший мета-ППМ №1 в #Warzone после обновления «Перезагрузка» первого сезона! 📊 ТТК: от 550 мс до 13 м! 💥 ✅ Самый быстрый ТТК и наиболее стабильный урон ✅ Низкая отдача ✅ Чистые прицельные приспособления 🔻 Единственным недостатком является магазин на 40 патронов",
+      "image_url": "https://pbs.twimg.com/media/HYojtZKWYAEzaPO.jpg",
+      "published_at": "2026-12-03T18:17:37+00:00",
+      "fetched_at": "2026-12-30T13:45:24.303607+00:00"
     },
     {
       "id": "7d10199c40b4d56a",
@@ -1276,6 +1291,21 @@
       "image_url": null,
       "published_at": "2026-07-20T19:00:37+00:00",
       "fetched_at": "2026-12-21T09:02:08.995939+00:00"
+    },
+    {
+      "id": "bdf242f75f8871d3",
+      "source_name": "@CODWarfareForum",
+      "source_type": "twitter",
+      "is_official": false,
+      "is_leak": true,
+      "url": "https://x.com/CODWarfareForum/status/1924381660977467443",
+      "original_title": "Going off rumours, leaks and files Black Ops 7 has wall running and O Movement.",
+      "original_text": "Going off rumours, leaks and files Black Ops 7 has wall running and O Movement. MW4 currently has neither. MW4 Marketing - \"BOOTS ON THE GROUND RETURNS\" All makes sense now.",
+      "title_ru": "Основываясь на слухах, утечках и файлах, в Black Ops 7 есть бег по стенам и O Movement.",
+      "text_ru": "Основываясь на слухах, утечках и файлах, в Black Ops 7 есть бег по стенам и O Movement. В MW4 на данный момент нет ни того, ни другого. MW4 Marketing — «BOOTS ON THE GROUND RETURN» Теперь все имеет смысл.",
+      "image_url": null,
+      "published_at": "2025-05-19T08:28:35+00:00",
+      "fetched_at": "2026-12-30T13:45:25.316882+00:00"
     }
   ]
 }
