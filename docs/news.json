@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T21:23:58.993263+00:00",
+  "updated_at": "2027-01-02T02:57:24.039110+00:00",
   "total": 250,
   "items": [
     {
@@ -226,6 +226,21 @@
       "image_url": null,
       "published_at": "2026-12-30T13:08:01+00:00",
       "fetched_at": "2027-01-01T21:20:25.939433+00:00"
+    },
+    {
+      "id": "266cc426f9f46dd2",
+      "source_name": "Новости MW4",
+      "source_type": "community",
+      "is_official": false,
+      "is_leak": false,
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3866cc75b54117adebbc61a0160856&url=https%3a%2f%2fwww.msn.com%2fen-us%2fgaming%2fshooting-games%2fall-yellow-supply-crate-locations-in-call-of-duty-modern-warfare-4-stranded%2far-AA2esro9&c=10280247364506103013&mkt=en-us",
+      "original_title": "All yellow supply crate locations in Call of Duty: Modern Warfare 4 Stranded",
+      "original_text": "Find 'em all! The post All Yellow Supply Crate Locations in Call of Duty: Modern Warfare 4 Stranded appeared first on Destructoid.",
+      "title_ru": "Все желтые ящики с припасами в Call of Duty: Modern Warfare 4 Stranded",
+      "text_ru": "Найдите их всех! Сообщение о местоположении всех желтых ящиков с припасами в Call of Duty: Modern Warfare 4 Stranded впервые появилось на Destructoid.",
+      "image_url": null,
+      "published_at": "2026-12-30T13:08:01+00:00",
+      "fetched_at": "2027-01-02T02:54:04.324913+00:00"
     },
     {
       "id": "b7a949059111ebc6",
@@ -693,6 +708,21 @@
       "fetched_at": "2027-01-01T21:20:25.940108+00:00"
     },
     {
+      "id": "7867049989422769",
+      "source_name": "Новости MW4",
+      "source_type": "community",
+      "is_official": false,
+      "is_leak": false,
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3866cc75b54117adebbc61a0160856&url=https%3a%2f%2fwww.kitguru.net%2fgaming%2fmustafa-mahmoud%2factivision-claims-modern-warfare-4-saw-meaningful-growth-for-the-call-of-duty-franchise%2f&c=14609924326175235459&mkt=en-us",
+      "original_title": "Activision claims Modern Warfare 4 saw “meaningful growth” for the Call of Duty franchise",
+      "original_text": "“Call of Duty: Modern Warfare 4 has delivered meaningful year-over-year growth for the Call of Duty franchise and is our most acclaimed release in more than a decade. We're proud of the response from ...",
+      "title_ru": "Activision утверждает, что Modern Warfare 4 продемонстрировала «значительный рост» франшизы Call of Duty",
+      "text_ru": "\"Call of Duty: Modern Warfare 4 обеспечила значительный рост франшизы Call of Duty по сравнению с предыдущим годом и является нашим самым популярным релизом за более чем десятилетие. Мы гордимся реакцией...",
+      "image_url": null,
+      "published_at": "2026-12-28T01:30:00+00:00",
+      "fetched_at": "2027-01-02T02:54:04.325670+00:00"
+    },
+    {
       "id": "68367986bdeca757",
       "source_name": "@DETONATEDcom",
       "source_type": "twitter",
@@ -1021,6 +1051,21 @@
       "image_url": null,
       "published_at": "2026-12-26T01:10:00+00:00",
       "fetched_at": "2027-01-01T21:20:26.449262+00:00"
+    },
+    {
+      "id": "479b07d9993064c9",
+      "source_name": "Новости MW4 Season",
+      "source_type": "community",
+      "is_official": false,
+      "is_leak": true,
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3866ccfd984234a65c97192cbf8c50&url=https%3a%2f%2fwww.sportskeeda.com%2fcall-of-duty-game%2fmodern-warfare-4-dmz-russia-expansion-leaked-season-2-everything-know-far&c=6409318447562844636&mkt=en-us",
+      "original_title": "Modern Warfare 4 DMZ Russia expansion leaked for Season 2: Everything we know so far",
+      "original_text": "Modern Warfare 4 DMZ Russia expansion for the Hajin Map has been leaked before the Season 2 launch. Previous leaks revealed that we will get the 'Russia' expansion on the north side of the map, but we ...",
+      "title_ru": "Утечка расширения Modern Warfare 4 DMZ Russia для второго сезона: все, что мы знаем на данный момент",
+      "text_ru": "Расширение Modern Warfare 4 DMZ Russia для карты Хаджин стало известно еще до запуска второго сезона. Предыдущие утечки показали, что мы получим расширение «Россия» на северной стороне карты, но мы...",
+      "image_url": null,
+      "published_at": "2026-12-26T01:10:00+00:00",
+      "fetched_at": "2027-01-02T02:54:04.747189+00:00"
     },
     {
       "id": "44bf7181237a2ed3",
@@ -1398,6 +1443,21 @@
       "fetched_at": "2027-01-01T21:20:25.940247+00:00"
     },
     {
+      "id": "d58cb4d16abd737d",
+      "source_name": "Новости MW4",
+      "source_type": "community",
+      "is_official": false,
+      "is_leak": false,
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3866cc75b54117adebbc61a0160856&url=https%3a%2f%2fgonintendo.com%2fcontents%2f68516-activision-provides-statement-on-call-of-duty-modern-warfare-4-following-speculation&c=15214500344339987250&mkt=en-us",
+      "original_title": "Activision provides statement on Call of Duty: Modern Warfare 4 following speculation surrounding the game's sales",
+      "original_text": "Modern Warfare 4 is set in a rapidly escalating global conflict centered on the Korean Peninsula. Players will fight as Private Park, a young South Korean soldier thrust into a full-scale North Korean ...",
+      "title_ru": "Activision опубликовала заявление по поводу Call of Duty: Modern Warfare 4 после слухов о продажах игры",
+      "text_ru": "Действие Modern Warfare 4 разворачивается в быстро обостряющемся глобальном конфликте, сосредоточенном на Корейском полуострове. Игрокам предстоит сражаться в роли Частного Парка, молодого южнокорейского солдата, вовлеченного в полномасштабную северокорейскую войну.",
+      "image_url": null,
+      "published_at": "2026-12-24T10:44:00+00:00",
+      "fetched_at": "2027-01-02T02:54:04.325802+00:00"
+    },
+    {
       "id": "37b5668b7e1d75ea",
       "source_name": "Новости MW4 Season",
       "source_type": "community",
@@ -1576,6 +1636,21 @@
       "image_url": null,
       "published_at": "2026-12-24T09:55:00+00:00",
       "fetched_at": "2027-01-01T21:20:26.448978+00:00"
+    },
+    {
+      "id": "5f41844ee451b011",
+      "source_name": "Новости MW4 Season",
+      "source_type": "community",
+      "is_official": false,
+      "is_leak": true,
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3866ccfd984234a65c97192cbf8c50&url=https%3a%2f%2fwww.sportskeeda.com%2fcall-of-duty-game%2fcall-duty-modern-warfare-4-season-2-everything-know-far&c=12373602886570618485&mkt=en-us",
+      "original_title": "Call of Duty Modern Warfare 4 Season 2: Everything we know so far",
+      "original_text": "Read on to learn more about the confirmed additions and latest rumors regarding the Call of Duty Modern Warfare 4 Season 2. Although there is no official announcement about the release date of Modern ...",
+      "title_ru": "Call of Duty Modern Warfare 4 Season 2: все, что мы знаем на данный момент",
+      "text_ru": "Читайте дальше, чтобы узнать больше о подтвержденных дополнениях и последних слухах относительно Call of Duty Modern Warfare 4 Season 2. Хотя официального объявления о дате выхода Modern...",
+      "image_url": null,
+      "published_at": "2026-12-24T09:55:00+00:00",
+      "fetched_at": "2027-01-02T02:54:04.746915+00:00"
     },
     {
       "id": "ef3653373791d782",
@@ -1876,6 +1951,21 @@
       "image_url": null,
       "published_at": "2026-12-23T10:00:00+00:00",
       "fetched_at": "2027-01-01T21:20:25.939586+00:00"
+    },
+    {
+      "id": "c017dfc37811ad20",
+      "source_name": "Новости MW4",
+      "source_type": "community",
+      "is_official": false,
+      "is_leak": false,
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3866cc75b54117adebbc61a0160856&url=https%3a%2f%2fwww.msn.com%2fen-us%2fgaming%2fgame-reviews-and-previews%2fmodern-warfare-4-is-a-reminder-that-call-of-duty-can-be-great-when-it-s-not-trying-to-be-everything%2far-AA2kdwQb&c=17828238395593923575&mkt=en-us",
+      "original_title": "Modern Warfare 4 is a reminder that Call of Duty can be great when it's not trying to be everything",
+      "original_text": "There aren't many video game franchises that can claim to have defined an entire genre, but Call of Duty is certainly one of them ...",
+      "title_ru": "Modern Warfare 4 — напоминание о том, что Call of Duty может быть великолепен, когда не пытается быть всем",
+      "text_ru": "Немногие франшизы видеоигр могут утверждать, что определили целый жанр, но Call of Duty, безусловно, одна из них...",
+      "image_url": null,
+      "published_at": "2026-12-23T10:00:00+00:00",
+      "fetched_at": "2027-01-02T02:54:04.324727+00:00"
     },
     {
       "id": "0131343d7c23a1cf",
@@ -2313,6 +2403,51 @@
       "fetched_at": "2027-01-01T21:20:26.448826+00:00"
     },
     {
+      "id": "6c5e7e49a217dc25",
+      "source_name": "Новости MW4",
+      "source_type": "community",
+      "is_official": false,
+      "is_leak": false,
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3866cc75b54117adebbc61a0160856&url=https%3a%2f%2fdotesports.com%2fcall-of-duty%2fnews%2fmw4-warzone-ranked-play-release-date&c=3778238891407001049&mkt=en-us",
+      "original_title": "When does Ranked Play come out in Modern Warfare 4 and Warzone? Release date and details",
+      "original_text": "Find out when Ranked Play is expected to launch in MW4 and Warzone, including the anticipated release date, maps, modes, and details.",
+      "title_ru": "Когда появится рейтинговая игра в Modern Warfare 4 и Warzone? Дата выхода и подробности",
+      "text_ru": "Узнайте, когда ожидается запуск рейтинговых игр в MW4 и Warzone, включая предполагаемую дату выпуска, карты, режимы и подробности.",
+      "image_url": null,
+      "published_at": "2026-12-22T00:58:00+00:00",
+      "fetched_at": "2027-01-02T02:54:04.325355+00:00"
+    },
+    {
+      "id": "623accd52acf6afa",
+      "source_name": "Новости MW4 Warzone",
+      "source_type": "community",
+      "is_official": false,
+      "is_leak": false,
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3866cc05c04afdbda5c36b96d869ca&url=https%3a%2f%2fdotesports.com%2fcall-of-duty%2fnews%2fmw4-warzone-ranked-play-release-date&c=3778238891407001049&mkt=en-us",
+      "original_title": "When does Ranked Play come out in Modern Warfare 4 and Warzone? Release date and details",
+      "original_text": "Find out when Ranked Play is expected to launch in MW4 and Warzone, including the anticipated release date, maps, modes, and details.",
+      "title_ru": "Когда появится рейтинговая игра в Modern Warfare 4 и Warzone? Дата выхода и подробности",
+      "text_ru": "Узнайте, когда ожидается запуск рейтинговых игр в MW4 и Warzone, включая предполагаемую дату выпуска, карты, режимы и подробности.",
+      "image_url": null,
+      "published_at": "2026-12-22T00:58:00+00:00",
+      "fetched_at": "2027-01-02T02:54:04.565386+00:00"
+    },
+    {
+      "id": "e5f4d4bb62f4b409",
+      "source_name": "Новости MW4 Season",
+      "source_type": "community",
+      "is_official": false,
+      "is_leak": false,
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3866ccfd984234a65c97192cbf8c50&url=https%3a%2f%2fdotesports.com%2fcall-of-duty%2fnews%2fmw4-warzone-ranked-play-release-date&c=3778238891407001049&mkt=en-us",
+      "original_title": "When does Ranked Play come out in Modern Warfare 4 and Warzone? Release date and details",
+      "original_text": "Find out when Ranked Play is expected to launch in MW4 and Warzone, including the anticipated release date, maps, modes, and details.",
+      "title_ru": "Когда появится рейтинговая игра в Modern Warfare 4 и Warzone? Дата выхода и подробности",
+      "text_ru": "Узнайте, когда ожидается запуск рейтинговых игр в MW4 и Warzone, включая предполагаемую дату выпуска, карты, режимы и подробности.",
+      "image_url": null,
+      "published_at": "2026-12-22T00:58:00+00:00",
+      "fetched_at": "2027-01-02T02:54:04.746748+00:00"
+    },
+    {
       "id": "707907329776a8b4",
       "source_name": "Call of Duty Blog",
       "source_type": "official_site",
@@ -2611,6 +2746,21 @@
       "image_url": null,
       "published_at": "2026-12-20T02:21:00+00:00",
       "fetched_at": "2027-01-01T21:20:26.449503+00:00"
+    },
+    {
+      "id": "4339cec1a98b054b",
+      "source_name": "Новости MW4 Season",
+      "source_type": "community",
+      "is_official": false,
+      "is_leak": false,
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3866ccfd984234a65c97192cbf8c50&url=https%3a%2f%2ffpsjp.net%2farchives%2f597372&c=7513111660627575955&mkt=en-us",
+      "original_title": "『CoD:MW4』ランクプレイのトップ250は掲載前に全員審査、チートの証拠があればBAN",
+      "original_text": "『CoD:MW4』のランクプレイで、トップ250の順位表に載る前に対象の全アカウントを審査すると公式が発表。チートの決定的な証拠があればBANになる。新アカウントで戻るチーターへの対策など、7つの質問への回答も紹介する。",
+      "title_ru": "Перед публикацией будут проверены все 250 лучших рейтинговых игр «CoD: MW4», и если будут обнаружены доказательства мошенничества, вы будете забанены.",
+      "text_ru": "Официальные лица объявили, что все подходящие учетные записи будут проверены, прежде чем они попадут в топ-250 рейтинговых игр в «CoD: MW4». Если есть убедительные доказательства мошенничества, вы будете забанены. Мы также представим ответы на семь вопросов, включая меры противодействия мошенникам, возвращающимся с новой учетной записью.",
+      "image_url": null,
+      "published_at": "2026-12-20T02:21:00+00:00",
+      "fetched_at": "2027-01-02T02:54:04.747450+00:00"
     },
     {
       "id": "9e7588ee592af730",
@@ -3048,6 +3198,21 @@
       "fetched_at": "2027-01-01T21:20:26.449130+00:00"
     },
     {
+      "id": "a6d3583beaab075e",
+      "source_name": "Новости MW4 Season",
+      "source_type": "community",
+      "is_official": false,
+      "is_leak": false,
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3866ccfd984234a65c97192cbf8c50&url=https%3a%2f%2fhappygamer.com%2fmw4-ranked-play-season-2-hijack-mode-199260%2f&c=14960659541700745622&mkt=en-us",
+      "original_title": "MW4 Ranked Play Arrives in Season 2 With a New Hijack Mode",
+      "original_text": "MW4 Ranked Play arrives in Season 2 with a new Hijack mode, Korean mythology rank icons, ranked skins and camos, and a Basic Training event.",
+      "title_ru": "Рейтинговая игра MW4 появится во втором сезоне с новым режимом захвата",
+      "text_ru": "Ранговая игра MW4 появится во втором сезоне с новым режимом «Угон», значками рангов из корейской мифологии, рейтинговыми скинами и камуфляжами, а также событием базовой подготовки.",
+      "image_url": null,
+      "published_at": "2026-12-18T12:51:00+00:00",
+      "fetched_at": "2027-01-02T02:54:04.747057+00:00"
+    },
+    {
       "id": "0e820e6ea205bbe9",
       "source_name": "Новости MW4",
       "source_type": "community",
@@ -3076,6 +3241,21 @@
       "image_url": null,
       "published_at": "2026-12-18T10:40:00+00:00",
       "fetched_at": "2027-01-01T21:20:25.940826+00:00"
+    },
+    {
+      "id": "831585a3aa6dfd6e",
+      "source_name": "Новости MW4",
+      "source_type": "community",
+      "is_official": false,
+      "is_leak": false,
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3866cc75b54117adebbc61a0160856&url=https%3a%2f%2fwww.ign.com%2farticles%2fbest-deals-for-december-18-2026&c=1008453651114736901&mkt=en-us",
+      "original_title": "Today’s Top Deals: AirPods Max 2, COD: Modern Warfare 4, a LEGO Poké Ball, and More",
+      "original_text": "Check out today’s top deals and read on to learn more.",
+      "title_ru": "Лучшие предложения сегодняшнего дня: AirPods Max 2, COD: Modern Warfare 4, LEGO Poké Ball и многое другое.",
+      "text_ru": "Ознакомьтесь с лучшими предложениями сегодняшнего дня и читайте дальше, чтобы узнать больше.",
+      "image_url": null,
+      "published_at": "2026-12-18T10:40:00+00:00",
+      "fetched_at": "2027-01-02T02:54:04.326323+00:00"
     },
     {
       "id": "01c14febebec76e0",
@@ -3241,6 +3421,21 @@
       "image_url": null,
       "published_at": "2026-12-18T07:07:00+00:00",
       "fetched_at": "2027-01-01T21:20:25.939842+00:00"
+    },
+    {
+      "id": "08e774600a46d64c",
+      "source_name": "Новости MW4",
+      "source_type": "community",
+      "is_official": false,
+      "is_leak": false,
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3866cc75b54117adebbc61a0160856&url=https%3a%2f%2fwww.ign.com%2farticles%2fcall-of-duty-modern-warfare-4-is-30-off-for-final-day-of-best-buys-gaming-sale&c=14051992413022677873&mkt=en-us",
+      "original_title": "Call of Duty: Modern Warfare 4 Is $30 Off for Final Day of Best Buy's Gaming Sale",
+      "original_text": "Modern Warfare 4 leads Best Buy's final day of its 12 Days of Gaming sale with a $30 discount, bringing it down to $40, but that's not all. Save big on The Last of Us Part I, Call of Duty: Black Ops 7 ...",
+      "title_ru": "Call of Duty: Modern Warfare 4 со скидкой 30 долларов в последний день игровой распродажи Best Buy",
+      "text_ru": "Modern Warfare 4 лидирует в последний день распродажи Best Buy «12 дней игр» со скидкой в ​​​​30 долларов, в результате чего она снижается до 40 долларов, но это еще не все. Сэкономьте на The Last of Us Part I, Call of Duty: Black Ops 7…",
+      "image_url": null,
+      "published_at": "2026-12-18T07:07:00+00:00",
+      "fetched_at": "2027-01-02T02:54:04.325219+00:00"
     },
     {
       "id": "71f360a092716c7a",
@@ -3423,96 +3618,6 @@
       "fetched_at": "2026-12-30T15:51:32.402911+00:00"
     },
     {
-      "id": "3c196beb74aa503c",
-      "source_name": "@CallofDuty",
-      "source_type": "twitter",
-      "is_official": true,
-      "is_leak": false,
-      "url": "https://x.com/CallofDuty/status/2133263161348559062",
-      "original_title": "A few surprises are dropping into Hajin 🎁 The Slay Drop Public Event is live now in Call of Duty: Warzone.",
-      "original_text": "A few surprises are dropping into Hajin 🎁 The Slay Drop Public Event is live now in Call of Duty: Warzone. Keep an eye on the skies for Supply Crates carrying high-tier loot or a festive surprise. Video",
-      "title_ru": "В Хаджине появится несколько сюрпризов 🎁 Публичное мероприятие Slay Drop уже доступно в Call of Duty: Warzone.",
-      "text_ru": "В Хаджине появится несколько сюрпризов 🎁 Публичное мероприятие Slay Drop уже доступно в Call of Duty: Warzone. Следите за небом в поисках ящиков с припасами, в которых можно найти ценную добычу или праздничный сюрприз.",
-      "image_url": "https://pbs.twimg.com/media/HZrYErJbMAASLfI.jpg",
-      "published_at": "2026-12-16T18:09:06+00:00",
-      "fetched_at": "2026-12-20T16:54:55.240958+00:00"
-    },
-    {
-      "id": "1fb3af5b48d0568d",
-      "source_name": "@CODMunityGG",
-      "source_type": "twitter",
-      "is_official": false,
-      "is_leak": false,
-      "url": "https://x.com/CODMunityGG/status/2133230040573936090",
-      "original_title": "🔥 THE BEST CSG-35 LOADOUTS!",
-      "original_text": "🔥 THE BEST CSG-35 LOADOUTS! 👑 Warzone · Close Range Code: S01-45M6A-PN11 🥈 Resurgence · High Mobility / Hip Fire Code: S01-45HG8-9U11 #CallOfDuty #Warzone #WarzoneMeta",
-      "title_ru": "🔥ЛУЧШИЕ НАГРУЗКИ CSG-35!",
-      "text_ru": "🔥ЛУЧШИЕ НАГРУЗКИ CSG-35! 👑 Warzone · Код ближнего боя: S01-45M6A-PN11 🥈 Возрождение · Код высокой мобильности / стрельбы от бедра: S01-45HG8-9U11 #CallOfDuty #Warzone #WarzoneMeta",
-      "image_url": "https://pbs.twimg.com/media/HZrBabOXMAAFE-t.jpg",
-      "published_at": "2026-12-16T15:57:29+00:00",
-      "fetched_at": "2026-12-30T15:53:50.926755+00:00"
-    },
-    {
-      "id": "bd55992e928dde61",
-      "source_name": "@TrueGameData",
-      "source_type": "twitter",
-      "is_official": false,
-      "is_leak": false,
-      "url": "https://x.com/TrueGameData/status/2132929696908365983",
-      "original_title": "Dec 14 (yesterday) Modern Warfare 4 multiplayer and DMZ data updates are live on TGD",
-      "original_text": "Dec 14 (yesterday) Modern Warfare 4 multiplayer and DMZ data updates are live on TGD",
-      "title_ru": "14 декабря (вчера) Обновления данных многопользовательской игры Modern Warfare 4 и DMZ доступны на TGD.",
-      "text_ru": "14 декабря (вчера) Обновления данных многопользовательской игры Modern Warfare 4 и DMZ доступны на TGD.",
-      "image_url": "https://pbs.twimg.com/media/HZmwF4gaQAA5aUu.jpg",
-      "published_at": "2026-12-15T20:04:02+00:00",
-      "fetched_at": "2026-12-30T15:53:50.420536+00:00"
-    },
-    {
-      "id": "e8eafc5d6c74c370",
-      "source_name": "@CallofDuty",
-      "source_type": "twitter",
-      "is_official": true,
-      "is_leak": false,
-      "url": "https://x.com/CallofDuty/status/2132883615612637553",
-      "original_title": "Wear headphones and keep your Search and Destroy callouts at home.",
-      "original_text": "Wear headphones and keep your Search and Destroy callouts at home. Danny Peña (@godfree) Playing Call of Duty: Modern Warfare 4 multiplayer at 30,000 feet using Starlink WiFi on my flight. Surprisingly smooth experience! — https://x.com/godfree/status/2132751578306388454",
-      "title_ru": "Наденьте наушники и храните вызовы «Найти и уничтожить» дома.",
-      "text_ru": "Наденьте наушники и храните вызовы «Найти и уничтожить» дома. Дэнни Пенья (@godfree) Играю в многопользовательскую игру Call of Duty: Modern Warfare 4 на высоте 30 000 футов, используя Starlink WiFi во время полета. Удивительно плавный опыт! — https://x.com/godfree/status/2132751578306388454",
-      "image_url": "https://pbs.twimg.com/media/HZkOQC5bQAA7re5.jpg",
-      "published_at": "2026-12-15T17:00:55+00:00",
-      "fetched_at": "2026-12-30T15:51:18.160596+00:00"
-    },
-    {
-      "id": "909e3f75138e7fbc",
-      "source_name": "@CallofDuty",
-      "source_type": "twitter",
-      "is_official": true,
-      "is_leak": false,
-      "url": "https://x.com/CallofDuty/status/2132849799812538780",
-      "original_title": "Infinity Ward co-studio head Jack O'Hara sat down with IGN to talk about Call of Duty's ambitious live serv...",
-      "original_text": "Infinity Ward co-studio head Jack O'Hara sat down with IGN to talk about Call of Duty's ambitious live service aspirations, his thoughts on remasters and single-player DLC, and much more.",
-      "title_ru": "Руководитель совместной студии Infinity Ward Джек О'Хара побеседовал с IGN, чтобы поговорить об амбициозной прямой трансляции Call of Duty...",
-      "text_ru": "Руководитель совместной студии Infinity Ward Джек О'Хара поговорил с IGN, чтобы поговорить об амбициозных планах Call of Duty по живому обслуживанию, своих мыслях о ремастерах и однопользовательских DLC и многом другом.",
-      "image_url": "https://pbs.twimg.com/media/HZk61ilXsAAyKsW.jpg",
-      "published_at": "2026-12-15T14:46:33+00:00",
-      "fetched_at": "2026-12-20T16:54:55.241362+00:00"
-    },
-    {
-      "id": "ea12e2f2a06daa02",
-      "source_name": "@CODUpdates",
-      "source_type": "twitter",
-      "is_official": true,
-      "is_leak": false,
-      "url": "https://x.com/CODUpdates/status/2132644765833584848",
-      "original_title": "📝 Call of Duty: #ModernWarfare4 | #DMZ Patch notes are available for an update rolling out on all platforms.",
-      "original_text": "📝 Call of Duty: #ModernWarfare4 | #DMZ Patch notes are available for an update rolling out on all platforms. ",
-      "title_ru": "📝 Call of Duty: #ModernWarfare4 | Примечания к патчу #DMZ доступны для обновления, которое будет выпущено на всех платформах.",
-      "text_ru": "📝 Call of Duty: #ModernWarfare4 | Примечания к патчу #DMZ доступны для обновления, которое будет выпущено на всех платформах. ",
-      "image_url": "https://pbs.twimg.com/card_img/2136585333752119296/09qVgo1c?format=jpg&name=800x419",
-      "published_at": "2026-12-15T01:11:49+00:00",
-      "fetched_at": "2026-12-30T15:51:18.226460+00:00"
-    },
-    {
       "id": "27dda0d1345c1708",
       "source_name": "DMZTracker",
       "source_type": "community",
@@ -3558,66 +3663,6 @@
       "fetched_at": "2026-12-21T08:48:04.605956+00:00"
     },
     {
-      "id": "6ce5b69098d80a4f",
-      "source_name": "@CallofDuty",
-      "source_type": "twitter",
-      "is_official": true,
-      "is_leak": false,
-      "url": "https://x.com/CallofDuty/status/2132504374114992131",
-      "original_title": "CLEAN MOSIN FFA QUAD FEED 🎯 #MW4",
-      "original_text": "CLEAN MOSIN FFA QUAD FEED 🎯 #MW4",
-      "title_ru": "ЧИСТЫЙ КОРМ MOSIN FFA QUAD 🎯 #MW4",
-      "text_ru": "ЧИСТЫЙ КОРМ MOSIN FFA QUAD 🎯 #MW4",
-      "image_url": "https://pbs.twimg.com/amplify_video_thumb/2131428675916640256/img/N2OcxqFxP7fbA_c1.jpg",
-      "published_at": "2026-12-14T15:53:57+00:00",
-      "fetched_at": "2026-12-20T16:54:55.241670+00:00"
-    },
-    {
-      "id": "4b7e9309f6ad9e55",
-      "source_name": "Google News MW4",
-      "source_type": "community",
-      "is_official": false,
-      "is_leak": false,
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPQXJoRFJXU0N2aTRXc2dSalRzRl9td2t1bFI2dDJQckhoLTB0M0piS0FYemViTGJiSXRKRjZZeFRGOVRMQzUyeFFqMUR4dnRsMFdBazJxMVNDQkh5U0tYYXNqWWNidFhQNmNYSFJQelE2cDFONF8tSm5xZWsyekF4WWVCZ3RHemM4YzdNNi1oVFNXdGlxazNBd0V6aGRqWXdyMnpYUWQ2b0pZdkN0RzNFbld6VlRRLXVEVnk1ZQ?oc=5",
-      "original_title": "Review: Modern Warfare 4's PSSR Needs Fixing on PS5 Pro - but PS5, Series X and S All Impress - Digital Foundry",
-      "original_text": "Review: Modern Warfare 4's PSSR Needs Fixing on PS5 Pro - but PS5, Series X and S All Impress Digital Foundry",
-      "title_ru": "Обзор: PSSR в Modern Warfare 4 нуждается в исправлении на PS5 Pro, но PS5, Series X и S впечатляют — Digital Foundry",
-      "text_ru": "Обзор: PSSR в Modern Warfare 4 нуждается в исправлении на PS5 Pro, но все PS5, Series X и S впечатляют Digital Foundry",
-      "image_url": null,
-      "published_at": "2026-12-14T08:00:00+00:00",
-      "fetched_at": "2026-12-30T16:10:59.339176+00:00"
-    },
-    {
-      "id": "b561d362fa79e7ad",
-      "source_name": "@WZStatsGG",
-      "source_type": "twitter",
-      "is_official": false,
-      "is_leak": false,
-      "url": "https://x.com/WZStatsGG/status/2132146197326622774",
-      "original_title": "‼️🚨 #1 META LOADOUT IN WARZONE 🚨‼️ 🔥 The Best Loadout to use in #Warzone!",
-      "original_text": "‼️🚨 #1 META LOADOUT IN WARZONE 🚨‼️ 🔥 The Best Loadout to use in #Warzone! 🥇 #1 Long Range Meta: AXION 🥇 #1 Close Range Meta: CSG-35",
-      "title_ru": "‼️🚨 МЕТА НАГРУЗКА №1 В WARZONE 🚨‼️ 🔥 Лучшая экипировка для использования в #Warzone!",
-      "text_ru": "‼️🚨 МЕТА НАГРУЗКА №1 В WARZONE 🚨‼️ 🔥 Лучшая экипировка для использования в #Warzone! 🥇 Мета №1 на дальней дистанции: AXION 🥇 Мета №1 на ближней дистанции: CSG-35",
-      "image_url": "https://pbs.twimg.com/media/HZbnqJnWkAAB2Tt.jpg",
-      "published_at": "2026-12-13T16:10:41+00:00",
-      "fetched_at": "2026-12-30T15:53:49.836764+00:00"
-    },
-    {
-      "id": "046f803bbedf787a",
-      "source_name": "@InfinityWard",
-      "source_type": "twitter",
-      "is_official": true,
-      "is_leak": false,
-      "url": "https://x.com/InfinityWard/status/2131490029654646892",
-      "original_title": "Holiday deliveries have arrived in the DMZ.",
-      "original_text": "Holiday deliveries have arrived in the DMZ. 🎄 🎁 Seasonal Contraband is NOW LIVE, with holiday gift drops across DMZ PvP and PvE. 🖨️ Extract Seasonal Contraband valuables back to your FOB to print Legendary items, including Parachutes, 3-Plate Armor Vests, and Large Backpacks. ⚡ We’ve also boosted XP rewards for Joint Fire. Happy looting! 🫡",
-      "title_ru": "Праздничные поставки прибыли в демилитаризованную зону.",
-      "text_ru": "Праздничные поставки прибыли в демилитаризованную зону. 🎄 🎁 Сезонная контрабанда СЕЙЧАС ЖИВЕТ, и праздничные подарки выпадают в DMZ PvP и PvE. 🖨️ Извлекайте ценности сезонной контрабанды обратно на свой FOB, чтобы распечатать легендарные предметы, в том числе парашюты, трехпластинчатые бронежилеты и большие рюкзаки. ⚡ Мы также увеличили количество опыта в режиме «Совместный огонь». Приятного грабежа! 🫡",
-      "image_url": "https://pbs.twimg.com/media/HZSS4rFaIAA5tnw.jpg",
-      "published_at": "2026-12-11T20:43:18+00:00",
-      "fetched_at": "2026-12-30T15:51:32.403914+00:00"
-    },
-    {
       "id": "9a3b6e847fbdcb38",
       "source_name": "@ForwardLeaks",
       "source_type": "twitter",
@@ -3631,21 +3676,6 @@
       "image_url": "https://pbs.twimg.com/media/HZOvR4vWsAAUgIY.jpg",
       "published_at": "2026-12-11T04:11:25+00:00",
       "fetched_at": "2026-12-22T13:35:34.418833+00:00"
-    },
-    {
-      "id": "5d82b39afa9e6988",
-      "source_name": "@WZStatsGG",
-      "source_type": "twitter",
-      "is_official": false,
-      "is_leak": false,
-      "url": "https://x.com/WZStatsGG/status/2131063898124251382",
-      "original_title": "‼️🚨 CLOSE RANGE META IN WARZONE 🚨‼️ 🔥 Here are the TOP 2 Best SMGs to use in #Warzone right now!",
-      "original_text": "‼️🚨 CLOSE RANGE META IN WARZONE 🚨‼️ 🔥 Here are the TOP 2 Best SMGs to use in #Warzone right now! 🥇 CSG-35 🥈 PPSH-41",
-      "title_ru": "‼️🚨 МЕТА БЛИЖНЕГО РАССТОЯНИЯ В WARZONE 🚨‼️ 🔥 Вот ТОП-2 лучших пистолета-пулемета, которые можно использовать в #Warzone прямо сейчас!",
-      "text_ru": "‼️🚨 МЕТА БЛИЖНЕГО РАССТОЯНИЯ В WARZONE 🚨‼️ 🔥 Вот ТОП-2 лучших пистолета-пулемета, которые можно использовать в #Warzone прямо сейчас! 🥇 КСГ-35 🥈 ППШ-41",
-      "image_url": "https://pbs.twimg.com/media/HZMOzCzXAAAYk71.jpg",
-      "published_at": "2026-12-10T16:30:01+00:00",
-      "fetched_at": "2026-12-30T15:53:49.836764+00:00"
     },
     {
       "id": "4550c7ab29c7f6f1",
@@ -3721,36 +3751,6 @@
       "image_url": null,
       "published_at": "2026-05-29T16:59:00+00:00",
       "fetched_at": "2026-12-30T16:10:58.451651+00:00"
-    },
-    {
-      "id": "5d1d69b595f40c28",
-      "source_name": "Новости MW4",
-      "source_type": "community",
-      "is_official": false,
-      "is_leak": true,
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b36482b72094947ace65c0572c784ad&url=https%3a%2f%2fgamerant.com%2fcall-of-duty-modern-warfare-4-campaign-early-access-leak%2f&c=132068260967591893&mkt=en-us",
-      "original_title": "Call of Duty: Modern Warfare 4 May Offer Campaign Early Access",
-      "original_text": "Michael Ingram is a Senior Contributor from the United States of America. Michael has been writing for GameRant since 2021, writing both analytically and fiction for years beforehand. Michael is a ...",
-      "title_ru": "Call of Duty: Modern Warfare 4 может предложить ранний доступ к кампании",
-      "text_ru": "Майкл Ингрэм — старший автор из Соединенных Штатов Америки. Майкл пишет для GameRant с 2021 года, причем за несколько лет до этого писал как аналитические, так и художественные статьи. Майкл - это...",
-      "image_url": null,
-      "published_at": "2026-05-29T16:59:00+00:00",
-      "fetched_at": "2026-12-31T12:18:51.601179+00:00"
-    },
-    {
-      "id": "beec20792412c45b",
-      "source_name": "Новости MW4",
-      "source_type": "community",
-      "is_official": false,
-      "is_leak": true,
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b371347e0794df784ca15279ffe4613&url=https%3a%2f%2fgamerant.com%2fcall-of-duty-modern-warfare-4-campaign-early-access-leak%2f&c=132068260967591893&mkt=en-us",
-      "original_title": "Call of Duty: Modern Warfare 4 May Offer Campaign Early Access",
-      "original_text": "Michael Ingram is a Senior Contributor from the United States of America. Michael has been writing for GameRant since 2021, writing both analytically and fiction for years beforehand. Michael is a ...",
-      "title_ru": "Call of Duty: Modern Warfare 4 может предложить ранний доступ к кампании",
-      "text_ru": "Майкл Ингрэм — старший автор из Соединенных Штатов Америки. Майкл пишет для GameRant с 2021 года, причем за несколько лет до этого писал как аналитические, так и художественные статьи. Майкл - это...",
-      "image_url": null,
-      "published_at": "2026-05-29T16:59:00+00:00",
-      "fetched_at": "2027-01-01T02:45:27.960276+00:00"
     }
   ]
 }
